@@ -1,0 +1,8 @@
+#mkdir dir1
+#cd dir1
+npm init --yes
+npm install prettier prettier-plugin-elm
+echo "{ \"plugins\": [\"prettier-plugin-elm\"] }" > .prettierrc.json
+
+#create mkdir dir1 and cd dir1 are not added. just cd or open terminal here with right click
+#cd into project root folder then run these commands
