@@ -129,9 +129,16 @@ Create functions to calculate the following and show their output in litvis with
 
 {|task)}
 
-```elm {r}
+```elm {l r}
 
-for 
+listNum : List Int
+
+listNum = List.range 1 6
+
+productListNum : Int
+
+productListNum = List.product listNum
+
 
 
 ```
