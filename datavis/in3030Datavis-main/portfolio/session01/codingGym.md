@@ -9,6 +9,9 @@ narrative-schemas:
 
 <!-- Everything above this line should probably be left untouched. -->
 
+Everything below this text is fair game for edits
+
+
 # Coding Gym 1 : Functions
 
 ## Induction
@@ -27,7 +30,31 @@ If you want to add your own notes to this page you can do so conveniently by pla
 
 {|annotation)}
 
+{(task|}
+
+HELLO
+
+Like and subscribe to my youtube channel
+
+{|task)}
+
 ## 1.1. Simple functions
+
+Helloooooooooooooo
+
+Ok so shorthand notes here as kind of a test of what's going on
+
+l is literal code
+r is raw values
+
+the elm thing with 3 backticks is basically a section with a cool squircle border and it looks awesome. I think it's either a squircle or a rectangle with rounded corners (quick search, they are different, and it needs to be a square circle fusion done properly by combining both functions so its smooth. For a rectangle with rounded corners, it just adds a radius to the corners to cut them off and round them, abruptly).
+
+
+`coolFunctionNumberOne`
+`yusufIsMyName`
+`camelCaseOnlyOrConventionIDKYetIWillFindOutMaybeNextLectureOrSomething`
+^bad -variable- function name
+
 
 Our first coding exercises will create some functions to return values of some kind. You can give a function any name you like as long as it starts with a lowercase letter and has no spaces. The first line of a function definition is its _type annotation_ and reports the type of value it will generate. In the examples below, `myName` generates a `String` (some text), `myYearOfBirth` an integer (whole number) and `myFavouriteNumber` a floating point number (a number with a decimal point).
 
@@ -38,11 +65,17 @@ myName : String
 myName =
     "Ada Lovelace"
 
+yusufName : String
+yusufName = "Yusuf Ahmed"
+
 
 myYearOfBirth : Int
 myYearOfBirth =
     1815
 
+
+sentence1 : String
+sentence1 = "This is euler's number btw below"
 
 myFavouriteNumber : Float
 myFavouriteNumber =
@@ -51,11 +84,119 @@ myFavouriteNumber =
 
 You can create your own function in a _code block_ in your document by using a pair of triple backticks as follows:
 
-````markdown
+````elm {l r}
 ```elm {l r}
-
+name : String
+name = "HELLO"
 ```
 ````
+
+````
+```elm {l r}
+name : String
+name = "HELLO"
+```
+````
+
+````markdown
+```elm {l r}
+name : String
+name = "HELLO"
+```
+````
+
+
+````
+```
+as you can see this is standard writing
+nameFunc : String
+nameFunc = "HELLO"
+```
+we can have 3 backticks here
+``` ``` ```
+````
+
+````markdown
+```
+text looks different when we specify markdown at the 4 backticks
+it has a blue colour to it to show it is markdown text
+as you can see this is standard writing
+nameFunc : String
+nameFunc = "HELLO"
+```
+we can have 3 backticks here
+``` ``` ```
+````
+
+
+
+
+```
+as you can see this is standard writing as well (NOT STANDARD, it has code font as it is in code block)
+nameFunc : String
+nameFunc = "HELLO"
+ but we can't have 3 bakticks here, otherwise it'll assume it means we want
+ the code block to end
+```
+
+```markdown
+d ```
+even saying markdown won't work
+but not saying elm means its not elm code so it wont run
+and show/have an output to be shown later etc
+```
+
+````markdown
+```elm {l r}
+nameFunc1 : String
+nameFunc1 = "HELLO"
+```
+so, for this one, it highlights the code as normal, but as it's in the markdown block, it will not
+run the code at all, so no output will be displayed, even though I put r there
+````
+
+
+```elm {l r}
+nameFunc1 : String
+nameFunc1 = "HELLO"
+
+But, for this, it will show output as its not in markdown 4 backticks
+shows an error on this text
+```
+
+without the elm tag it just shows as generic code (font is shown, but no highlighting
+```
+nameFunc1 : String
+nameFunc1 = "HELLO"
+
+But, for this, it will show output as its not in markdown 4 backticks
+shows an error on this text
+```
+
+With the elm {l } only, it will just show the code, seems to be no diff with or without l (IN PRACTICE, maybe it is but IN PRACTICE, no diff). But without r, there will be no output
+
+with l and r
+```elm {l r}
+nameFunc1 : String
+nameFunc1 = "HELLO"
+
+But, for this, it will show output as its not in markdown 4 backticks
+shows an error on this text
+```
+
+without r
+```elm {l }
+nameFunc1 : String
+nameFunc1 = "HELLO"
+
+But, for this, it will show output as its not in markdown 4 backticks
+shows an error on this text, but its fine as it'll just show it.
+Note: it shows this text with the code font, so maybe add markdown around the text
+or just 4 backticks
+^above is interpreted as code. Not recommended to add comments like this in code
+```
+
+
 
 The `l` in the code block header means display the literate code in the preview window. `r` (or `raw` if you prefer) means that the value of any functions you create in the block will be displayed in the preview. For most of these coding gym exercises you will need to include at least `r` output so you can see if your function has returned the value you expect.
 
@@ -73,16 +214,21 @@ Create separate functions, that display the following, each in their own `r` cod
 {|task)}
 
 ```elm {l r}
--- Place your first name function here inside the code block.
+myFirstName : String
+myFirstName = "Yusuf"
 ```
 
 ```elm {l r}
--- Place your last name function here inside the code block.
+mySecondName : String
+mySecondName = "Ahmed"
 ```
 
 ```elm {l r}
--- Place your commuting minutes function here inside the code block.
+myCommuteTimeMin : Int
+myCommuteTimeMin = 60
 ```
+
+```elm{l r}
 
 ## 1.2. Simple functions with operators
 
