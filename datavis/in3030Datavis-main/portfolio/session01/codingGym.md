@@ -73,15 +73,33 @@ Create separate functions, that display the following, each in their own `r` cod
 {|task)}
 
 ```elm {l r}
--- Place your first name function here inside the code block.
+fName : String
+fName = "Yusuf"
 ```
 
 ```elm {l r}
--- Place your last name function here inside the code block.
+lName : String
+lName = "Ahmed"
 ```
 
 ```elm {l r}
--- Place your commuting minutes function here inside the code block.
+travelMin : Int
+travelMin = 60
+```
+
+```elm {l r}
+piTo3DP : Float
+piTo3DP = 3.142
+```
+
+```elm {l r}
+quote : String
+quote = "You can see a lot, just by looking."
+```
+
+```elm {l r}
+year : Int
+year = 1854
 ```
 
 ## 1.2. Simple functions with operators
@@ -110,3 +128,10 @@ Create functions to calculate the following and show their output in litvis with
 - The mean (average) of the even numbers from 2 to 10.
 
 {|task)}
+
+```elm {r}
+
+for 
+
+
+```
