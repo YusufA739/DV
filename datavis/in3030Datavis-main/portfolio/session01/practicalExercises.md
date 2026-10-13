@@ -41,7 +41,28 @@ _Place your scatterplot code here._
 
 ## Q.5 Data Challenge
 
-_Add your data challenge specification here._
+```elm {v}
+brexitExit : Spec
+brexitExit =
+    let
+        data =
+            dataFromUrl "https://gicentre.github.io/data/euPolls3.json"
+
+        
+
+        enc =
+            encoding
+                << position X [ pName "Date", pTemporal ]
+                << position Y [ pName "Percent", pQuant ]
+                << color [ mName "Answer", mNominal ]
+    in
+    toVegaLite [
+      width 640
+      , data []
+      , enc []
+      , area [] ]
+    
+```
 
 ## Q.6 Design Challenge
 
