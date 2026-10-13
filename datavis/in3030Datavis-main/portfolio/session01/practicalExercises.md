@@ -74,18 +74,18 @@ brexitExit =
         data =
             dataFromUrl "https://gicentre.github.io/data/euPolls3.json"
 
-        trans = transform << filter (fiEqual "Answer" (str "Join"))
+        
 
         enc =
             encoding
                 << position X [ pName "Date", pTemporal ]
                 << position Y [ pName "Percent", pQuant ]
+                << color [mName "Answer", mNominal]
     in
     toVegaLite [
       width 640
       , data []
       , enc []
-      , trans []
       , area [] ]
     
 ```
