@@ -89,6 +89,25 @@ brexitExit =
       , area [] ]
     
 ```
+```markdown
+The reasoning behind the graph is to not just show percent change, but the change in each group
+with respect to the other groups. Due to what news articles describe as misinformation, we see that
+the Brexit Stay Out is the largest group initially. However, we see that as time progresses, the economic
+effects of Brexit are felt by the general public. This causes people to decice to eventually choose join.
+We see that people are confused with Brexit, as there is a massive surge to no answer/don't know later in
+the year of 2020, with people eventually joining Join, even if they did first migrate to Stay out from
+no answer/don't know (This can be seen at Apr 2022).
+
+I chose to show all 3 values, as some in favour of Brexit would state 50% Join means the reaminder want to
+leave, however, we see the remaining 50% at the end of the time on the graph shows that majority want to
+Join.
+
+Overall, we see that the for some reason the general public as a wholeity want to Join the EU, or
+rejoin the EU. We could make the assumption that for socioeconomic reasons, many want to rejoin,
+especially as we hear about increasing unemployment rates over time. However, it isn't certain without any
+voting reasoning collected.
+```
+
 
 ## Q.6 Design Challenge
 
