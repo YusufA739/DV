@@ -33,11 +33,37 @@ _Add your 5-point critique here (see Q.2 of the session 1 practical exercises)._
 
 ## Q.3 Bicycle Hires Visualization
 
-_Copy the bicycle hires example from the practical exercise here and check you can preview it from within VSCode._
+```elm {v}
+bikehireBarchart : Spec
+bikehireBarchart =
+    let
+        data =
+            dataFromUrl "https://gicentre.github.io/data/bicycleHiresLondon.csv"
+
+        enc =
+            encoding
+                << position X [ pName "Month", pTemporal ]
+                << position Y [ pName "NumberOfHires", pQuant ]
+    in
+    toVegaLite [ width 640, data [], enc [], bar [] ]
+```
 
 ## Q.4 Creating a Scatterplot
 
-_Place your scatterplot code here._
+```elm {v}
+bikehireScatterChart : Spec
+bikehireScatterChart =
+    let
+        data =
+            dataFromUrl "https://gicentre.github.io/data/bicycleHiresLondon.csv"
+
+        enc =
+            encoding
+                << position X [ pName "AvHireTime", pQuant ]
+                << position Y [ pName "NumberOfHires", pQuant ]
+    in
+    toVegaLite [ width 640, data [], enc [], circle [] ]
+```
 
 ## Q.5 Data Challenge
 
@@ -48,18 +74,18 @@ brexitExit =
         data =
             dataFromUrl "https://gicentre.github.io/data/euPolls3.json"
 
-        
+        trans = transform << filter (fiEqual "Answer" (str "Join"))
 
         enc =
             encoding
                 << position X [ pName "Date", pTemporal ]
                 << position Y [ pName "Percent", pQuant ]
-                << color [ mName "Answer", mNominal ]
     in
     toVegaLite [
       width 640
       , data []
       , enc []
+      , trans []
       , area [] ]
     
 ```
