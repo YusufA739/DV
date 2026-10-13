@@ -129,7 +129,7 @@ Create functions to calculate the following and show their output in litvis with
 
 {|task)}
 
-```elm {l r}
+```elm {r}
 
 listNum : List Int
 
@@ -139,6 +139,44 @@ productListNum : Int
 
 productListNum = List.product listNum
 
+secondsIn1923 : Int
 
+secondsIn1923 = 365 * 24 * (3600)
+
+divResult : Float
+
+divResult = 377/120
+
+firstName : String
+
+firstName = "Yusuf"
+
+lastName : String
+
+lastName = "Ahmed"
+
+bondName : String
+
+bondName = lastName ++ ", " ++ firstName ++" "++ lastName
+
+twoToTen : List Int
+
+twoToTen = List.range 1 5
+
+mappedTTT : List Int
+
+mappedTTT = List.map (\x -> x * 2) twoToTen
+
+sumTwoToTen : Int
+
+sumTwoToTen = List.sum mappedTTT
+
+noOfElem : Float
+
+noOfElem = toFloat (List.length mappedTTT)
+
+avgTTT : Float
+
+avgTTT = toFloat sumTwoToTen / noOfElem
 
 ```

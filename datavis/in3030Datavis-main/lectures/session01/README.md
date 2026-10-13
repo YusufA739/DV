@@ -444,7 +444,7 @@ You can add the text by starting VSCode and opening `practicalExercises.md` whic
 
 Still within VSCode, copy the following specification into your `practicalExercises.md` file.
 
-```elm {l}
+```elm {v}
 bikehireBarchart : Spec
 bikehireBarchart =
     let
