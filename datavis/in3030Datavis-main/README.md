@@ -10,9 +10,9 @@ id: litvis
 
 _Important: Please Add you name and City email address below and stage/commit/push to your Github repo._
 
-## Name: (replace with your name here)
+## Name: Yusuf Ahmed
 
-## City Email: (replace with you city email here)
+## City Email: Yusuf.Ahmed.6@city.ac.uk
 
 ---
 
