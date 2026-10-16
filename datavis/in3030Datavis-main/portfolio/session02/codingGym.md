@@ -19,7 +19,7 @@ In the previous gym you created functions that generated single values such as a
 
 Lists are indicated with square brackets and items separated with commas. Lists can also be empty. For example:
 
-```elm {l}
+```elm {l r}
 people : List String
 people =
     [ "Ada Lovelace", "Alan Turing", "Jacques Bertin" ]
@@ -28,6 +28,19 @@ people =
 birthYears : List Int
 birthYears =
     [ 1815, 1912, 1918 ]
+
+
+integer1 : Int
+integer1 = ceiling (10/3)
+
+integerList : List Int
+integerList = [integer1]
+
+listInts : List Int
+listInts = List.append birthYears integerList
+
+listInts2 : List Int
+listInts2 = listInts ++ birthYears
 
 
 todoList : List String
