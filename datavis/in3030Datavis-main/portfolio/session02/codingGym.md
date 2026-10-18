@@ -61,6 +61,26 @@ Create separate functions, each in their own code block, that display the follow
 
 {|task)}
 
+```elm {l r}
+cities : List String
+cities = ["Sydney","Perth","Paris","France"]
+
+integers : List Int
+integers = List.range 70 75
+
+lMap : List Int
+lMap = List.range 1 3
+
+lMapFloat : List Float
+lMapFloat = List.map toFloat (List.range 1 3)
+
+triangularNo : List Float
+triangularNo = List.map (\x -> 0.5*(x^2) + 0.5*x) (List.map toFloat (List.range 1 3))
+
+```
+basically just made the funcs, then copy pasted them into the other funcs using brackets, where I called the var name (so just subbing in the actual function into where its name is. Make sure you bracket it when doing this. Committed the code, then removed it, as if I didn't remove it, the one line amazingness would be for nothing. This is a way to remove extra funcs from returning values in the return section for elm code. for view, it doesnt matter as only graphs show there, unless you add in the r option as well
+
+
 ## 2.2. In-built functions to generate lists
 
 Elm has a number of functions that make it easier to create lists. In particular [List.range](https://package.elm-lang.org/packages/elm/core/latest/List#range) for creating a range of integers; [List.repeat](https://package.elm-lang.org/packages/elm/core/latest/List#repeat) for creating a list of repeated items, the [cons operator `::`](<https://package.elm-lang.org/packages/elm/core/latest/List#(::)>) for adding an item to a list and the [++](https://package.elm-lang.org/packages/elm/core/latest/Basics#++) operator for combining two lists. For example:
@@ -116,6 +136,11 @@ numberOfAnimals =
 power : Int
 power =
     List.product [ 2, 3, 4 ]
+
+
+powerTwo : List Int
+powerTwo = List.range 2 4
+
 ```
 
 {(task|}
@@ -134,6 +159,8 @@ Using the list-summarising functions above, create separate functions to calcula
 Sometimes we might wish to operate on a very small collection of items rather than a list of unspecified length. For this we can use a [tuple](https://package.elm-lang.org/packages/elm/core/latest/Tuple) which can contain two or three items only. An unlike a list, the items do not need to be of the same type.
 
 Tuples are indicated with round rather than square brackets. For example:
+
+Tuples in Python are usually immutable records
 
 ```elm {l r}
 ada : ( String, Int )
