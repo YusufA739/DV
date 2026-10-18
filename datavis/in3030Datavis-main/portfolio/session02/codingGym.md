@@ -68,12 +68,6 @@ cities = ["Sydney","Perth","Paris","France"]
 integers : List Int
 integers = List.range 70 75
 
-lMap : List Int
-lMap = List.range 1 3
-
-lMapFloat : List Float
-lMapFloat = List.map toFloat (List.range 1 3)
-
 triangularNo : List Float
 triangularNo = List.map (\x -> 0.5*(x^2) + 0.5*x) (List.map toFloat (List.range 1 3))
 
