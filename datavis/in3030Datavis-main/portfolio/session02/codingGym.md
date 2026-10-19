@@ -69,10 +69,20 @@ integers : List Int
 integers = List.range 70 75
 
 triangularNo : List Float
-triangularNo = List.map (\x -> 0.5*(x^2) + 0.5*x) (List.map toFloat (List.range 1 3))
+triangularNo = List.map (\x -> 0.5*(x^2) + 0.5*x) (List.map toFloat (List.range 1 20))
 
 ```
+
+````markdown
+Notes for me:
 basically just made the funcs, then copy pasted them into the other funcs using brackets, where I called the var name (so just subbing in the actual function into where its name is. Make sure you bracket it when doing this. Committed the code, then removed it, as if I didn't remove it, the one line amazingness would be for nothing. This is a way to remove extra funcs from returning values in the return section for elm code. for view, it doesnt matter as only graphs show there, unless you add in the r option as well
+
+Explanation: 0.5x^2 + 0.5x is the sequence for triangular numbers. I used this along with the mapping function for lists to modifiy all elements in the given list (second arg for List.map). I then used brackets, and put a function inside of this. This function will use the range given and then return a list. This list is then within the brackets, mainly to tell elm that inside the brackets is a block of code and to handle the return in that place, otherwise it reads it wrong. Similar to maths, how some parts need to be bracketed
+like:
+
+2\*8\\3\*3
+if the answer wanted is 16/9, this would not occur with bidmas, it would be division done first so 8/3 then *2 then *3 which is 48/3 or 16. This is a totally different answer than 16/9. basically, elm just reads it from left to right as normal parsing does and then gets confused without the brackets.
+````
 
 
 ## 2.2. In-built functions to generate lists
