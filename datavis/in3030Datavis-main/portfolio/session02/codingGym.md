@@ -174,12 +174,11 @@ numberOfAnimals =
 
 
 power : Int
-power =
-    List.product [ 2, 3, 4 ]
+power = List.product [ 2, 3, 4 ]
 
 
 powerTwo : List Int
-powerTwo = List.range 2 4
+powerTwo = List.map (\x -> x * x) (List.range 1 20)
 
 ```
 
@@ -193,6 +192,46 @@ Using the list-summarising functions above, create separate functions to calcula
 - 7 factorial (equivalent to `7 * 6 * 5 * 4 * 3 * 2 * 1`)
 
 {|task)}
+
+Note:
+avg2 results in the same due to the fact that the numbers are evenly distributed within the range. Therefore, you just add the two endpoints together then divide by two and get the midpoint of both numbers a.k.a. the average (of the whole dataset)
+
+avg2 : Int
+avg2 = round( toFloat (start + stop) / 2)
+
+or 
+
+avg2 : Float 
+avg2 = toFloat (start + stop) / 2
+
+I have still done the task using lists though
+
+```elm {l r}
+start : Int
+start = -250
+stop : Int
+stop = -88
+seven : Int
+seven = 7
+one : Int
+one = 1
+
+
+totalNums : Int
+totalNums = List.sum (List.range start stop)
+
+combinedListLength : Int
+combinedListLength = List.length ([] ++ [ "Ripley", "Vasquez", "Bishop", "Burke" ])
+
+averageOfRange : Float
+averageOfRange = toFloat (List.sum (List.range start stop)) / toFloat (List.length (List.range start stop))
+
+factorial : Int
+factorial = List.product (List.range one 7)
+
+
+```
+
 
 ## 2.4 Tuples
 
@@ -217,3 +256,15 @@ Create functions that return tuples or lists of tuples that represent:
 - A list of 2d coordinates (i.e. each coordinate requiring a pair of coordinate values, but a number of them)
 
 {|task)}
+
+```elm {l r}
+yA : (String , Int)
+yA = ("Yusuf Ahmed", 2700)
+
+point : (Float,Float,Float)
+point = (10.09999990, 0.30000004, 2)
+
+coords : List (Float,Float)
+coords = [(0,4),(9,5),(4,1),(2,3)]
+
+```
