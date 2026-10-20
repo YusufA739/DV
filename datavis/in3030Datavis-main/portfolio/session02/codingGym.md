@@ -19,7 +19,7 @@ In the previous gym you created functions that generated single values such as a
 
 Lists are indicated with square brackets and items separated with commas. Lists can also be empty. For example:
 
-```elm {l}
+```elm {l r}
 people : List String
 people =
     [ "Ada Lovelace", "Alan Turing", "Jacques Bertin" ]
@@ -28,6 +28,19 @@ people =
 birthYears : List Int
 birthYears =
     [ 1815, 1912, 1918 ]
+
+
+integer1 : Int
+integer1 = ceiling (10/3)
+
+integerList : List Int
+integerList = [integer1]
+
+listInts : List Int
+listInts = List.append birthYears integerList
+
+listInts2 : List Int
+listInts2 = listInts ++ birthYears
 
 
 todoList : List String
@@ -47,6 +60,36 @@ Create separate functions, each in their own code block, that display the follow
 - A list of mammals that have eight legs.
 
 {|task)}
+
+```elm {l r}
+cities : List String
+cities = ["Sydney","Perth","Paris","France"]
+
+integers : List Int
+integers = List.range 70 75
+
+triangularNo : List Float
+triangularNo = List.map (\x -> 0.5*(x^2) + 0.5*x) (List.map toFloat (List.range 1 20))
+
+reciprocal : List Float
+reciprocal = List.map (\x -> 1/x) (List.map (\x -> toFloat x) (List.range 1 5))
+
+colours : List String
+colours = ["red","orange","yellow","green","blue","indigo","violet"]
+
+mammals : List String
+mammals = []
+
+```
+
+````markdown
+note for mammals: no mammal has eight legs, I just checked a google search for it. There's spider, octopus but spiders are not mammals and neither are octopi so i've left it blank
+
+Notes for me:
+made some cool functions. Check commit if you want to see old message. Took
+up way too much space for my liking
+````
+
 
 ## 2.2. In-built functions to generate lists
 
@@ -85,6 +128,36 @@ Choosing from the list-generating functions above, create separate functions to 
 
 {|task)}
 
+```elm {l r}
+numbers : List Int
+numbers = List.range 1992 2023
+
+negNumbers : List Int
+negNumbers = List.range -250 -88
+
+travellers : List String
+travellers = "Yusuf" :: [ "Ripley", "Vasquez", "Bishop", "Burke" ]
+
+dozenList : List String
+dozenList = List.repeat 12 "dozen"
+
+animals : List String
+animals = ["giraffe","flatworm","mouse"]
+
+veg : List String
+veg = ["carrot","aubergine","cucumber"]
+
+minerals : List String
+minerals = ["uraninite","trinitite","torbernite"]
+
+
+singleList : List String
+singleList = List.append animals (List.append veg minerals)
+
+
+```
+
+
 ## 2.3. Summarising Lists
 
 Elm has some in-built functions that can summarise the contents of a list including [List.length](https://package.elm-lang.org/packages/elm/core/latest/List#length), [List.sum](https://package.elm-lang.org/packages/elm/core/latest/List#sum) and [List.product](https://package.elm-lang.org/packages/elm/core/latest/List#product). For example:
@@ -103,6 +176,11 @@ numberOfAnimals =
 power : Int
 power =
     List.product [ 2, 3, 4 ]
+
+
+powerTwo : List Int
+powerTwo = List.range 2 4
+
 ```
 
 {(task|}
@@ -121,6 +199,8 @@ Using the list-summarising functions above, create separate functions to calcula
 Sometimes we might wish to operate on a very small collection of items rather than a list of unspecified length. For this we can use a [tuple](https://package.elm-lang.org/packages/elm/core/latest/Tuple) which can contain two or three items only. An unlike a list, the items do not need to be of the same type.
 
 Tuples are indicated with round rather than square brackets. For example:
+
+Tuples in Python are usually immutable records
 
 ```elm {l r}
 ada : ( String, Int )

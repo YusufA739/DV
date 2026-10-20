@@ -84,12 +84,10 @@ myFavouriteNumber =
 
 You can create your own function in a _code block_ in your document by using a pair of triple backticks as follows:
 
-````elm {l r}
 ```elm {l r}
 name : String
 name = "HELLO"
 ```
-````
 
 ````
 ```elm {l r}
