@@ -145,7 +145,7 @@ animals : List String
 animals = ["giraffe","flatworm","mouse"]
 
 veg : List String
-veg = ["carrot","aubergine","cucumber"]
+veg = ["kale","lettuce","tomato"]
 
 minerals : List String
 minerals = ["uraninite","trinitite","torbernite"]
