@@ -213,3 +213,14 @@ The graph removes the y axis, but it still includes height of bars. Also has hor
 Overall, meets some principles, such as reduced non-data ink, but could be reduced more. Also, overlapping data scopes for different visual aspects of the graph (colouring for count and bar height for count)
 
 {|annotation)}
+
+Question 2
+
+Done in same folder
+ - newHistogram.md
+
+Question 3
+
+ Image in folder as well
+
+![Cycling Diagram](cycling.png)
