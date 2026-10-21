@@ -1,0 +1,310 @@
+<!DOCTYPE html><html><head>
+      <title>newHistogram</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:\Users\yusuf\.vscode\extensions\gicentre.markdown-preview-enhanced-with-litvis-0.31.0\node_modules\mume-with-litvis\dependencies\katex\katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      /**
+ * prism.js Github theme based on GitHub's theme.
+ * @author Sam Clarke
+ */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #333;
+  background: none;
+  font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.4;
+
+  -moz-tab-size: 8;
+  -o-tab-size: 8;
+  tab-size: 8;
+
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+  padding: .8em;
+  overflow: auto;
+  /* border: 1px solid #ddd; */
+  border-radius: 3px;
+  /* background: #fff; */
+  background: #f5f5f5;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+  padding: .1em;
+  border-radius: .3em;
+  white-space: normal;
+  background: #f5f5f5;
+}
+
+.token.comment,
+.token.blockquote {
+  color: #969896;
+}
+
+.token.cdata {
+  color: #183691;
+}
+
+.token.doctype,
+.token.punctuation,
+.token.variable,
+.token.macro.property {
+  color: #333;
+}
+
+.token.operator,
+.token.important,
+.token.keyword,
+.token.rule,
+.token.builtin {
+  color: #a71d5d;
+}
+
+.token.string,
+.token.url,
+.token.regex,
+.token.attr-value {
+  color: #183691;
+}
+
+.token.property,
+.token.number,
+.token.boolean,
+.token.entity,
+.token.atrule,
+.token.constant,
+.token.symbol,
+.token.command,
+.token.code {
+  color: #0086b3;
+}
+
+.token.tag,
+.token.selector,
+.token.prolog {
+  color: #63a35c;
+}
+
+.token.function,
+.token.namespace,
+.token.pseudo-element,
+.token.class,
+.token.class-name,
+.token.pseudo-class,
+.token.id,
+.token.url-reference .token.variable,
+.token.attr-name {
+  color: #795da3;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+.token.title,
+.token.title .token.punctuation {
+  font-weight: bold;
+  color: #1d3e81;
+}
+
+.token.list {
+  color: #ed6a43;
+}
+
+.token.inserted {
+  background-color: #eaffea;
+  color: #55a532;
+}
+
+.token.deleted {
+  background-color: #ffecec;
+  color: #bd2c00;
+}
+
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+
+/* JSON */
+.language-json .token.property {
+  color: #183691;
+}
+
+.language-markup .token.tag .token.punctuation {
+  color: #333;
+}
+
+/* CSS */
+code.language-css,
+.language-css .token.function {
+  color: #0086b3;
+}
+
+/* YAML */
+.language-yaml .token.atrule {
+  color: #63a35c;
+}
+
+code.language-yaml {
+  color: #183691;
+}
+
+/* Ruby */
+.language-ruby .token.function {
+  color: #333;
+}
+
+/* Markdown */
+.language-markdown .token.url {
+  color: #795da3;
+}
+
+/* Makefile */
+.language-makefile .token.symbol {
+  color: #795da3;
+}
+
+.language-makefile .token.variable {
+  color: #183691;
+}
+
+.language-makefile .token.builtin {
+  color: #0086b3;
+}
+
+/* Bash */
+.language-bash .token.keyword {
+  color: #0086b3;
+}
+
+/* highlight */
+pre[data-line] {
+  position: relative;
+  padding: 1em 0 1em 3em;
+}
+pre[data-line] .line-highlight-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  display: block;
+  width: 100%;
+}
+
+pre[data-line] .line-highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: inherit 0;
+  margin-top: 1em;
+  background: hsla(24, 20%, 50%,.08);
+  background: linear-gradient(to right, hsla(24, 20%, 50%,.1) 70%, hsla(24, 20%, 50%,0));
+  pointer-events: none;
+  line-height: inherit;
+  white-space: pre;
+}
+
+pre[data-line] .line-highlight:before, 
+pre[data-line] .line-highlight[data-end]:after {
+  content: attr(data-start);
+  position: absolute;
+  top: .4em;
+  left: .6em;
+  min-width: 1em;
+  padding: 0 .5em;
+  background-color: hsla(24, 20%, 50%,.4);
+  color: hsl(24, 20%, 95%);
+  font: bold 65%/1.5 sans-serif;
+  text-align: center;
+  vertical-align: .3em;
+  border-radius: 999px;
+  text-shadow: none;
+  box-shadow: 0 1px white;
+}
+
+pre[data-line] .line-highlight[data-end]:after {
+  content: attr(data-end);
+  top: auto;
+  bottom: .4em;
+}html body{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ul,html body>ol{margin-bottom:16px}html body ul,html body ol{padding-left:2em}html body ul.no-list,html body ol.no-list{padding:0;list-style-type:none}html body ul ul,html body ul ol,html body ol ol,html body ol ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:bold;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:bold}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em !important;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::before,html body code::after{letter-spacing:-0.2em;content:"\00a0"}html body pre>code{padding:0;margin:0;font-size:.85em !important;word-break:normal;white-space:pre;background:transparent;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;font-size:.85em !important;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:before,html body pre tt:before,html body pre code:after,html body pre tt:after{content:normal}html body p,html body blockquote,html body ul,html body ol,html body dl,html body pre{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body pre,html body code{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview .pagebreak,.markdown-preview .newpage{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center !important}.markdown-preview:not([for="preview"]) .code-chunk .btn-group{display:none}.markdown-preview:not([for="preview"]) .code-chunk .status{display:none}.markdown-preview:not([for="preview"]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,0.66);border:4px solid rgba(150,150,150,0.66);background-clip:content-box}html body[for="html-export"]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0}@media screen and (min-width:914px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{font-size:14px !important;padding:1em}}@media print{html body[for="html-export"]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for="html-export"]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,0.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,0.66);border:4px solid rgba(150,150,150,0.66);background-clip:content-box}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p,html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div{display:inline}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% -  300px);padding:2em calc(50% - 457px -  300px/2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for="html-export"]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for="html-export"]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+    </head>
+    <body for="html-export">
+      <div class="mume markdown-preview  ">
+      <p>My new histogram:</p>
+<pre data-role="codeBlock" data-info="elm {l v}" class="language-elm"><span class="token hvariable">histogram</span> <span class="token operator">:</span> <span class="token constant">Spec</span>
+<span class="token hvariable">histogram</span> <span class="token operator">=</span>
+    <span class="token keyword keyword-let">let</span>
+        <span class="token hvariable">cfg</span> <span class="token operator">=</span> 
+            <span class="token hvariable">configure</span>
+                <span class="token operator">&lt;&lt;</span> <span class="token hvariable">configuration</span> <span class="token punctuation">(</span><span class="token hvariable">coView</span> <span class="token punctuation">[</span><span class="token hvariable">vicoStroke</span> <span class="token constant">Nothing</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+                <span class="token operator">&lt;&lt;</span> <span class="token hvariable">configuration</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token hvariable">coAxis</span> <span class="token punctuation">[</span>
+                    <span class="token hvariable">axcoDomain</span> <span class="token constant">False</span><span class="token punctuation">,</span>
+                    <span class="token hvariable">axcoGrid</span> <span class="token constant">False</span><span class="token punctuation">,</span>
+                    <span class="token hvariable">axcoLabels</span> <span class="token constant">True</span><span class="token punctuation">,</span>
+                    <span class="token hvariable">axcoTicks</span> <span class="token constant">False</span><span class="token punctuation">,</span>
+                    <span class="token hvariable">axcoTitleFontSize</span> <span class="token number">10</span>
+                <span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+                
+        <span class="token hvariable">enc</span> <span class="token operator">=</span>
+            <span class="token hvariable">encoding</span>
+                <span class="token operator">&lt;&lt;</span> <span class="token hvariable">position</span> <span class="token constant">X</span> <span class="token punctuation">[</span> <span class="token hvariable">pName</span> <span class="token string">&quot;IMDB Rating&quot;</span><span class="token punctuation">,</span> <span class="token hvariable">pBin</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                <span class="token operator">&lt;&lt;</span> <span class="token hvariable">position</span> <span class="token constant">Y</span> <span class="token punctuation">[</span>
+                    <span class="token hvariable">pAggregate</span> <span class="token hvariable">opCount</span><span class="token punctuation">,</span>
+                    <span class="token hvariable">pAxis</span> <span class="token punctuation">[</span><span class="token hvariable">axValues</span> <span class="token punctuation">(</span><span class="token hvariable">nums</span> <span class="token punctuation">[</span> <span class="token number">500</span><span class="token punctuation">,</span><span class="token number">1000</span><span class="token punctuation">,</span> <span class="token number">0</span> <span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+                    <span class="token hvariable">axTitle</span> <span class="token string">&quot;&quot;</span>
+                    <span class="token punctuation">]</span>
+                <span class="token punctuation">]</span>
+                <span class="token operator">&lt;&lt;</span> <span class="token hvariable">color</span> <span class="token punctuation">[</span>
+                    <span class="token hvariable">mName</span> <span class="token string">&quot;IMDB Rating&quot;</span><span class="token punctuation">,</span>
+                    <span class="token hvariable">mOrdinal</span><span class="token punctuation">,</span>
+                    <span class="token hvariable">mLegend</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span>
+    <span class="token keyword keyword-in">in</span>
+    <span class="token hvariable">toVegaLite</span> <span class="token punctuation">[</span><span class="token hvariable">width</span> <span class="token number">500</span><span class="token punctuation">,</span> <span class="token hvariable">height</span> <span class="token punctuation">(</span><span class="token number">500</span> <span class="token operator">/</span><span class="token number">1.62</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token hvariable">cfg</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token hvariable">data</span><span class="token punctuation">,</span> <span class="token hvariable">enc</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token hvariable">bar</span> <span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token punctuation">]</span>
+</pre><div data-role="litvisOutput" style="display: inline;"><p interactive="false" style="display: inline-block"><!--?xml version="1.0" encoding="utf-8"?-->
+
+<svg xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" version="1.1" class="marks" width="552" height="349.641975308642" viewBox="0 0 552 349.641975308642"><rect width="552" height="349.641975308642" fill="white"/><g fill="none" stroke-miterlimit="10" transform="translate(47,10)"><g class="mark-group role-frame root" role="graphics-object" aria-roledescription="group mark container"><g transform="translate(0,0)"><path class="background" aria-hidden="true" d="M0,0h500v308.641975308642h-500Z"/><g><g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="X-axis titled &apos;IMDB Rating (binned)&apos; for a linear scale with values from 1 to 10"><g transform="translate(0.5,309.141975308642)"><path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none"/><g><g class="mark-text role-axis-label" pointer-events="none"><text text-anchor="start" transform="translate(0,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1.0</text><text text-anchor="middle" transform="translate(55.55555555555555,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2.0</text><text text-anchor="middle" transform="translate(111.1111111111111,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">3.0</text><text text-anchor="middle" transform="translate(166.66666666666666,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">4.0</text><text text-anchor="middle" transform="translate(222.2222222222222,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">5.0</text><text text-anchor="middle" transform="translate(277.77777777777777,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">6.0</text><text text-anchor="middle" transform="translate(333.3333333333333,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">7.0</text><text text-anchor="middle" transform="translate(388.8888888888889,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">8.0</text><text text-anchor="middle" transform="translate(444.4444444444444,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">9.0</text><text text-anchor="end" transform="translate(500,10)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">10.0</text></g><g class="mark-text role-axis-title" pointer-events="none"><text text-anchor="middle" transform="translate(250,24)" font-family="sans-serif" font-size="10px" font-weight="bold" fill="#000" opacity="1">IMDB Rating (binned)</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g></g><g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="Y-axis for a linear scale with values from 0 to 1,000"><g transform="translate(0.5,0.5)"><path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none"/><g><g class="mark-text role-axis-label" pointer-events="none"><text text-anchor="end" transform="translate(-2,311.641975308642)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">0</text><text text-anchor="end" transform="translate(-2,157.320987654321)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">500</text><text text-anchor="end" transform="translate(-2,3)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1,000</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g></g><g class="mark-rect role-mark marks" role="graphics-object" aria-roledescription="rect mark container"><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 100; IMDB Rating: 6.1" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,33.95061728395061h54.55555555555554v30.864197530864196h-54.55555555555554Z" fill="rgb(71, 148, 199)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 106; IMDB Rating: 6.9" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,275.9259259259259h54.55555555555554v32.71604938271605h-54.55555555555554Z" fill="rgb(51, 130, 190)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 103; IMDB Rating: 6.8" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,244.13580246913583h54.55555555555554v31.7901234567901h-54.55555555555554Z" fill="rgb(53, 132, 191)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 19; IMDB Rating: 3.4" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,286.11111111111114h54.55555555555556v5.864197530864146h-54.55555555555556Z" fill="rgb(157, 200, 226)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 46; IMDB Rating: 7.7" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,258.3333333333333h54.5555555555556v14.197530864197574h-54.5555555555556Z" fill="rgb(33, 112, 179)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 10; IMDB Rating: 3.8" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,301.2345679012346h54.55555555555556v3.086419753086375h-54.55555555555556Z" fill="rgb(144, 194, 222)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 80; IMDB Rating: 5.8" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,259.87654320987656h54.55555555555557v24.69135802469134h-54.55555555555557Z" fill="rgb(80, 154, 202)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 83; IMDB Rating: 7" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,79.93827160493828h54.5555555555556v25.617283950617264h-54.5555555555556Z" fill="rgb(48, 128, 188)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 69; IMDB Rating: 7.5" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,213.58024691358023h54.5555555555556v21.296296296296333h-54.5555555555556Z" fill="rgb(37, 117, 181)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 24; IMDB Rating: 8.4" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,287.65432098765433h54.555555555555486v7.407407407407391h-54.555555555555486Z" fill="rgb(20, 95, 166)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 5; IMDB Rating: 2.5" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,300.61728395061726h54.55555555555555v1.5432098765432443h-54.55555555555555Z" fill="rgb(184, 213, 234)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 6; IMDB Rating: 8.9" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,306.7901234567901h54.555555555555486v1.8518518518518476h-54.555555555555486Z" fill="rgb(14, 83, 154)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 30; IMDB Rating: 8.1" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,261.41975308641975h54.555555555555486v9.259259259259238h-54.555555555555486Z" fill="rgb(26, 102, 172)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 78; IMDB Rating: 5.6" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,212.03703703703707h54.55555555555557v24.074074074074048h-54.55555555555557Z" fill="rgb(85, 159, 205)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 93; IMDB Rating: 6.3" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,93.20987654320989h54.55555555555554v28.703703703703695h-54.55555555555554Z" fill="rgb(66, 143, 197)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 100; IMDB Rating: 7.1" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,105.55555555555554h54.5555555555556v30.864197530864203h-54.5555555555556Z" fill="rgb(46, 126, 187)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 77; IMDB Rating: 5.7" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,236.11111111111111h54.55555555555557v23.765432098765444h-54.55555555555557Z" fill="rgb(83, 156, 204)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 7; IMDB Rating: 3.2" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,279.9382716049383h54.55555555555556v2.160493827160508h-54.55555555555556Z" fill="rgb(164, 204, 228)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 95; IMDB Rating: 6" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,4.629629629629633h54.55555555555554v29.32098765432098h-54.55555555555554Z" fill="rgb(74, 150, 200)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 100; IMDB Rating: 6.4" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,121.91358024691358h54.55555555555554v30.86419753086419h-54.55555555555554Z" fill="rgb(63, 141, 195)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 80; IMDB Rating: 7.4" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,188.88888888888889h54.5555555555556v24.69135802469134h-54.5555555555556Z" fill="rgb(39, 119, 183)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 60; IMDB Rating: 5.4" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,173.4567901234568h54.55555555555557v18.518518518518505h-54.55555555555557Z" fill="rgb(91, 163, 207)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 45; IMDB Rating: 4.9" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,294.75308641975306h54.55555555555554v13.888888888888914h-54.55555555555554Z" fill="rgb(107, 173, 212)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 76; IMDB Rating: 7.6" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,234.87654320987656h54.5555555555556v23.456790123456756h-54.5555555555556Z" fill="rgb(35, 114, 180)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 35; IMDB Rating: 4.6" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,258.02469135802465h54.55555555555554v10.802469135802482h-54.55555555555554Z" fill="rgb(117, 178, 215)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 101; IMDB Rating: 6.6" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,179.01234567901236h54.55555555555554v31.172839506172835h-54.55555555555554Z" fill="rgb(58, 137, 193)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 110; IMDB Rating: 6.7" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,210.1851851851852h54.55555555555554v33.950617283950635h-54.55555555555554Z" fill="rgb(56, 135, 192)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 84; IMDB Rating: 7.3" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,162.96296296296296h54.5555555555556v25.925925925925924h-54.5555555555556Z" fill="rgb(42, 121, 184)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 78; IMDB Rating: 5.9" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,284.5679012345679h54.55555555555557v24.074074074074076h-54.55555555555557Z" fill="rgb(77, 152, 201)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 11; IMDB Rating: 3.7" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,297.8395061728395h54.55555555555556v3.395061728395092h-54.55555555555556Z" fill="rgb(147, 195, 223)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 34; IMDB Rating: 8.2" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,270.679012345679h54.555555555555486v10.493827160493879h-54.555555555555486Z" fill="rgb(24, 100, 170)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 8; IMDB Rating: 8.6" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,299.0740740740741h54.555555555555486v2.4691358024691112h-54.555555555555486Z" fill="rgb(17, 90, 162)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 92; IMDB Rating: 6.2" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,64.81481481481481h54.55555555555554v28.395061728395078h-54.55555555555554Z" fill="rgb(68, 146, 198)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 44; IMDB Rating: 5.1" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,125.92592592592594h54.55555555555557v13.580246913580211h-54.55555555555557Z" fill="rgb(101, 169, 210)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 22; IMDB Rating: 4.4" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,243.82716049382717h54.55555555555554v6.790123456790127h-54.55555555555554Z" fill="rgb(124, 182, 217)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 41; IMDB Rating: 5" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,113.27160493827161h54.55555555555557v12.65432098765433h-54.55555555555557Z" fill="rgb(104, 171, 211)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 13; IMDB Rating: 3.3" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,282.0987654320988h54.55555555555556v4.0123456790123555h-54.55555555555556Z" fill="rgb(160, 202, 227)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 51; IMDB Rating: 8" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,245.679012345679h54.555555555555486v15.740740740740733h-54.555555555555486Z" fill="rgb(27, 105, 173)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 39; IMDB Rating: 4.8" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,282.71604938271605h54.55555555555554v12.03703703703701h-54.55555555555554Z" fill="rgb(110, 175, 213)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 86; IMDB Rating: 7.2" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,136.41975308641975h54.5555555555556v26.543209876543216h-54.5555555555556Z" fill="rgb(44, 123, 186)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 67; IMDB Rating: 7.8" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,272.5308641975309h54.5555555555556v20.679012345678984h-54.5555555555556Z" fill="rgb(31, 110, 177)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 24; IMDB Rating: 4.3" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,236.41975308641975h54.55555555555554v7.407407407407419h-54.55555555555554Z" fill="rgb(127, 184, 218)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 21; IMDB Rating: 8.3" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,281.17283950617286h54.555555555555486v6.481481481481467h-54.555555555555486Z" fill="rgb(22, 97, 168)"/><path aria-label="IMDB Rating (binned): 7 &#x2013; 8; Count of Records: 50; IMDB Rating: 7.9" role="graphics-symbol" aria-roledescription="bar" d="M334.3333333333333,293.2098765432099h54.5555555555556v15.432098765432102h-54.5555555555556Z" fill="rgb(29, 107, 175)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 20; IMDB Rating: 4.1" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,227.77777777777777h54.55555555555554v6.172839506172835h-54.55555555555554Z" fill="rgb(134, 188, 220)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 66; IMDB Rating: 5.3" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,153.08641975308643h54.55555555555557v20.37037037037038h-54.55555555555557Z" fill="rgb(94, 165, 208)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 44; IMDB Rating: 5.2" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,139.50617283950615h54.55555555555557v13.580246913580282h-54.55555555555557Z" fill="rgb(97, 167, 209)"/><path aria-label="IMDB Rating (binned): 6 &#x2013; 7; Count of Records: 85; IMDB Rating: 6.5" role="graphics-symbol" aria-roledescription="bar" d="M278.77777777777777,152.77777777777777h54.55555555555554v26.234567901234584h-54.55555555555554Z" fill="rgb(61, 139, 194)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 24; IMDB Rating: 4.5" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,250.6172839506173h54.55555555555554v7.407407407407362h-54.55555555555554Z" fill="rgb(120, 180, 216)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 8; IMDB Rating: 8.8" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,304.32098765432096h54.555555555555486v2.469135802469168h-54.555555555555486Z" fill="rgb(15, 86, 157)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 12; IMDB Rating: 3.5" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,291.9753086419753h54.55555555555556v3.7037037037036953h-54.55555555555556Z" fill="rgb(154, 199, 225)"/><path aria-label="IMDB Rating (binned): 5 &#x2013; 6; Count of Records: 65; IMDB Rating: 5.5" role="graphics-symbol" aria-roledescription="bar" d="M223.2222222222222,191.97530864197532h54.55555555555557v20.06172839506175h-54.55555555555557Z" fill="rgb(88, 161, 206)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 45; IMDB Rating: 4.7" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,268.82716049382714h54.55555555555554v13.888888888888914h-54.55555555555554Z" fill="rgb(113, 176, 214)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 14; IMDB Rating: 3.9" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,304.32098765432096h54.55555555555556v4.320987654321016h-54.55555555555556Z" fill="rgb(141, 192, 221)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 4; IMDB Rating: 3" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,277.77777777777777h54.55555555555556v1.234567901234584h-54.55555555555556Z" fill="rgb(170, 207, 230)"/><path aria-label="IMDB Rating (binned): 9 &#x2013; 10; Count of Records: 1; IMDB Rating: 9" role="graphics-symbol" aria-roledescription="bar" d="M445.4444444444444,307.4074074074074h54.5555555555556v0.3086419753086602h-54.5555555555556Z" fill="rgb(13, 81, 152)"/><path aria-label="IMDB Rating (binned): 9 &#x2013; 10; Count of Records: 2; IMDB Rating: 9.2" role="graphics-symbol" aria-roledescription="bar" d="M445.4444444444444,308.0246913580247h54.5555555555556v0.6172839506172636h-54.5555555555556Z" fill="rgb(11, 76, 147)"/><path aria-label="IMDB Rating (binned): 1 &#x2013; 2; Count of Records: 1; IMDB Rating: 1.5" role="graphics-symbol" aria-roledescription="bar" d="M1,307.4074074074074h54.55555555555555v0.3086419753086602h-54.55555555555555Z" fill="rgb(203, 223, 240)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 7; IMDB Rating: 3.6" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,295.679012345679h54.55555555555556v2.160493827160508h-54.55555555555556Z" fill="rgb(151, 197, 224)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 5; IMDB Rating: 2.2" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,296.6049382716049h54.55555555555555v1.5432098765432443h-54.55555555555555Z" fill="rgb(192, 217, 237)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 9; IMDB Rating: 8.7" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,301.5432098765432h54.555555555555486v2.7777777777777715h-54.555555555555486Z" fill="rgb(16, 88, 159)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 7; IMDB Rating: 2.6" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,302.1604938271605h54.55555555555555v2.160493827160451h-54.55555555555555Z" fill="rgb(181, 212, 233)"/><path aria-label="IMDB Rating (binned): 8 &#x2013; 9; Count of Records: 13; IMDB Rating: 8.5" role="graphics-symbol" aria-roledescription="bar" d="M389.8888888888889,295.0617283950617h54.555555555555486v4.0123456790123555h-54.555555555555486Z" fill="rgb(18, 92, 164)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 4; IMDB Rating: 2.7" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,304.32098765432096h54.55555555555555v1.234567901234584h-54.55555555555555Z" fill="rgb(178, 211, 232)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 4; IMDB Rating: 2.3" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,298.14814814814815h54.55555555555555v1.2345679012345272h-54.55555555555555Z" fill="rgb(189, 216, 236)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 8; IMDB Rating: 4.2" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,233.9506172839506h54.55555555555554v2.4691358024691397h-54.55555555555554Z" fill="rgb(131, 186, 219)"/><path aria-label="IMDB Rating (binned): 4 &#x2013; 5; Count of Records: 11; IMDB Rating: 4" role="graphics-symbol" aria-roledescription="bar" d="M167.66666666666666,224.3827160493827h54.55555555555554v3.3950617283950635h-54.55555555555554Z" fill="rgb(137, 190, 221)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 4; IMDB Rating: 2.8" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,305.55555555555554h54.55555555555555v1.234567901234584h-54.55555555555555Z" fill="rgb(175, 209, 231)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 6; IMDB Rating: 2.9" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,306.7901234567901h54.55555555555555v1.8518518518518476h-54.55555555555555Z" fill="rgb(173, 208, 230)"/><path aria-label="IMDB Rating (binned): 1 &#x2013; 2; Count of Records: 1; IMDB Rating: 1.4" role="graphics-symbol" aria-roledescription="bar" d="M1,307.0987654320988h54.55555555555555v0.3086419753086034h-54.55555555555555Z" fill="rgb(205, 224, 241)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 2; IMDB Rating: 2.1" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,295.98765432098764h54.55555555555555v0.6172839506172636h-54.55555555555555Z" fill="rgb(194, 218, 237)"/><path aria-label="IMDB Rating (binned): 1 &#x2013; 2; Count of Records: 2; IMDB Rating: 1.7" role="graphics-symbol" aria-roledescription="bar" d="M1,308.0246913580247h54.55555555555555v0.6172839506172636h-54.55555555555555Z" fill="rgb(198, 220, 239)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 4; IMDB Rating: 2.4" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,299.3827160493827h54.55555555555555v1.234567901234584h-54.55555555555555Z" fill="rgb(187, 214, 235)"/><path aria-label="IMDB Rating (binned): 3 &#x2013; 4; Count of Records: 3; IMDB Rating: 3.1" role="graphics-symbol" aria-roledescription="bar" d="M112.1111111111111,279.01234567901236h54.55555555555556v0.9259259259259238h-54.55555555555556Z" fill="rgb(167, 205, 229)"/><path aria-label="IMDB Rating (binned): 1 &#x2013; 2; Count of Records: 1; IMDB Rating: 1.6" role="graphics-symbol" aria-roledescription="bar" d="M1,307.71604938271605h54.55555555555555v0.3086419753086602h-54.55555555555555Z" fill="rgb(200, 222, 240)"/><path aria-label="IMDB Rating (binned): 2 &#x2013; 3; Count of Records: 2; IMDB Rating: 2" role="graphics-symbol" aria-roledescription="bar" d="M56.55555555555555,295.3703703703704h54.55555555555555v0.6172839506172636h-54.55555555555555Z" fill="rgb(196, 219, 238)"/><path aria-label="IMDB Rating (binned): 9 &#x2013; 10; Count of Records: 1; IMDB Rating: 9.1" role="graphics-symbol" aria-roledescription="bar" d="M445.4444444444444,307.71604938271605h54.5555555555556v0.3086419753086602h-54.5555555555556Z" fill="rgb(12, 79, 149)"/></g></g><path class="foreground" aria-hidden="true" d="" display="none"/></g></g></g></svg></p></div>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

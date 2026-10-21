@@ -1,0 +1,528 @@
+<!DOCTYPE html><html ns-role="label" ns-label-name="task" ns-label-kind="paired"><head>
+      <title>practicalExercises</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:\Users\yusuf\.vscode\extensions\gicentre.markdown-preview-enhanced-with-litvis-0.31.0\node_modules\mume-with-litvis\dependencies\katex\katex.min.css">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <style>
+      /**
+ * prism.js Github theme based on GitHub's theme.
+ * @author Sam Clarke
+ */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #333;
+  background: none;
+  font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.4;
+
+  -moz-tab-size: 8;
+  -o-tab-size: 8;
+  tab-size: 8;
+
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+  padding: .8em;
+  overflow: auto;
+  /* border: 1px solid #ddd; */
+  border-radius: 3px;
+  /* background: #fff; */
+  background: #f5f5f5;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+  padding: .1em;
+  border-radius: .3em;
+  white-space: normal;
+  background: #f5f5f5;
+}
+
+.token.comment,
+.token.blockquote {
+  color: #969896;
+}
+
+.token.cdata {
+  color: #183691;
+}
+
+.token.doctype,
+.token.punctuation,
+.token.variable,
+.token.macro.property {
+  color: #333;
+}
+
+.token.operator,
+.token.important,
+.token.keyword,
+.token.rule,
+.token.builtin {
+  color: #a71d5d;
+}
+
+.token.string,
+.token.url,
+.token.regex,
+.token.attr-value {
+  color: #183691;
+}
+
+.token.property,
+.token.number,
+.token.boolean,
+.token.entity,
+.token.atrule,
+.token.constant,
+.token.symbol,
+.token.command,
+.token.code {
+  color: #0086b3;
+}
+
+.token.tag,
+.token.selector,
+.token.prolog {
+  color: #63a35c;
+}
+
+.token.function,
+.token.namespace,
+.token.pseudo-element,
+.token.class,
+.token.class-name,
+.token.pseudo-class,
+.token.id,
+.token.url-reference .token.variable,
+.token.attr-name {
+  color: #795da3;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+.token.title,
+.token.title .token.punctuation {
+  font-weight: bold;
+  color: #1d3e81;
+}
+
+.token.list {
+  color: #ed6a43;
+}
+
+.token.inserted {
+  background-color: #eaffea;
+  color: #55a532;
+}
+
+.token.deleted {
+  background-color: #ffecec;
+  color: #bd2c00;
+}
+
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+
+/* JSON */
+.language-json .token.property {
+  color: #183691;
+}
+
+.language-markup .token.tag .token.punctuation {
+  color: #333;
+}
+
+/* CSS */
+code.language-css,
+.language-css .token.function {
+  color: #0086b3;
+}
+
+/* YAML */
+.language-yaml .token.atrule {
+  color: #63a35c;
+}
+
+code.language-yaml {
+  color: #183691;
+}
+
+/* Ruby */
+.language-ruby .token.function {
+  color: #333;
+}
+
+/* Markdown */
+.language-markdown .token.url {
+  color: #795da3;
+}
+
+/* Makefile */
+.language-makefile .token.symbol {
+  color: #795da3;
+}
+
+.language-makefile .token.variable {
+  color: #183691;
+}
+
+.language-makefile .token.builtin {
+  color: #0086b3;
+}
+
+/* Bash */
+.language-bash .token.keyword {
+  color: #0086b3;
+}
+
+/* highlight */
+pre[data-line] {
+  position: relative;
+  padding: 1em 0 1em 3em;
+}
+pre[data-line] .line-highlight-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  display: block;
+  width: 100%;
+}
+
+pre[data-line] .line-highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: inherit 0;
+  margin-top: 1em;
+  background: hsla(24, 20%, 50%,.08);
+  background: linear-gradient(to right, hsla(24, 20%, 50%,.1) 70%, hsla(24, 20%, 50%,0));
+  pointer-events: none;
+  line-height: inherit;
+  white-space: pre;
+}
+
+pre[data-line] .line-highlight:before, 
+pre[data-line] .line-highlight[data-end]:after {
+  content: attr(data-start);
+  position: absolute;
+  top: .4em;
+  left: .6em;
+  min-width: 1em;
+  padding: 0 .5em;
+  background-color: hsla(24, 20%, 50%,.4);
+  color: hsl(24, 20%, 95%);
+  font: bold 65%/1.5 sans-serif;
+  text-align: center;
+  vertical-align: .3em;
+  border-radius: 999px;
+  text-shadow: none;
+  box-shadow: 0 1px white;
+}
+
+pre[data-line] .line-highlight[data-end]:after {
+  content: attr(data-end);
+  top: auto;
+  bottom: .4em;
+}html body{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ul,html body>ol{margin-bottom:16px}html body ul,html body ol{padding-left:2em}html body ul.no-list,html body ol.no-list{padding:0;list-style-type:none}html body ul ul,html body ul ol,html body ol ol,html body ol ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:bold;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:bold}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em !important;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::before,html body code::after{letter-spacing:-0.2em;content:"\00a0"}html body pre>code{padding:0;margin:0;font-size:.85em !important;word-break:normal;white-space:pre;background:transparent;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;font-size:.85em !important;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:before,html body pre tt:before,html body pre code:after,html body pre tt:after{content:normal}html body p,html body blockquote,html body ul,html body ol,html body dl,html body pre{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body pre,html body code{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview .pagebreak,.markdown-preview .newpage{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center !important}.markdown-preview:not([for="preview"]) .code-chunk .btn-group{display:none}.markdown-preview:not([for="preview"]) .code-chunk .status{display:none}.markdown-preview:not([for="preview"]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,0.66);border:4px solid rgba(150,150,150,0.66);background-clip:content-box}html body[for="html-export"]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0}@media screen and (min-width:914px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{font-size:14px !important;padding:1em}}@media print{html body[for="html-export"]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for="html-export"]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,0.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,0.66);border:4px solid rgba(150,150,150,0.66);background-clip:content-box}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p,html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div{display:inline}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% -  300px);padding:2em calc(50% - 457px -  300px/2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for="html-export"]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for="html-export"]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+    </head>
+    <body for="html-export" ns-role="label-child">
+      <div class="mume markdown-preview  " id="litvis">
+      <style>
+/* narrative schema: C:\Users\yusuf\cuol\DV\datavis\in3030Datavis-main\lectures\narrative-schemas\teaching.yml */
+.todo {
+  font-style: italic;
+  background: yellow;
+}
+
+fieldset {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding-left: 1em;
+}
+legend {
+  font-size:0.9em; font-style: italic; text-align: right;
+}
+
+.aim fieldset {
+    background: #eee;
+    padding: 1em;
+}
+
+.elmExample fieldset {
+  background: #EDFAFF;
+}
+
+.haskellExample fieldset {
+    background: #F9F7FF;
+  }
+
+.elmExample fieldset pre, .haskellExample fieldset pre {
+    border: 0 !important;
+  }
+
+.elmExample fieldset pre, .haskellExample fieldset pre {
+    background-color: rgba(255, 255, 255, 0);
+    padding : 0em;
+    margin : 0em;
+  }
+
+.elmExample, .haskellExample, .task, .annotation {
+  margin-top: 0.1em;
+  margin-bottom: 1em;
+
+}
+
+.task fieldset {
+  background: #fffafa;
+  border-color: #a66;
+}
+
+.annotation fieldset {
+  font-size: 1.2em;
+  font-family: caveat, cursive !important;
+}
+
+.infobox {
+  background: #eee;
+  margin-left: 2em;
+  margin-bottom:1em;
+  padding: 1em;
+  padding-bottom: 0.5em;
+}
+</style><style>@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexend/v26/wlptgwvFAVdoq2_F94zlCfv0bz1WCzsW_LA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/lexend/v26/wlptgwvFAVdoq2_F94zlCfv0bz1WC-UR_LA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQubh3o1vLImiwAVvYawgcf2eVurQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8aOI.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Roboto Slab';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/robotoslab/v36/BngbUXZYTXPIvIBgJJSb6s3BzlRRfKOFbvjovoSWaA.ttf) format('truetype');
+}
+#litvis {
+  font-family: "Lexend", sans-serif;
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.45;
+}
+#litvis h1,
+#litvis h2,
+#litvis h3,
+#litvis h4,
+#litvis h5,
+#litvis h6 {
+  font-family: "Roboto Slab", serif;
+}
+#litvis blockquote {
+  font-family: "Lexend", sans-serif;
+  font-weight: 600;
+  font-size: 12.1pt;
+  background-color: #f6f6f6;
+  margin-right: 2em;
+}
+#litvis blockquote h1,
+#litvis blockquote h2,
+#litvis blockquote h3,
+#litvis blockquote h4,
+#litvis blockquote h5,
+#litvis blockquote h6 {
+  font-family: "Lexend", sans-serif;
+  font-weight: 600;
+}
+#litvis code,
+#litvis pre {
+  background-color: rgba(255, 255, 255, 0);
+}
+#litvis li {
+  margin: 0.5em 0;
+}
+#litvis pre {
+  border: solid 1px #ccc;
+  border-radius: 8px;
+}
+#litvis div[data-role="litvisOutput"] > span {
+  font-family: iosevka, monospace;
+  font-weight: bold;
+  font-size: 17.6pt;
+  display: block;
+  margin-bottom: 0.75em;
+  border-style: none none none solid;
+  border-width: 1px;
+  border-color: #ccc;
+  padding-left: 0.5em;
+}
+#litvis input[type="radio"],
+#litvis input[type="checkbox"],
+#litvis input[type="select"],
+#litvis input[type="range"] {
+  margin-left: 1em;
+}
+#litvis input[type="range"] {
+  min-width: 120px;
+  max-width: 120px;
+}
+</style>
+<h1 class="mume-header" id="session-2-practical-exercises">Session 2: Practical Exercises</h1>
+
+<div class="task" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">Task</legend>
+<p>Use this document as a place to add your answers to the week&apos;s practical exercises.</p>
+</fieldset></div>
+<p>Question 1</p>
+<p>My annotations (in order, if it worked)</p>
+<div class="task" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">Task</legend>
+<ul>
+<li>
+<p>What is a good number of design alternatives to emerge from an initial brainstorming exercise? Why do you think this is the case?</p>
+</li>
+<li>
+<p>To what extent do you agree with Corum&apos;s statement that <em>&quot;the goal of the design process is to find a clear thought and then show it.&quot;</em>?</p>
+</li>
+<li>
+<p>To what extent do you agree with Corum&apos;s statement that <em>&quot;visualization is not counting&quot;</em> and that it should only <em>&quot;find and show <strong>meaningful</strong> patterns&quot;</em>?</p>
+</li>
+<li>
+<p>Where do Corum&apos;s goals fit into Bloom&apos;s taxonomies described above?</p>
+</li>
+</ul>
+</fieldset></div>
+<div class="annotation" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">my annotation</legend>
+<ul>
+<li>
+<p>A first initial design to capture the scope of what data wanted to be collected.</p>
+<p>Then, a few designs that are a bit more refined on what the layout of the data could look like, with multiple different visualisations to exploratively select which is the best representation for the dataset.</p>
+<p>Finally, a single design is chosen and is completed fully for all aspects partially explored or planned in step 2. This designed will be the complete, refined design that covers the scope of visualisation of the data.</p>
+<p>So a minimum of six or seven designs: one initial data scope design, two or three improved visualisations with better scope of data transformation and then finally a design covering all scopes explored in step 2 in more complete detail. Scopes are then dropped from step 2 to step 3 for whichever ones are considered irrelevant for final design, from the group of scopes selected from step 2.</p>
+</li>
+<li>
+<p>Sounds true, although I think it should also include ideas that aren&apos;t clear as well. Being able to represent ideas that are clear in a visual way isn&apos;t improving the cognitive accessibility of the data, as the idea already had a &apos;&quot;clear thought&quot;&apos; behind hit. Being able to take unclear ideas and clarify them for more people improves the cognitive accessibility.</p>
+</li>
+<li>
+<p>I agree mostly. Visualisation shouldn&apos;t require users or viewers to &apos;crunch numbers&apos;. For example, in the UK, items displayed price includes VAT, but in the US, it varies between states as there is no national VAT. State-imposed VAT can vary between towns in the same state as well. Some states may have no VAT as well. This is very confusing for people shopping as they would have to calculate the actual price before the till. If visualisation data had users or viewers doing the same, it would defeat the purpose of the visualisation, which should be to allow users to understand data with low effort without having to do any mathematics.</p>
+<p>However, I do believe some numbers would support the data, when used conservatively. Overuse of numbers can negatively impact users, but no numbers reduces how they anchor the sketch to real-world figures.</p>
+<p>Example:<br>
+Having a graph without values is not helpful as it could be easily replaced with a scribble. It would convey the same level of information but if the graph stated on x and y (Quarterly figures) and (Department Net Profit) with scaling, and had 100% as the initial bar and then increasing and decreasing values, we can see how the department does compared to their initial report. We don&apos;t even need to fill the whole scale with markings, just 100% and maybe 50% and 150% to show the bar&apos;s (linear) scaling.</p>
+</li>
+</ul>
+</fieldset></div>
+<div class="task" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">Task</legend>
+<p>As an example, consider <a href="https://www.theguardian.com/world/2019/jan/14/german-train-delay-scarf-ebay-commute">Sara Weber&apos;s train delay scarf</a>.</p>
+<p><img src="https://staff.city.ac.uk/~jwo/datavis2023b/session02/images/weberScarf.jpg" alt="Train Delay Scarf"> <em>Photo: Sara Weber / Twitter</em></p>
+<p>Is this a data visualization? What elements of it embrace <em>data humanism</em> and <em>feminist data visualization</em>?</p>
+</fieldset></div>
+<div class="annotation" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">my annotation</legend>
+<p>Data humanism - represents Sara Weber&apos;s train journeys and the delays within them. It gives us a small view into a slice of her life and how her train journeys are shaped by the environment around her, with the external factors being out of her control.</p>
+<p>The scarf itself and the fact it was made by a woman, with data collected by and about a woman emphasises and isolates key ideas of feminist data. The focus for the user is on the physical item of clothing itself. It&apos;s more likely to be worn by a woman and the colours used are also indicative; with pink and red having a majority; they can be seen the most out of any other colours.</p>
+</fieldset></div>
+<div class="task" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">Task</legend>
+<p>Can the approach represented by Lupi and Posavec in <em>Dear Data</em> be reconciled with Corum&apos;s assertion that &quot;visualization is not counting&quot;? Apart from the subject matter how does personal visualization differ from other forms of data visualization?</p>
+</fieldset></div>
+<div class="annotation" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">my annotation</legend>
+<p>Yes, as for most of the data visualisations, we can see patterns emerge without knowing exact figures</p>
+<p>For example, we don&apos;t need to count to see Wednesday has Stefanie Posavec walking through more doors than any other day. Apart from Wednesday, all other days have a reasonable amount of door entries.</p>
+<p>We also see she starts and ends the days with the same chunk of doors. We can therefore group the doors into larger, indivisible chunks of doors, and then state where the location of the door group is. So we know the start and end chunks would be same/similar and would most likely be at her house (as she has to return to her house every day to sleep in her bed).</p>
+<p>If we were to see a different set of doors, we could then also use the colours seen in the group to tell whose house she stayed at and slept the night. We should then also expect to see the same group or group of colours in the morning (grouping should be matching similar colours and not in order as the doors could be entered and exited in a slightly different order each time - we also deduce the colour patterns as users without precisely looking at the chart, at a first glance. This is why using differing colours for different places is also a good idea)</p>
+<p>All the above gives ideas as to how Stefanie&apos;s visualisations do not require counting to get the general idea, and even some more nuanced ideas, about her data.</p>
+</fieldset></div>
+<div class="task" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">Task</legend>
+<p>Identify the &quot;data ink&quot; and &quot;non-data ink&quot; in the graphics above. Would you consider any of it &quot;chart junk&quot; ? Why do you think some data visualizations include chart-junk?</p>
+</fieldset></div>
+<div class="annotation" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">my annotation</legend>
+<p>Data Ink has to be the bars in the first image and the pie chart in the second image. Non-Data Ink would be the graphical overlay added to the pie chart which includes fruits, to illustrate the food focus of the polling. It is chart junk however it is useful to make the graph more memorable, rather than just blocks of colour. Each individual seed or colour of the fruit does not convey any information as well however, as stated, it is useful for making the chart more memorable.</p>
+</fieldset></div>
+<div class="task" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">Task</legend>
+<p>What is the lie factor of the following <a href="https://www.bbc.co.uk/news/uk-politics-46738126">visualization produced by the BBC</a>?</p>
+<p><img src="https://staff.city.ac.uk/~jwo/datavis2023b/session02/images/migration.png" alt="BBC Migration graphic"></p>
+</fieldset></div>
+<div class="annotation" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">my annotation</legend>
+<p>The scale between area of the circle and migrants discovered does not match. Circles seem to have overlap making the chart harder to understand. There also seems to be a specific date range chosen as well, with a day with one of the most migrants chosen to be represented by the graph. We can see there are more days with no migrants found than any found. We can see the median for all of the data is very low in comparison to the data range chosen to represent the data.</p>
+</fieldset></div>
+<div class="task" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">Task</legend>
+<p>Consider this <a href="https://www.smashingmagazine.com/2022/07/accessibility-first-approach-chart-visual-design/">description of an accessible chart makeover</a> and an implementation as &apos;accessible heat lane chart&apos; in the <code>bars.md</code> document in your github gallery folder. To what extent is it influenced by Tufte&apos;s minimalism principles and to what extent does it differ?</p>
+<div data-role="litvisOutput" style="display: inline;"><p interactive="false" style="display: inline-block"><!--?xml version="1.0" encoding="utf-8"?-->
+
+<svg xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" version="1.1" class="marks" width="615" height="212" viewBox="0 0 615 212"><rect width="615" height="212" fill="white"/><g fill="none" stroke-miterlimit="10" transform="translate(104,32)"><g class="mark-group role-frame root" role="graphics-object" aria-roledescription="group mark container"><g transform="translate(0,0)"><path class="background" aria-hidden="true" d="M0,0h400v150h-400Z"/><g><g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="X-axis for a linear scale with values from 0 to 240"><g transform="translate(0.5,150.5)"><path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none"/><g><g class="mark-rule role-axis-tick" pointer-events="none"><line transform="translate(0,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(33,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(67,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(100,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(133,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(167,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(200,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(233,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(267,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(300,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(333,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(367,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/><line transform="translate(400,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1"/></g><g class="mark-text role-axis-label" pointer-events="none"><text text-anchor="start" transform="translate(0,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">0</text><text text-anchor="middle" transform="translate(33.33333333333333,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="0">20</text><text text-anchor="middle" transform="translate(66.66666666666666,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">40</text><text text-anchor="middle" transform="translate(100,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="0">60</text><text text-anchor="middle" transform="translate(133.33333333333331,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">80</text><text text-anchor="middle" transform="translate(166.66666666666669,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="0">100</text><text text-anchor="middle" transform="translate(200,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">120</text><text text-anchor="middle" transform="translate(233.33333333333334,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="0">140</text><text text-anchor="middle" transform="translate(266.66666666666663,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">160</text><text text-anchor="middle" transform="translate(300,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="0">180</text><text text-anchor="middle" transform="translate(333.33333333333337,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">200</text><text text-anchor="middle" transform="translate(366.66666666666663,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="0">220</text><text text-anchor="end" transform="translate(400,21)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">240</text></g><g class="mark-rule role-axis-domain" pointer-events="none"><line transform="translate(0,0)" x2="400" y2="0" stroke="#888" stroke-width="1" opacity="1"/></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g></g><g class="mark-rect role-mark layer_0_marks" role="graphics-object" aria-roledescription="rect mark container"><path aria-label="bHorsepower: 120; y: 20; bHorsepower_end: 140; y2: -20; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M205,56.25L228.33333333333334,56.25C229.98907840681534,56.25,231.33333333333334,57.594254926518,231.33333333333334,59.25L231.33333333333334,90.75C231.33333333333334,92.405745073482,229.98907840681534,93.75,228.33333333333334,93.75L205,93.75C203.344254926518,93.75,202,92.405745073482,202,90.75L202,59.25C202,57.594254926518,203.344254926518,56.25,205,56.25Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 160; y: 20; bHorsepower_end: 180; y2: -20; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M271.66666666666663,56.25L295,56.25C296.655745073482,56.25,298,57.594254926518,298,59.25L298,90.75C298,92.405745073482,296.655745073482,93.75,295,93.75L271.66666666666663,93.75C270.0109215931846,93.75,268.66666666666663,92.405745073482,268.66666666666663,90.75L268.66666666666663,59.25C268.66666666666663,57.594254926518,270.0109215931846,56.25,271.66666666666663,56.25Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 140; y: 30; bHorsepower_end: 160; y2: -30; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M238.33333333333334,43.75L261.66666666666663,43.75C263.32241174014865,43.75,264.66666666666663,45.094254926518,264.66666666666663,46.75L264.66666666666663,103.25C264.66666666666663,104.905745073482,263.32241174014865,106.25,261.66666666666663,106.25L238.33333333333334,106.25C236.67758825985135,106.25,235.33333333333334,104.905745073482,235.33333333333334,103.25L235.33333333333334,46.75C235.33333333333334,45.094254926518,236.67758825985135,43.75,238.33333333333334,43.75Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 180; y: 10; bHorsepower_end: 200; y2: -10; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M305,68.75L328.33333333333337,68.75C329.9890784068154,68.75,331.33333333333337,70.094254926518,331.33333333333337,71.75L331.33333333333337,78.25C331.33333333333337,79.905745073482,329.9890784068154,81.25,328.33333333333337,81.25L305,81.25C303.344254926518,81.25,302,79.905745073482,302,78.25L302,71.75C302,70.094254926518,303.344254926518,68.75,305,68.75Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 220; y: 10; bHorsepower_end: 240; y2: -10; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M371.66666666666663,68.75L395,68.75C396.655745073482,68.75,398,70.094254926518,398,71.75L398,78.25C398,79.905745073482,396.655745073482,81.25,395,81.25L371.66666666666663,81.25C370.0109215931846,81.25,368.66666666666663,79.905745073482,368.66666666666663,78.25L368.66666666666663,71.75C368.66666666666663,70.094254926518,370.0109215931846,68.75,371.66666666666663,68.75Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 200; y: 10; bHorsepower_end: 220; y2: -10; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M338.33333333333337,68.75L361.66666666666663,68.75C363.32241174014865,68.75,364.66666666666663,70.094254926518,364.66666666666663,71.75L364.66666666666663,78.25C364.66666666666663,79.905745073482,363.32241174014865,81.25,361.66666666666663,81.25L338.33333333333337,81.25C336.67758825985135,81.25,335.33333333333337,79.905745073482,335.33333333333337,78.25L335.33333333333337,71.75C335.33333333333337,70.094254926518,336.67758825985135,68.75,338.33333333333337,68.75Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 100; y: 40; bHorsepower_end: 120; y2: -40; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M171.66666666666669,31.25L195,31.25C196.655745073482,31.25,198,32.594254926518,198,34.25L198,115.75C198,117.405745073482,196.655745073482,118.75,195,118.75L171.66666666666669,118.75C170.0109215931847,118.75,168.66666666666669,117.405745073482,168.66666666666669,115.75L168.66666666666669,34.25C168.66666666666669,32.594254926518,170.0109215931847,31.25,171.66666666666669,31.25Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 80; y: 60; bHorsepower_end: 100; y2: -60; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M138.33333333333331,6.25L161.66666666666669,6.25C163.32241174014868,6.25,164.66666666666669,7.5942549265179995,164.66666666666669,9.25L164.66666666666669,140.75C164.66666666666669,142.405745073482,163.32241174014868,143.75,161.66666666666669,143.75L138.33333333333331,143.75C136.67758825985132,143.75,135.33333333333331,142.405745073482,135.33333333333331,140.75L135.33333333333331,9.25C135.33333333333331,7.5942549265179995,136.67758825985132,6.25,138.33333333333331,6.25Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 40; y: 10; bHorsepower_end: 60; y2: -10; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M71.66666666666666,68.75L95,68.75C96.655745073482,68.75,98,70.094254926518,98,71.75L98,78.25C98,79.905745073482,96.655745073482,81.25,95,81.25L71.66666666666666,81.25C70.01092159318466,81.25,68.66666666666666,79.905745073482,68.66666666666666,78.25L68.66666666666666,71.75C68.66666666666666,70.094254926518,70.01092159318466,68.75,71.66666666666666,68.75Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 60; y: 50; bHorsepower_end: 80; y2: -50; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M105,18.75L128.33333333333331,18.75C129.9890784068153,18.75,131.33333333333331,20.094254926518,131.33333333333331,21.75L131.33333333333331,128.25C131.33333333333331,129.905745073482,129.9890784068153,131.25,128.33333333333331,131.25L105,131.25C103.344254926518,131.25,102,129.905745073482,102,128.25L102,21.75C102,20.094254926518,103.344254926518,18.75,105,18.75Z" fill="rgb(41, 112, 152)"/></g><g class="mark-rect role-mark layer_1_marks" role="graphics-object" aria-roledescription="rect mark container"><path aria-label="bHorsepower: 120; y: 20; bHorsepower_end: 140; y2: -20; Count: 40" role="graphics-symbol" aria-roledescription="bar" d="M202,59.25h29.333333333333343v31.5h-29.333333333333343Z" fill="rgb(136, 197, 201)"/><path aria-label="bHorsepower: 160; y: 20; bHorsepower_end: 180; y2: -20; Count: 40" role="graphics-symbol" aria-roledescription="bar" d="M268.66666666666663,59.25h29.33333333333337v31.5h-29.33333333333337Z" fill="rgb(136, 197, 201)"/><path aria-label="bHorsepower: 140; y: 30; bHorsepower_end: 160; y2: -30; Count: 60" role="graphics-symbol" aria-roledescription="bar" d="M235.33333333333334,46.75h29.333333333333286v56.5h-29.333333333333286Z" fill="rgb(94, 177, 193)"/><path aria-label="bHorsepower: 180; y: 10; bHorsepower_end: 200; y2: -10; Count: 20" role="graphics-symbol" aria-roledescription="bar" d="M302,71.75h29.33333333333337v6.5h-29.33333333333337Z" fill="rgb(181, 216, 206)"/><path aria-label="bHorsepower: 220; y: 10; bHorsepower_end: 240; y2: -10; Count: 20" role="graphics-symbol" aria-roledescription="bar" d="M368.66666666666663,71.75h29.33333333333337v6.5h-29.33333333333337Z" fill="rgb(181, 216, 206)"/><path aria-label="bHorsepower: 200; y: 10; bHorsepower_end: 220; y2: -10; Count: 20" role="graphics-symbol" aria-roledescription="bar" d="M335.33333333333337,71.75h29.333333333333258v6.5h-29.333333333333258Z" fill="rgb(181, 216, 206)"/><path aria-label="bHorsepower: 100; y: 40; bHorsepower_end: 120; y2: -40; Count: 80" role="graphics-symbol" aria-roledescription="bar" d="M168.66666666666669,34.25h29.333333333333314v81.5h-29.333333333333314Z" fill="rgb(55, 156, 183)"/><path aria-label="bHorsepower: 80; y: 60; bHorsepower_end: 100; y2: -60; Count: 120" role="graphics-symbol" aria-roledescription="bar" d="M135.33333333333331,9.25h29.33333333333337v131.5h-29.33333333333337Z" fill="rgb(41, 112, 152)"/><path aria-label="bHorsepower: 40; y: 10; bHorsepower_end: 60; y2: -10; Count: 20" role="graphics-symbol" aria-roledescription="bar" d="M68.66666666666666,71.75h29.333333333333343v6.5h-29.333333333333343Z" fill="rgb(181, 216, 206)"/><path aria-label="bHorsepower: 60; y: 50; bHorsepower_end: 80; y2: -50; Count: 100" role="graphics-symbol" aria-roledescription="bar" d="M102,21.75h29.333333333333314v106.5h-29.333333333333314Z" fill="rgb(49, 134, 167)"/></g><g class="mark-group role-legend" role="graphics-symbol" aria-roledescription="legend" aria-label="Symbol legend titled &apos;Count&apos; for fill color with 6 values: 20, 40, 60, 80, 100, 120"><g transform="translate(418,0)"><path class="background" aria-hidden="true" d="M0,0h88v145h-88Z" pointer-events="none"/><g><g class="mark-group role-legend-entry"><g transform="translate(0,27)"><path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none"/><g><g class="mark-group role-scope" role="graphics-object" aria-roledescription="group mark container"><g transform="translate(0,0)"><path class="background" aria-hidden="true" d="M0,0h65v18h-65Z" pointer-events="none" opacity="1"/><g><g class="mark-symbol role-legend-symbol" pointer-events="none"><path transform="translate(9,9)" d="M-5,-5h10v10h-10Z" fill="rgb(181, 216, 206)" stroke-width="1.5" opacity="1"/></g><g class="mark-text role-legend-label" pointer-events="none"><text text-anchor="start" transform="translate(22,14)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">20</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g><g transform="translate(0,20)"><path class="background" aria-hidden="true" d="M0,0h65v18h-65Z" pointer-events="none" opacity="1"/><g><g class="mark-symbol role-legend-symbol" pointer-events="none"><path transform="translate(9,9)" d="M-5,-5h10v10h-10Z" fill="rgb(136, 197, 201)" stroke-width="1.5" opacity="1"/></g><g class="mark-text role-legend-label" pointer-events="none"><text text-anchor="start" transform="translate(22,14)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">40</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g><g transform="translate(0,40)"><path class="background" aria-hidden="true" d="M0,0h65v18h-65Z" pointer-events="none" opacity="1"/><g><g class="mark-symbol role-legend-symbol" pointer-events="none"><path transform="translate(9,9)" d="M-5,-5h10v10h-10Z" fill="rgb(94, 177, 193)" stroke-width="1.5" opacity="1"/></g><g class="mark-text role-legend-label" pointer-events="none"><text text-anchor="start" transform="translate(22,14)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">60</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g><g transform="translate(0,60)"><path class="background" aria-hidden="true" d="M0,0h65v18h-65Z" pointer-events="none" opacity="1"/><g><g class="mark-symbol role-legend-symbol" pointer-events="none"><path transform="translate(9,9)" d="M-5,-5h10v10h-10Z" fill="rgb(55, 156, 183)" stroke-width="1.5" opacity="1"/></g><g class="mark-text role-legend-label" pointer-events="none"><text text-anchor="start" transform="translate(22,14)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">80</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g><g transform="translate(0,80)"><path class="background" aria-hidden="true" d="M0,0h65v18h-65Z" pointer-events="none" opacity="1"/><g><g class="mark-symbol role-legend-symbol" pointer-events="none"><path transform="translate(9,9)" d="M-5,-5h10v10h-10Z" fill="rgb(49, 134, 167)" stroke-width="1.5" opacity="1"/></g><g class="mark-text role-legend-label" pointer-events="none"><text text-anchor="start" transform="translate(22,14)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">100</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g><g transform="translate(0,100)"><path class="background" aria-hidden="true" d="M0,0h65v18h-65Z" pointer-events="none" opacity="1"/><g><g class="mark-symbol role-legend-symbol" pointer-events="none"><path transform="translate(9,9)" d="M-5,-5h10v10h-10Z" fill="rgb(41, 112, 152)" stroke-width="1.5" opacity="1"/></g><g class="mark-text role-legend-label" pointer-events="none"><text text-anchor="start" transform="translate(22,14)" font-family="sans-serif" font-size="18px" fill="#000" opacity="1">120</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g></g><g class="mark-text role-legend-title" pointer-events="none"><text text-anchor="start" transform="translate(0,17)" font-family="sans-serif" font-size="22px" font-weight="bold" fill="#000" opacity="1">Count</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g></g><g class="mark-group role-title"><g transform="translate(200,-26)"><path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none"/><g><g class="mark-text role-title-text" role="graphics-symbol" aria-roledescription="title" aria-label="Title text &apos;Car engine horsepower distribution&apos;" pointer-events="none"><text text-anchor="middle" transform="translate(0,17)" font-family="sans-serif" font-size="22px" font-weight="bold" fill="#000" opacity="1">Car engine horsepower distribution</text></g></g><path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none"/></g></g></g><path class="foreground" aria-hidden="true" d="" display="none"/></g></g></g></svg></p></div></fieldset></div>
+<div class="annotation" ns-role="label-child"><fieldset ns-role="label-child"><legend ns-role="label-child">my annotation</legend>
+<p>The graph removes the y axis, but it still includes height of bars. Also has horizontal text only. x axis is horsepower but may be unclear, which shows clear Tufte minimalism. The title differs from Tufte minimalism principles a bit, along with the count label and the labelling of the respective colours. Instead, using a gradient that automatically adjusts blue levels, green levels and red levels mathematically - based on count number - would be better, for meeting Tufte minimalism principles/criteria. There is no need for the bar lengths and the colouring, as this is just redundant information.</p>
+<p>Overall, meets some principles, such as reduced non-data ink, but could be reduced more. Also, overlapping data scopes for different visual aspects of the graph (colouring for count and bar height for count)</p>
+</fieldset></div>
+<p>Question 2</p>
+<p>Done in same folder</p>
+<ul>
+<li><a href="http://newHistogram.md">newHistogram.md</a></li>
+</ul>
+<p>Question 3</p>
+<p>Image in folder as well</p>
+<p><img src="cycling.png" alt="Cycling Diagram"></p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
