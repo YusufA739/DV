@@ -504,7 +504,7 @@ histogram =
             encoding
                 << position Y
                     [ pName "Person"
-                    , pAxis [ axTitle "person", axLabelAngle 0, axTicks False ]
+                    , pAxis [ axTitle "Person", axLabelAngle 0, axTicks False ]
                     ]
                 << position X [ pName "result", pQuant]
                 << color [
