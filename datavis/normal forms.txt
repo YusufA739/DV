@@ -1,0 +1,5 @@
+1nf = atomise the data, no grouped data/attributes or repeated attributes
+2nf = group attributes together to rely on a single primary key and split into multiple tables and link together using foreign keys
+3nf = make sure no transitive relations -> all attributes rely on the pk and there are no relations to values that aren't the pk, or relying on the pk
+you can have secondary keys that are for search optimisation
+you can also have composite keys that are a pk + fk
