@@ -160,6 +160,6 @@ twentyTwentyThreeinator mason =
     let
         adder number = number + 2023
     in
-    List.map (\x -> x +2023) mason
+    List.map add mason
 
 ```
