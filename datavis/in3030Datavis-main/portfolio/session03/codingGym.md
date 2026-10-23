@@ -151,15 +151,11 @@ potatofier words =
 ```
 
 ``` elm {l r}
-
-add : Int -> Int
-add number = number + 2023
-
 twentyTwentyThreeinator : List Int -> List Int
 twentyTwentyThreeinator mason = 
     let
         adder number = number + 2023
     in
-    List.map add mason
+    List.map adder mason
 
 ```
