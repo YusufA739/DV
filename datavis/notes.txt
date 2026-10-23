@@ -3,3 +3,7 @@
 3nf = make sure no transitive relations -> all attributes rely on the pk and there are no relations to values that aren't the pk, or relying on the pk
 you can have secondary keys that are for search optimisation
 you can also have composite keys that are a pk + fk
+
+Data on unemployment rates and the fields with them
+
+Data on one field and whether a 

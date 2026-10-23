@@ -479,6 +479,44 @@ tidyTreatment =
 
 The Tidy [gather](https://package.elm-lang.org/packages/gicentre/tidy/latest/Tidy#gather) function takes four parameters. The first two are the names you will give the two new columns to be created containing the variable categories (corresponding to column names in the original messy table) and variable values (corresponding to the values that are spread across rows and columns in the messy table). The third parameter is a list of _tuples_ that pair messy column headings with the name you wish to give them in the new category column. The final parameter is the name of the table to transform.
 
+```elm {l v}
+histogram : Spec
+histogram =
+    let
+
+        data =
+            dataFromColumns []
+                << dataColumn "Person" (strColumn "Person" tidyTreatment |> strs)
+                << dataColumn "treatment" (strColumn "treatment" tidyTreatment |> strs)
+                << dataColumn "result" (strColumn "result" tidyTreatment |> strs)
+        cfg = 
+            configure
+                << configuration (coView [vicoStroke Nothing])
+                << configuration ((coAxis [
+                    axcoDomain False,
+                    axcoGrid False,
+                    axcoLabels True,
+                    axcoTicks False,
+                    axcoTitleFontSize 10
+                ]))
+                
+        enc =
+            encoding
+                << position Y
+                    [ pName "Person"
+                    , pAxis [ axTitle "person", axLabelAngle 0, axTicks False ]
+                    ]
+                << position X [ pName "result", pQuant]
+                << color [
+                    mName "treatment",
+                    mOrdinal
+                
+                    ]
+    in
+    toVegaLite [width 500, height (500 /1.62), data [], enc [], bar [] ]
+```
+
+
 ### Tuberculosis cases
 
 For a more realistic example, consider this table of tuberculosis prevalence across the countries of the world, subdivided into age and gender categories (from Table 9 in [Wickham, 2014](#7-recommended-reading)). The column headings `m014`, `m1524`, `f014` etc. refer to male/female (`m` and `f`) age cohorts (0-14, 15-24 etc.) and the numbers in each cell, the numbers of people diagnosed with TB in those cohorts for each listed country.

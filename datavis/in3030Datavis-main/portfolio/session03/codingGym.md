@@ -22,10 +22,13 @@ add : Float -> Float -> Float
 add firstNum secondNum =
     firstNum + secondNum
 
+myAdd : Float -> Float -> Int
+myAdd firstNum secondNum =
+    round (firstNum + secondNum)
 
 greeting : String -> String
 greeting name =
-    "Good evening " ++ name
+    "Good evening, " ++ name
 ```
 
 Parameterised functions can be _called_ by providing values for each of the parameters after the function name. For example:
@@ -54,6 +57,49 @@ Create separate parameterised functions, each in their own code block, that do t
 
 {|task)}
 
+```elm {l}
+stringOr : String -> String -> String
+stringOr str1 str2 = str1 ++ " or " ++ str2
+```
+
+```elm {l}
+secFavColor : String -> String
+secFavColor colour = "My second favourite colour is " ++ colour
+```
+
+```elm {l}
+tripleAdd : Float -> Float -> Float -> Float
+tripleAdd one two three = one + two + three
+```
+
+```elm {l}
+genList : Int -> List Int
+genList final = List.range 1 final
+```
+
+```elm {l}
+hyp : Float -> Float -> Float
+hyp num1 num2 = sqrt (num1^2 + num2 ^2)
+```
+
+```elm {l r}
+call1 : String
+call1 = stringOr "yellow" "green"
+
+call2 : String
+call2 = secFavColor "yellow"
+
+call3 : Float
+call3 = tripleAdd -4.1 5.9 6.5
+
+call4 : List Int
+call4 = genList 19
+
+call5 : Float
+call5 = hyp 0.9 1.2
+```
+
+
 ## 3.2. Transforming Lists
 
 Just as we applied operators to individual items, we can apply them to all the items in a list. This is commonly achieved with the in-built function [List.map](https://package.elm-lang.org/packages/elm/core/latest/List#map). This function takes two parameters: the first is the function that will be applied to each item in the list and the second is the list itself. For example to increment all the values in a list by 1 we could do the following:
@@ -62,10 +108,19 @@ Just as we applied operators to individual items, we can apply them to all the i
 incByOne : List Int -> List Int
 incByOne myList =
     let
-        inc num =
+        incFunc num =
             num + 1
     in
-    List.map inc myList
+    List.map incFunc myList
+
+listToFloat : List Int -> List Float
+listToFloat myList =
+    let
+        floater num =
+            toFloat num
+    in
+    List.map floater myList
+
 ```
 
 ```elm {l r}
@@ -85,3 +140,11 @@ Create separate parameterised functions, each in their own code block, that do t
 - A function that given an integer, creates a list of multiples of 5 (5, 10, 15 etc.) from 5 to that integer.
 
 {|task)}
+
+``` elm {l}
+potatoifier : List String -> List String
+potatoifier words = 
+    let
+        oneWordPotato =
+            
+```
