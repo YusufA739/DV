@@ -198,10 +198,8 @@ fiveTimesTables end =
 
         finalLineButHereInstead = List.map fiveActivator scaledDownList
 
-        redundantVariable = finalLineButHereInstead
-        reallyRedundantVariable = redundantVariable
     in
-       reallyRedundantVariable
+       finalLineButHereInstead
 
 ```
 
