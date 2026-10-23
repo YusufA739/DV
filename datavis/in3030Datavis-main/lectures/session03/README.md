@@ -488,7 +488,7 @@ histogram =
             dataFromColumns []
                 << dataColumn "Person" (strColumn "Person" tidyTreatment |> strs)
                 << dataColumn "treatment" (strColumn "treatment" tidyTreatment |> strs)
-                << dataColumn "result" (strColumn "result" tidyTreatment |> strs)
+                << dataColumn "result" (numColumn "result" tidyTreatment |> nums)
         cfg = 
             configure
                 << configuration (coView [vicoStroke Nothing])
@@ -502,15 +502,15 @@ histogram =
                 
         enc =
             encoding
-                << position Y
+                << position X
                     [ pName "Person"
                     , pAxis [ axTitle "Person", axLabelAngle 0, axTicks False ]
                     ]
-                << position X [ pName "result", pQuant]
+                << position Y [ pName "result", pQuant]
                 << color [
                     mName "treatment",
-                    mOrdinal
-                
+                    mOrdinal,
+                    mLegend []
                     ]
     in
     toVegaLite [width 500, height (500 /1.62), data [], enc [], bar [] ]
