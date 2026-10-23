@@ -142,9 +142,24 @@ Create separate parameterised functions, each in their own code block, that do t
 {|task)}
 
 ``` elm {l}
-potatoifier : List String -> List String
-potatoifier words = 
+potatofier : List String -> List String
+potatofier words = 
     let
-        oneWordPotato =
-            
+        oneWordPotato word = word ++ "potato"
+    in
+    List.map oneWordPotato words
+```
+
+``` elm {l r}
+
+add : Int -> Int
+add number = number + 2023
+
+twentyTwentyThreeinator : List Int -> List Int
+twentyTwentyThreeinator mason = 
+    let
+        adder number = number + 2023
+    in
+    List.map (\x -> x +2023) mason
+
 ```
