@@ -159,3 +159,42 @@ twentyTwentyThreeinator mason =
     List.map adder mason
 
 ```
+
+``` elm {l r}
+fiveMultiplier : List Float -> List Float
+fiveMultiplier list = List.map (\x -> x * 5) list
+```
+
+````markdown
+how I would do it normally
+```elm {l r}
+meanSquareNoRoot : List Float -> Float
+meanSquareNoRoot mason = List.sum (List.map (\x -> x*x) mason)
+```
+````
+
+```markdown
+literally the same thing, with just extra steps, still needs to be bracketed
+to avoid errors when code is parsed
+```
+
+``` elm {l r}
+meanSquareRoot : List Float -> Float
+meanSquareRoot mason =
+    let
+        squareHelper singleNumber = singleNumber * singleNumber
+        listSquareHelper aList = List.map squareHelper aList
+    in
+        List.sum (listSquareHelper mason)
+```
+
+```elm {l r}
+fiveTimesTables : Float -> List Int
+fiveTimesTables end = List.map (\x -> x * 5) (List.range 1 (floor (end/5)))
+
+```
+
+```elm {l r}
+fivers : List Int
+fivers = fiveTimesTables 104
+```
