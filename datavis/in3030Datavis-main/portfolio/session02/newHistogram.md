@@ -28,11 +28,7 @@ histogram =
                     axTitle ""
                     ]
                 ]
-                << color [
-                    mName "IMDB Rating",
-                    mOrdinal,
-                    mLegend []
-                    ]
+                
     in
     toVegaLite [width 500, height (500 /1.62), cfg [], data, enc [], bar [] ]
 ```
