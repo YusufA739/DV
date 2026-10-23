@@ -190,11 +190,22 @@ meanSquareRoot mason =
 
 ```elm {l r}
 fiveTimesTables : Float -> List Int
-fiveTimesTables end = List.map (\x -> x * 5) (List.range 1 (floor (end/5)))
+fiveTimesTables end = 
+    let
+        fiveActivator basicNumber = basicNumber * 5
+        scaledDownEndPoint = (floor (end/5))
+        scaledDownList = List.range 1 scaledDownEndPoint
+
+        finalLineButHereInstead = List.map fiveActivator scaledDownList
+
+        redundantVariable = finalLineButHereInstead
+        reallyRedundantVariable = redundantVariable
+    in
+       reallyRedundantVariable
 
 ```
 
 ```elm {l r}
 fivers : List Int
-fivers = fiveTimesTables 104
+fivers = fiveTimesTables 29
 ```
