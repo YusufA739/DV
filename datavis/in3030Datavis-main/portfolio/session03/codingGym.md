@@ -143,14 +143,14 @@ Create separate parameterised functions, each in their own code block, that do t
 
 ``` elm {l}
 potatofier : List String -> List String
-potatofier words = 
+potatofier wordList = 
     let
         oneWordPotato word = word ++ "potato"
     in
-    List.map oneWordPotato words
+    List.map oneWordPotato wordList
 ```
 
-``` elm {l r}
+``` elm {l}
 twentyTwentyThreeinator : List Int -> List Int
 twentyTwentyThreeinator mason = 
     let
@@ -160,27 +160,14 @@ twentyTwentyThreeinator mason =
 
 ```
 
-``` elm {l r}
+``` elm {l}
 fiveMultiplier : List Float -> List Float
 fiveMultiplier list = List.map (\x -> x * 5) list
 ```
 
-````markdown
-how I would do it normally
-```elm {l r}
+``` elm {l}
 meanSquareNoRoot : List Float -> Float
-meanSquareNoRoot mason = List.sum (List.map (\x -> x*x) mason)
-```
-````
-
-```markdown
-literally the same thing, with just extra steps, still needs to be bracketed
-to avoid errors when code is parsed
-```
-
-``` elm {l r}
-meanSquareRoot : List Float -> Float
-meanSquareRoot mason =
+meanSquareNoRoot mason =
     let
         squareHelper singleNumber = singleNumber * singleNumber
         listSquareHelper aList = List.map squareHelper aList
@@ -188,7 +175,7 @@ meanSquareRoot mason =
         List.sum (listSquareHelper mason)
 ```
 
-```elm {l r}
+```elm {l}
 fiveTimesTables : Float -> List Int
 fiveTimesTables end = 
     let
@@ -204,6 +191,25 @@ fiveTimesTables end =
 ```
 
 ```elm {l r}
-fivers : List Int
-fivers = fiveTimesTables 29
+words : List String
+words = potatofier ["hello","my","name","is","yusuf"]
+
+numbers : List Int
+numbers = twentyTwentyThreeinator (List.map (\x -> x + 100) (List.range 0 27))
+
+productOfFive : List Int
+productOfFive = List.map (\x -> round x) (fiveMultiplier
+    (List.map (\x -> toFloat x) (List.range 10 20))
+    )
+
+msqList : Float
+msqList = meanSquareNoRoot (List.map (\x -> toFloat x) (List.range 0 1000))
+
+
+fivers0 : List Int
+fivers0 = fiveTimesTables 29
+fivers1 : List Int
+fivers1 = fiveTimesTables 30
+fivers2 : List Int
+fivers2 = fiveTimesTables 31
 ```
