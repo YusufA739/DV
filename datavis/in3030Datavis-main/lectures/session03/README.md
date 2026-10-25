@@ -782,6 +782,23 @@ Which of the following tables are in 'tidy' format? For those that are not, prov
 | 3    | US      | 37      | 36        | 31        |
 | 4    | RPC     | 36      | 33        | 49        |
 
+
+| Rank | Country | Medal Type | Number Won |
+| ---- | :------ | ---------- | ---------- |
+| 1    | China   |Gold        | 96         |
+| 1    | China   |Silver      | 60         |
+| 1    | China   |Bronze      | 51         |
+| 2    | GB      |Gold        | 41         |
+| 2    | GB      |Silver      | 38         |
+| 2    | GB      |Bronze      | 45         |
+| 3    | US      |Gold        | 37         |
+| 3    | US      |Silver      | 36         |
+| 3    | US      |Bronze      | 31         |
+| 4    | RPC     |Gold        | 36         |
+| 4    | RPC     |Silver      | 33         |
+| 4    | RPC     |Bronze      | 49         |
+
+
 (RPC = Russia Paralympic Committee)
 
 #### (c) Mexico weather station temperature readings
@@ -808,6 +825,24 @@ Which of the following tables are in 'tidy' format? For those that are not, prov
 | Scottish National Party   | 3.0             | 35         | 3.9             | 48         |
 | Liberal Democrats         | 7.4             | 12         | 11.6            | 11         |
 | Democratic Unionist Party | 0.9             | 10         | 0.8             | 8          |
+
+
+| Party                     | Year | percentVote | numMPs |
+| ------------------------- | ---- | ----------- | ------ |
+| Conservative              | 2017 | 42.3        | 317    |
+| Labour                    | 2017 | 40.0        | 262    | 
+| Scottish National Party   | 2017 | 3.0         | 35     | 
+| Liberal Democrats         | 2017 | 7.4         | 12     | 
+| Democratic Unionist Party | 2017 | 0.9         | 10     | 
+| Conservative              | 2019 | 43.6        | 365    |
+| Labour                    | 2019 | 32.2        | 202    |
+| Scottish National Party   | 2019 | 3.9         | 48     |
+| Liberal Democrats         | 2019 | 11.6        | 11     |
+| Democratic Unionist Party | 2019 | 0.8         | 8      |
+
+
+Note:
+melted data is not tidy
 
 ### 2. Tidying tables programmatically
 
