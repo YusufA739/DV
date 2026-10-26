@@ -167,9 +167,16 @@ and a secondary question:
 
 - **To what extent do these relationships (if they exist) vary with age of passenger?**
 
-{(task|}
-Can you break these research questions further and identify some abstract user tasks?
+{(task|}Can you break these research questions further and identify some abstract user tasks?
 {|task)}
+
+```markdown
+Compare deaths and survival numbers with each Passenger Class
+Compare survival rate for males and females for each Passenger Class
+
+Compare passenger age only for each class against survivability 
+Compare passenger ages against passenger class
+```
 
 ## 2. Manual Editing
 
@@ -364,6 +371,10 @@ For this simple example, splitting the visualization into two documents and stor
 
 {(task|} View `titanicData.md` and `titanicVisualization.md` in litvis to see how the data are presented in the preview window.{|task)}
 
+```markdown
+I have viewed it
+```
+
 The [Tidy package](https://package.elm-lang.org/packages/gicentre/tidy/latest/) contains many useful functions for shaping data. Some that are used in the titanic example include:
 
 - [filterColumns](https://package.elm-lang.org/packages/gicentre/tidy/latest/Tidy#filterColumns). This allows you to create a new table by selecting subset of columns from an existing table. Which columns are selected depends on a function you provide that, given a column name should return either `True` or `False` depending on whether it should be selected. For example:
@@ -499,6 +510,10 @@ histogram =
                     axcoTicks False,
                     axcoTitleFontSize 10
                 ]))
+        
+        trans =
+            transform
+            << filter (fiEqual "treatment" (str "b"))
                 
         enc =
             encoding
@@ -513,7 +528,7 @@ histogram =
                     mLegend []
                     ]
     in
-    toVegaLite [width 500, height (500 /1.62), data [], enc [], bar [] ]
+    toVegaLite [width 500, height (500 /1.62), data [], enc [], trans [], bar [] ]
 ```
 
 
@@ -783,20 +798,22 @@ Which of the following tables are in 'tidy' format? For those that are not, prov
 | 4    | RPC     | 36      | 33        | 49        |
 
 
-| Rank | Country | Medal Type | Number Won |
+| Rank | Country | MedalType  | NumberWon  |
 | ---- | :------ | ---------- | ---------- |
-| 1    | China   |Gold        | 96         |
-| 1    | China   |Silver      | 60         |
-| 1    | China   |Bronze      | 51         |
-| 2    | GB      |Gold        | 41         |
-| 2    | GB      |Silver      | 38         |
-| 2    | GB      |Bronze      | 45         |
-| 3    | US      |Gold        | 37         |
-| 3    | US      |Silver      | 36         |
-| 3    | US      |Bronze      | 31         |
-| 4    | RPC     |Gold        | 36         |
-| 4    | RPC     |Silver      | 33         |
-| 4    | RPC     |Bronze      | 49         |
+| 1    | China   | Gold       | 96         |
+| 1    | China   | Silver     | 60         |
+| 1    | China   | Bronze     | 51         |
+| 2    | GB      | Gold       | 41         |
+| 2    | GB      | Silver     | 38         |
+| 2    | GB      | Bronze     | 45         |
+| 3    | US      | Gold       | 37         |
+| 3    | US      | Silver     | 36         |
+| 3    | US      | Bronze     | 31         |
+| 4    | RPC     | Gold       | 36         |
+| 4    | RPC     | Silver     | 33         |
+| 4    | RPC     | Bronze     | 49         |
+
+I think this melting of this was unnecessary as its in tidy form already
 
 
 (RPC = Russia Paralympic Committee)
@@ -842,11 +859,35 @@ Which of the following tables are in 'tidy' format? For those that are not, prov
 
 
 Note:
-melted data is not tidy
+melted data is not necessarily tidy or not tidy (?)
 
 ### 2. Tidying tables programmatically
 
 For those tables in the previous question that are not in tidy format, create functions to create and tidy them using Tidy's [fromCSV](https://package.elm-lang.org/packages/gicentre/tidy/latest/Tidy#fromCSV) and [gather](https://package.elm-lang.org/packages/gicentre/tidy/latest/Tidy#gather) functions. Confirm you have tidied the tables correctly by displaying the tables using [tableSummary](https://package.elm-lang.org/packages/gicentre/tidy/latest/Tidy#tableSummary).
+
+
+``` elm {l }
+table1 : Table
+table1 = """Party,percentVote2017,numMPs2017,percentVote2019,numMPs2019
+Conservative,42.3,317,43.6,365        
+Labour,40.0,262,32.2,202        
+Scottish National Party,3.0,35,3.9,48         
+Liberal Democrats,7.4,12,11.6,11         
+Democratic Unionist Party,0.9,10,0.8,8"""
+    |> fromCSV
+    |> gather "dataTypeAndYear" "value" [("percentVote2017", "percentVote2017"),("percentVote2019", "percentVote2019"),("numMPs2017", "numMPs2017"),("numMPs2019", "numMPs2019")]
+    |> bisect "dataTypeAndYear" (splitAt -4) ("newColNames","year")
+    |> spread "newColNames" "value"
+```
+
+^^^elm {m=(tableSummary -1 table1)}^^^
+
+-1 is final row position, like python indexing
+
+- gather puts all headers in one column and values in the other
+- bisect then gets the column with headers and splits it up, using splitAt; it puts the first part in the first new col name given and the second part, years in the second new col name given, called years in this example
+- finally, it spreads the data. This means it uses the given column and the values in it, to create new header names. It then puts the values into that column by seeing which records in the bisect part had the specific new col names and then sorts the data into those columns, creating new records that will say the party name 
+
 
 ### 3. Data Challenge 1: Global Development Literate Data and Visualization
 
