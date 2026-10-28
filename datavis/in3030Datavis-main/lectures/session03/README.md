@@ -893,6 +893,32 @@ Democratic Unionist Party,0.9,10,0.8,8"""
 
 Using [badTeethData.md](https://staff.city.ac.uk/~jwo/datavis2023b/session05/badTeethData.md) and [badTeethVisualization.md](https://staff.city.ac.uk/~jwo/datavis2023b/session05/badTeethVisualization.md) as templates, try changing the data source from bad teeth to some other measure of global development. You can find a large selection of data at [Gapminder](https://www.gapminder.org/data/).
 
+
+```elm {l v}
+computerAccess : Spec
+computerAccess =
+    let
+        data =
+            dataFromUrl "personal_computers_per_100_people.csv" []
+            
+
+        trans =
+            transform
+                << foldAs [ "1990", "1995", "2000", "2006" ] "year" "computers"
+                << filter (fiExpr "datum.computers != null && datum.computers != ''")
+                << filter (fiExpr "indexof(['China','India','United Kingdom','United States'], datum.name) >= 0")
+
+        enc =
+            encoding
+                << position X [ pName "year", pOrdinal, pTitle "Year" ]
+                << position Y [ pName "computers", pQuant, pTitle "Personal computers per 100 people" ]
+                << color [ mName "name", mOrdinal, mTitle "Country" ]
+                << detail [ dName "name" ]
+    in
+    toVegaLite [ width 500, height 300, data, trans [], enc [], line [] ]
+```
+
+The four countries provide contrasting examples of adoption over time. The original CSV remains the source of record, while the transformation is documented alongside the visualization so the reshaping can be repeated and reviewed.
 ### 4. Data Challenge 2: Titanic Survival
 
 Show something interesting with the Titanic dataset! Can you incorporate some of the principles of [data humanism](http://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-wold) into your design?
