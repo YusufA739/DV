@@ -882,6 +882,24 @@ Democratic Unionist Party,0.9,10,0.8,8"""
 
 ^^^elm {m=(tableSummary -1 table1)}^^^
 
+
+```elm {l}
+table100 : Table
+table100 = """
+Rank,Country,NumGold,NumSilver,NumBronze 
+1,China,96,60,51        
+2,GB,41,38,45        
+3,US,37,36,31        
+4,RPC,36,33,49"""
+    |> fromCSV
+    |> gather "medalType" "numWon" [("NumGold","Gold"),("NumSilver","Silver"),("NumBronze","Bronze")]
+
+
+```
+
+^^^elm {m=(tableSummary -1 table100)}^^^
+
+
 -1 is final row position, like python indexing
 
 - gather puts all headers in one column and values in the other
@@ -921,13 +939,50 @@ computerAccess =
 The four countries provide contrasting examples of adoption over time. The original CSV remains the source of record, while the transformation is documented alongside the visualization so the reshaping can be repeated and reviewed.
 ### 4. Data Challenge 2: Titanic Survival
 
-Show something interesting with the Titanic dataset! Can you incorporate some of the principles of [data humanism](http://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-wold) into your design?
+This simple stacked bar chart compares passenger counts across ticket classes, with each bar divided by survival outcome.
+
+```elm {l=hidden v}
+h2 : Spec
+h2 =
+    let
+
+        data =
+            dataFromUrl "https://gicentre.github.io/data/titanic/titanic.json" []
+        cfg = 
+            configure
+                << configuration (coView [vicoStroke Nothing])
+                << configuration ((coAxis [
+                    axcoDomain False,
+                    axcoGrid False,
+                    axcoLabels True,
+                    axcoTicks False,
+                    axcoTitleFontSize 10
+                ]))
+                
+        enc =
+            encoding
+                << position X
+                    [ pName "pclass"
+                    , pAxis [ axTitle "pclass", axLabelAngle 0, axTicks False ]
+                    ,pOrdinal
+                    ,pTitle "Ticket Class"
+                    ]
+                << position Y [ pAggregate opCount, pTitle "Number of passengers" ]
+                << color [
+                    mName "survived",
+                    mOrdinal,
+                    mTitle "Survival (0 = died, 1 = survived)"
+                    ]
+    in
+    toVegaLite [width 500, height (500 /1.62), data, enc [], bar [] ]
+```
+
 
 ---
 
 _Check your progress._
 
-- [ ] I can manipulate data sources externally such as in a spreadsheet or (for data science students) with Python.
+- [x] I can manipulate data sources externally such as in a spreadsheet or (for data science students) with Python.
 - [ ] I can create a separate literate data document that contains data and a description of how it has been shaped, then `follow` it to create a separate literate visualization document.
 - [ ] Use the [Tidy package](https://package.elm-lang.org/packages/gicentre/tidy) to import CSV text, _gather_, _join_ and display tables.
 - [ ] Use elm-vegalite's [transform](https://package.elm-lang.org/packages/gicentre/elm-vegalite/latest/VegaLite#transform) and [filter](https://package.elm-lang.org/packages/gicentre/elm-vegalite/latest/VegaLite#filter) functions to select data from within a Vega-Lite specification.
