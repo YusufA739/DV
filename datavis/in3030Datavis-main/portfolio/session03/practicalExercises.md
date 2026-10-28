@@ -173,13 +173,13 @@ computerAccess =
             transform
                 << foldAs [ "1990", "1995", "2000", "2006" ] "year" "computers"
                 << filter (fiExpr "datum.computers != null && datum.computers != ''")
-                << filter (fiExpr "indexof(['China','India','United Kingdom','United States'], datum.name) >= 0")
+                << filter (fiExpr "indexof(['China','India','UK','USA','Russia','Australia','Nigeria','Egypt','South Africa'], datum.name) >= 0")
 
         enc =
             encoding
                 << position X [ pName "year", pOrdinal, pTitle "Year" ]
                 << position Y [ pName "computers", pQuant, pTitle "Personal computers per 100 people" ]
-                << color [ mName "name", mOrdinal, mTitle "Country" ]
+                << color [ mName "name", mTitle "Country" ]
                 << detail [ dName "name" ]
     in
     toVegaLite [ width 500, height 300, data, trans [], enc [], line [] ]
