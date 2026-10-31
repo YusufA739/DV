@@ -37,6 +37,32 @@ hireScatterplotNoChannels =
     toVegaLite [ width 640, data [], enc [], circle [maSize 9000] ]
 ```
 
+
+```elm {l v}
+customhireScatterplotNoChannels : Spec
+customhireScatterplotNoChannels =
+    let
+        data =
+            dataFromUrl "https://gicentre.github.io/data/bicycleHiresLondon.csv"
+        
+        enc = 
+            encoding
+            << position X [pName "Month", pTemporal
+            , pScale [ scRange (raNums [0, 500])]
+            ] 
+            << position Y [pName "AvHireTime", pQuant]
+            << size [mName "NumberOfHires", mQuant
+            , mScale [ scRange (raNums [ 0, 100 ]) ]
+            ]
+            << color [mName "Month", mOrdinal, mLegend []]
+            
+
+    in
+    toVegaLite [ width 640, height (640/1.61), data [], enc [], point [maSize 10] ]
+```
+
+
+
 The dataset contains multiple records, but without encoding channels, all records occupy the same default position. The circles overlap.
 
 ## Adding position channels
