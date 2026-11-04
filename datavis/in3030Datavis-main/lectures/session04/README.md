@@ -173,7 +173,11 @@ Bertin identified four primary properties of visual variables, which can guide t
 
 **quantitative** if a numerical reading is obtainable from changes in this visual variable;
 
+No idea which? Any could be ?
+
 **selective** if a change in its properties alone is sufficient to isolate a mark from all others in a group of marks;
+
+Nominal is this below?
 
 **associative** if marks that are alike in other ways can be grouped despite a change in the properties of the visual variable or **dissociative** if differences in the visual variable prevent us from grouping marks together.
 
@@ -460,7 +464,7 @@ _Adapted from Ware (2021) p.186._
 
 {|task)}
 
-{(annotation|}Your thoughts here.{|annotation)}
+{(annotation|}Its hard to tell any associations. The second grid of dots seems more sense in the y axis relative to its x axis. This is the reverse for the first grid of dots (x axis seems denser). I can' tell anything for the dots on the rightmost part.{|annotation)}
 
 The gestalt principle of **continuity** suggests we are more likely to construct patterns that are smooth and continuous than ones that contain abrupt changes in direction. We tend to assemble the figure below-left as two lines with continuity (centre) rather than as two lines with discontinuities (right).
 
@@ -491,7 +495,13 @@ Which of the two pairs of symbols did you find easier to compare? And why might 
 
 {|task)}
 
-{(annotation|}Your thoughts here.{|annotation)}
+{(annotation|}
+
+Twice as large for cirlce (2x larger for radius or height, but its hard to specify or know whether area is actually the focus. Area scales exponentially compared to radial length - pi*(r^2), which makes comparisons of circles harder, as its unknown which factor is being compared, area or radial length).
+
+5x longer for the rectangle, or 5x larger area. For the rectangle, increase in length scales protionately with area, b*h, therefore there is no ambiguity - or it doesn't matter - which one the user uses to compare relative magnitude
+
+{|annotation)}
 
 We have already seen examples of colour contrast interfering with our ability to judge grey-level. In another example of perception interfering with an apparent objective truth, it is also the case that we do not always perceive area or volume in direct proportion to the actual area or volume of graphical symbol. The relationship between _stimulus_ (e.g. symbol size, or grey level) and _response_ (e.g. our perception of symbol size or grey level) forms the basis of [psychophysics](https://en.wikipedia.org/wiki/Psychophysics) which tries to understand what is often a complex non-linear relationship.
 
@@ -568,7 +578,7 @@ logBubble =
                     , mScale
                         [ scRange (raNums [ 0, 5000 ])
                         , scType scPow -- Area proportional to datum raised to power of some exponent
-                        , scExponent 1.0 -- Default value (i.e. area directly proportional to datum)
+                        , scExponent 1.5 -- Default value (i.e. area directly proportional to datum)
                         ]
                     ]
     in
@@ -579,7 +589,14 @@ logBubble =
 
 {(task|}Is scaling a circle area by raising it to the power other than 1 'cheating'? Which is more honest, to ensure the graphical size is consistently proportional to the magnitude of the data it represents, or to scale it so it is perceived as proportional to magnitude?{|task)}
 
-{(annotation|}Your thoughts here.{|annotation)}
+{(annotation|}
+
+In this task i Dont see much of a difference for the circles as there are too many to keep track of for relative changes between each circle's closest neighbour.
+
+It is more honest to reduce the power than it is to increase. This is because it increases exponentially, therefore increases from 1 to 2 have very drastic effects (doubling the power) than 0 1 to 0.5 (halving the power). This can still be 'cheating' however it allows users clearer insight into the semantic meaning of the data with lower powers, rather than higher powers.
+
+
+{|annotation)}
 
 ## 4. Conclusions
 
