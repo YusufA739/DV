@@ -7,3 +7,37 @@ you can also have composite keys that are a pk + fk
 Data on unemployment rates and the fields with them
 
 Data on one field and whether a 
+
+Colour Hue for grouped or binned data (categorical)
+Colour saturation is for nominal or quantitative data as it is in the same category. Darker red is darker than lighter red (dark > light)
+but (red !> blue && red !< blue)
+
+quantitative data is orderable (x1 is more/less than x2)
+you can make comparisons on the data
+
+Many records prevents colour from being useful if you encode each row as a colour
+You end up looping back to red
+
+Double encoding -> using same column for two data channels
+Helps reinforce ideas, can also detriment in the case of incorrect data column chosen for channel
+It can overcomplicate for the user tasks (decoding the data visually)
+
+encoding -> mapping initial data into a changed format
+decoding -> getting the mapped data and changing it back to its initial state
+users do decoding visually, we do the encoding into the graph for them to decode and get ideas from our initial dataset
+They decode in their head to get our idea that we wanted to show from the initial unencoded dataset
+
+Scale -> Function that maps data to visual diagram (it encodes our input data in a scalar way)
+This way we can increase the size of the graph and the position is still accurate, relative to initial graph size
+scalar
+scaled up and scaled down
+Value will still be x:y from start and end when scaling up or down
+
+map data (domain) to our axes or other shapes or colour hues (range)
+
+
+Mark -> circle [] point[] bar[] etc.
+
+mName m is for Mark (circle, point, bar)
+pName is for position (position X ...
+                       position Y ...)
