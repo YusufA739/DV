@@ -41,18 +41,27 @@ Modify each of the functions q1-q5 below so they use the right pipe operator in 
 q1 : Float
 q1 =
     sqrt (13 + 14)
+answer1 : Float
+answer1 = 13+14 |> sqrt
 ```
 
 ```elm {l r}
 q2 : List String
 q2 =
     List.reverse (String.words (String.toUpper "Battle ends and down goes Charles father"))
+
+answer2 : List String
+answer2 = "Battle ends and down goes Charles father" |> String.toUpper |> String.words |> List.reverse
+
 ```
 
 ```elm {l r}
 q3 : List Float
 q3 =
     List.map toFloat (List.range 1992 2023)
+
+answer3 : List Float
+answer3 = List.range 1992 2023 |> List.map toFloat
 ```
 
 ```elm {l r}
@@ -63,6 +72,14 @@ q4 =
             x / 3
     in
     List.sum (List.map third (List.map toFloat (List.range 1 33)))
+
+answer4 : Float
+answer4 =
+    let 
+        third number =
+            number/3
+    in
+        List.range 1 33 |> List.map toFloat |> List.map third |> List.sum
 ```
 
 ```elm {l}
@@ -73,6 +90,14 @@ q5 minVal maxVal =
             x * x
     in
     List.sum (List.map square (List.range minVal maxVal))
+
+answer5 : Int -> Int -> Int
+answer5 minVal maxVal = 
+    let 
+        square num =
+            num * num
+    in
+        List.range minVal maxVal |> List.map square |> List.sum
 ```
 
 _To see the result of function q5, we can test it with an example pair of numbers:_
@@ -81,6 +106,9 @@ _To see the result of function q5, we can test it with an example pair of number
 testQ5 : Int
 testQ5 =
     q5 4 15
+answer5Test : Int
+answer5Test =
+    answer5 4 15
 ```
 
 ## 4.2 Anonymous functions
@@ -127,6 +155,9 @@ potato myList =
             word ++ " potato"
     in
     List.map addSpud myList
+
+lastWeeksAnswer : List String -> List String
+lastWeeksAnswer listWords = List.map (\x -> x ++ " potato") listWords
 ```
 
 ```elm {l}
@@ -137,6 +168,8 @@ inc2023 xs =
             x + 2023
     in
     List.map add2023 xs
+add2023ToList : List Int -> List Int
+add2023ToList listNum = List.map (\x -> x+2023) listNum
 ```
 
 ```elm {l}
@@ -147,6 +180,9 @@ quintuple myList =
             a * 5
     in
     List.map times5 myList
+
+timesFive : List Int -> List Int
+timesFive intList = List.map (\z -> z *5) intList
 ```
 
 ```elm {l}
@@ -157,4 +193,30 @@ sumSq myList =
             num * num
     in
     List.sum (List.map sq myList)
+
+varianceStep1 : List Float -> Float
+varianceStep1 givenList = List.sum (List.map (\x -> x *x) givenList)
+```
+
+Functions usage here
+```elm {r}
+sentence1 : List String
+sentence1 = potato ["","",""]
+sentence2 : List String
+sentence2 = lastWeeksAnswer ["","",""]
+
+numbers1 : List Int
+numbers1 = inc2023 [0,0,0]
+numbers2 : List Int
+numbers2 = add2023ToList [0,0,0]
+
+quintList1 : List Int
+quintList1 = quintuple [0,1,2]
+quintList2 : List Int
+quintList2 = timesFive [0,1,2]
+
+sum1 : Float
+sum1 = sumSq [0,1,2,3]
+sum2 : Float
+sum2 = varianceStep1 [0,1,2,3]
 ```
