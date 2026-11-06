@@ -124,8 +124,8 @@ Liberal Democrats,7.4,12,11.6,11
 Democratic Unionist Party,0.9,10,0.8,8"""
     |> fromCSV
     |> gather "dataTypeAndYear" "value" [("percentVote2017", "percentVote2017"),("percentVote2019", "percentVote2019"),("numMPs2017", "numMPs2017"),("numMPs2019", "numMPs2019")]
-    |> bisect "dataTypeAndYear" (splitAt -4) ("newColNames","year")
-    |> spread "newColNames" "value"
+    |> bisect "dataTypeAndYear" (splitAt -4) ("newCandidateColumns","year")
+    |> spread "newCandidateColumns" "value"
 ```
 
 ^^^elm {m=(tableSummary -1 table1)}^^^
