@@ -159,9 +159,15 @@ summary =
           << configuration (coAxis [axcoLabelAngle 0])
         enc =
             encoding
-                << position Y [ pName "visualVariable" ]
-                << position X [ pName "property" ]
+                << position X [ pName "visualVariable" ]
+                << position Y [ pName "property" ]
                 << color [ mName "rating"]
+                << size [
+                    mName "rating"
+                    , mQuant
+                    , mScale [ scRange (raNums [ 1 , 8100 ])]
+                    , mLegend []
+                ]
     in
-    toVegaLite [ width 400, height 400, vvTable [], cfg [], enc [], circle [maSize 1550] ]
+    toVegaLite [ width 900, height 450, vvTable [], cfg [], enc [], circle [maSize 10] ]
 ```
