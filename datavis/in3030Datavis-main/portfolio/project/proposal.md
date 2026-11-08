@@ -19,23 +19,6 @@ You should complete this datavis project proposal by **Sunday 8th November, 5pm 
 
 
 
-
-
-
-
-## Design Alternatives
-
-For the first question, a line graph would be useful to see trends in each model for each manufacturer. Using colour encoding for each manufacturer, it should make it easier to see the data clearer. Adding hover-over functionality would allow highlighting of one car brand and allow for comparisons to be made clearer. Time would be on x as its temporal and this leaves price on y axis
-
-The next question would also require a line graph, with price on y axis and mileage on x axis. (mileage can be roughly similar to time). Using colour again for each manufacturer and using hover-over functionality would be best
-
-Question 3 requires bar chart, as it utilises Ordinal and Quant. Using different colours would be useless for minimalism however double encoding makes the graph look nicer and more memorable. the y ax
-
-Question 4 would use a bar chart, with mpg being shown for each type aggregated over specific scopes, so either all the data, specific best mpg for each type and so on. A line graph could also show a view of the mpg compared against time for models of car and showing only the best at current day with that model's previous mpg would show us the development of each type over time, if it is getting better or worse. This would then allow us to predict whether a newer model would sit higher or lower than its competitor for fuel type
-Some cars have alternative models with diesel instead of petrol. These would be the best for comparison as the least number of variables change over. This could be an alternative view for the dataset
-
-
-
 {(questions|}
 
 ### Research Questions and User Tasks
@@ -65,6 +48,20 @@ Comparing fuel type and mileage for all cars would be best, using a bar chart as
 #### Do diesels really have better mpg than petrol cars?
 
 Compare mpg for diesel and petrol against advertised mpg for each car. Use a bar chart with colour for nicer looking graph. If hybrid is listed or electric, include them as well
+
+
+## Design Alternatives
+
+For the first question, a line graph would be useful to see trends in each model for each manufacturer. Using colour encoding for each manufacturer, it should make it easier to see the data clearer. Adding hover-over functionality would allow highlighting of one car brand and allow for comparisons to be made clearer. Time would be on x as its temporal and this leaves price on y axis
+
+The next question could use line or scatter graph, with price on y axis and mileage on x axis. Using colour again for each manufacturer and using hover-over functionality would be best
+
+Question 3 requires bar chart, as it utilises Ordinal and Quant. Using different colours would be useless for minimalism however double encoding makes the graph look nicer and more memorable. the y axis would have quant, while x axis has ordinal 
+
+Question 4 would use a bar chart, with mpg being shown for each type aggregated over specific scopes, so either all the data, specific best mpg for each type and so on. A line graph could also show a view of the mpg compared against time for models of car and showing only the best at current day with that model's previous mpg would show us the development of each type over time, if it is getting better or worse. This would then allow us to predict whether a newer model would sit higher or lower than its competitor for fuel type
+Some cars have alternative models with diesel instead of petrol. These would be the best for comparison as the least number of variables change over. This could be an alternative view for the dataset
+
+
 
 ---
 {|questions)}
