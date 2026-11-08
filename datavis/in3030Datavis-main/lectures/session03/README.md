@@ -270,6 +270,27 @@ inlineExample =
     toVegaLite [ data [], enc [], bar [] ]
 ```
 
+```elm {l v highlight=[5,6,7]}
+einlineExample : Spec
+einlineExample =
+    let
+        data =
+            dataFromColumns []
+                << dataColumn "a" (strs [ "A", "B", "C", "D", "E", "F", "G" ])
+                << dataColumn "b" (nums [ 28, 55, 43, 91, 81, 53, 19 ])
+        
+        cfg = 
+            configure
+                << configuration (coAxis [axcoLabelAngle 0])
+
+        enc =
+            encoding
+                << position X [ pName "a" ]
+                << position Y [ pName "b", pQuant ]
+    in
+    toVegaLite [ data [], cfg [], enc [], bar [] ]
+```
+
 Real datasets are likely to be much larger and so in litvis, we can store the data directly in code blocks in their own `.md` file. To assist with the process, we can import the [tidy package](https://package.elm-lang.org/packages/gicentre/tidy/latest/) Jo has written specifically for shaping tabular data with Elm. See also the 'Tidy cheat sheet' on Moodle as a quick reference for some of the more important functions and tasks associated with the package.
 
 The package contains a couple of useful data import functions allowing us to convert CSV and JSON files into _tables_ ready for shaping and output to elm-vegalite. For example, the simple case above could be represented as a literate data markdown file as follows:
