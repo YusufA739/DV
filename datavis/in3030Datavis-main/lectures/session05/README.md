@@ -679,7 +679,7 @@ linechart =
                 << position Y [ pName "Anomaly", pQuant ]
                 << color [ mName "Anomaly", mScale [ scScheme "inferno" []], mLegend []]
     in
-    toVegaLite [ width 600, height (600/1.6), data, circle [], enc [] ]
+    toVegaLite [ width 600, height (600/1.6), data, circle [maSize 25], enc [] ]
 ```
 
 Modify the chart to make use of colour to emphasise the trends over time and possible seasonal cycles (the data are provided monthly since 1900). Consider the effect of changing the [line](https://package.elm-lang.org/packages/gicentre/elm-vegalite/latest/VegaLite#line) mark to a [bar](https://package.elm-lang.org/packages/gicentre/elm-vegalite/latest/VegaLite#bar) or other type of mark when exploring design possibilities.
