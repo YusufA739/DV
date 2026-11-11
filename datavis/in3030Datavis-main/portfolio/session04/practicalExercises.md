@@ -159,9 +159,9 @@ summary =
           << configuration (coAxis [axcoLabelAngle 0])
         enc =
             encoding
-                << position X [ pName "visualVariable" ]
-                << position Y [ pName "property" ]
-                << color [ mName "rating"]
+                << position X [ pName "visualVariable", pNominal]
+                << position Y [ pName "property", pNominal]
+                << color [ mName "rating", mNominal]
                 << size [
                     mName "rating"
                     , mQuant

@@ -313,6 +313,23 @@ catBars =
     toVegaLite [ exampleData [], enc [], bar [] ]
 ```
 
+
+
+# elm assumes pNominal by default
+
+```elm {l v}
+cb2 : Spec
+cb2 =
+    let
+        enc =
+            encoding
+                << position X [ pName "category", pAxis [ axLabelAngle 0 ] ]
+                << position Y [ pName "value", pTitle "categorical value", pQuant  ]
+                << color [ mName "value", mScale [ scScheme "dark2" [] ], mLegend [] ]
+    in
+    toVegaLite [width 300, height 200, exampleData [], enc [], bar [] ]
+```
+
 Many of these colour schemes have been developed to take into account perceptual issues such as perceptual uniformity, colour contrast, colour blindness etc. so may wish to use them in your own designs. Here for example is the sequential 9-category 'yellow-orange-red' scheme developed as part of the [color-brewer](http://colorbrewer2.org/#type=sequential&scheme=YlOrRd&n=9) system that attempts to make uniform perceptual changes between adjacent categories (see legend):
 
 ```elm {l v}

@@ -52,7 +52,7 @@ customhireScatterplotNoChannels =
             ] 
             << position Y [pName "AvHireTime", pQuant]
             << size [mName "NumberOfHires", mQuant
-            , mScale [ scRange (raNums [ 0, 100 ]) ]
+            , mScale [ scRange (raNums [ 0, 150 ]) ]
             ]
             << color [mName "Month", mOrdinal, mLegend []]
             
