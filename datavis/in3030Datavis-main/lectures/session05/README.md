@@ -603,17 +603,58 @@ We have seen how _marks_ such as bars and circles can be modified by encoding th
 
 Which measurement types (e.g. `Nominal`, `Ordinal`, `Quant`, `Temporal`) and which [colour schemes](https://vega.github.io/vega/docs/schemes/) (e.g. `category20`, `purples` etc.) would you specify for the following data. Briefly add your reasoning to the table below and then copy it to your exercises document in your coursework portfolio repo:
 
-| Data                                                                                           | Measurement type | Colour Scheme | Justification |
-| ---------------------------------------------------------------------------------------------- | ---------------- | ------------- | ------------- |
-| 1. Student cohorts in an attendance streamgraph                                                |                  |               |               |
-| 2. FTSE 100 indices over the last 12 months                                                    |                  |               |               |
-| 3. Your assessment marks for all completed modules                                             |                  |               |               |
-| 4. Political party of elected MPs                                                              |                  |               |               |
-| 5. Responses to a 5-point [Likert](https://en.wikipedia.org/wiki/Likert_scale) survey question |                  |               |               |
+| Data     | Measurement type | Colour Scheme | Justification |
+| -------------- | ---------------- | ------------- | ------------- |
+| 1. Student cohorts in an attendance streamgraph | Ordinal, Quant, Temporal | category20 | Student cohorts will be ordinal data and quant for attendance. Attendance is usually measured over days so temporal will be on x axis. category20 has enough colour to use it for this purpose|
+| 2. FTSE 100 indices over the last 12 months| Temporal, Quant | none| No colouring is needed as it is a single group with its quantitative values against time|
+| 3. Your assessment marks for all completed modules|Ordinal, Quant, Temporal|observable10 | One student with around 8 modules (6 modules worth 8, for a year 3 student (1*(3) + 5)). Each module is its own group so it requires a different colour to differentiate each module from the other 8 or 6|
+| 4. Political party of elected MPs|Ordinal, Quant|set1|If done as a single event, there is no need for a line graph or streamgraph with temporal on x axis. A bar chart would be used with the number of MPs for the political party on the y axis and the group name on x axis (ordinal). The colour is not needed but double encoding would be useful in this case, or if graph is converted to line graph|
+| 5. Responses to a 5-point [Likert](https://en.wikipedia.org/wiki/Likert_scale) survey question |Quant, Ordinal|category20|Responses can be summed into a total, therefore it is quant for this. Ordinal as multiple users give feedback and ordinal needs coloring to stand out (if trying to be easier to read, rather than aiming for tufte minimalism) and be easier to read for user tasks|
 
 ### 2. Modifying the attendance streamgraph
 
 Modify the attendance streamgraph provided near the top of these lecture notes so that it uses the colour scheme you've recommended in the question above. If your recommendation was the existing scheme, see if you can find a better scheme and briefly say how it is an improvement.
+
+```elm {v l}
+attendance2 : Spec
+attendance2 =
+    let
+        cfg =
+            configure
+                << configuration (coView [ vicoStroke Nothing ])
+                << configuration (coAxis [ axcoTicks False, axcoDomain False, axcoLabelAngle 0 ])
+
+        data =
+            dataFromUrl "https://gicentre.github.io/data/attendance.csv"
+                -- Force session values to be treated as numbers not text
+                [ parse [ ( "session", foNum ) ] ]
+
+        enc =
+            encoding
+                << position X [ pName "session" ]
+                << position Y
+                    [ pName "attendance"
+                    , pQuant
+                    , pStack stCenter -- Stacked from the centre not bottom.
+                    , pAxis []
+                    ]
+                << detail [ dName "id" ]
+                << color [ mName "cohort", mScale [ scScheme "category20" [] ]]
+    in
+    toVegaLite
+        [ width 600
+        , height 300
+        , cfg []
+        , data
+        , enc []
+        , area
+            [ maLine (lmMarker []) -- Add lines around each area 'stream'
+            , maInterpolate miMonotone -- Monotone interpolation gives curved lines
+            ]
+        ]
+```
+
+
 
 ### 3. Global Temperature Data Challenge
 
@@ -636,6 +677,7 @@ linechart =
             encoding
                 << position X [ pName "Date", pTemporal ]
                 << position Y [ pName "Anomaly", pQuant ]
+                << color [ mName "Anomaly", mScale [ scScheme "inferno" []], mLegend []]
     in
     toVegaLite [ width 600, data, line [], enc [] ]
 ```
