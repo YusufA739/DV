@@ -51,9 +51,103 @@ Using Boolean operators, write functions to do the following. You should also ad
 - Determine if a string provided as a parameter matches the word `petrichor`
 - Determine if a number provided as a parameter is odd (hint, have a look at [modBy](https://package.elm-lang.org/packages/elm/core/latest/Basics#modBy) to help.)
 - Determine if a list of numbers provided as a parameter has at least 2 entries
-- Determine if a number is not divisible by 5 and is even.
+- Determine if a number is not divisible by 5 and is even. ( a mult of 10 btw - proof: both mods meet up every time they get to 10 (use a sine or sawtooth wave or smth))
 
 {|task)}
+
+```elm {l}
+
+positiveNum : Float -> Bool
+positiveNum num1 =
+  let
+    numberCalc num2 = num2 > 0
+  in
+    numberCalc num1
+
+```
+input: 1
+^^^elm r=(positiveNum 1)^^^
+input: 0.00...01
+^^^elm r=(positiveNum 0.0000000000000000000000000000001)^^^
+input: 0
+^^^elm r=(positiveNum 0)^^^
+input: -0.00...01
+^^^elm r=(positiveNum -0.0000000000000000000000000000001)^^^
+input: -1
+^^^elm r=(positiveNum -1)^^^
+
+```elm {l}
+dustSmellAfterRain : String -> Bool
+dustSmellAfterRain inputString1 = inputString1 == "petrichor"
+```
+
+^^^elm r=(dustSmellAfterRain "hello")^^^
+^^^elm r=(dustSmellAfterRain "petrichor")^^^
+
+```elm {l}
+isEven : Float -> Bool
+isEven num1 = 
+  let
+    twoModder : Float -> Int
+    twoModder (number) = modBy 2 (floor number)
+    inverse bool = bool == 0
+  in
+    inverse (twoModder num1)
+```
+```elm {l}
+isEvenRedo : Int -> Bool
+isEvenRedo num1 = 
+  let
+    twoModder (number) = modBy 2 (number)
+    inverse bool = bool == 0
+  in
+    inverse (twoModder num1)
+```
+Odd and even is only for integers. Oops
+^^^elm r=(isEvenRedo 1)^^^
+^^^elm r=(isEven 2.1111)^^^
+^^^elm r=(isEvenRedo 2)^^^
+^^^elm r=(isEvenRedo 3)^^^
+^^^elm r=(isEvenRedo -2)^^^
+in cs 0 is even and an Natural (idk i didnt make up the rules) I think and google just backed me, its because of array definitions being zero indexed i dont know why they are its just convention atp and too late to change
+^^^elm r=(isEvenRedo 0)^^^
+
+
+``` elm {l}
+twoToMakeItTrue : List Float -> Bool
+twoToMakeItTrue listingsInt = (List.length listingsInt) >= 2
+ 
+```
+^^^elm r=(twoToMakeItTrue [])^^^
+^^^elm r=(twoToMakeItTrue [1])^^^
+^^^elm r=(twoToMakeItTrue [1,2])^^^
+^^^elm r=(twoToMakeItTrue [1,2,3])^^^
+
+
+```elm {l}
+fiverAndEven : Float -> Bool
+fiverAndEven num2 =
+  let
+    checkDP : Float -> Bool
+    checkDP number = (number - (toFloat (floor number))) > 0
+    inverse bool = bool == False
+    isInt number = inverse (checkDP number)
+    isEvenn : Float -> Bool
+    isEvenn number = (modBy 2 (floor number)) == 0
+  in
+    (isInt num2) && (modBy 5 (floor num2) == 0) && (isEvenn num2) 
+
+```
+convoluted mess or actual gold ^^????
+
+^^^elm r=(fiverAndEven 0)^^^
+^^^elm r=(fiverAndEven 1)^^^
+^^^elm r=(fiverAndEven 5)^^^
+^^^elm r=(fiverAndEven 10.05)^^^
+^^^elm r=(fiverAndEven 10)^^^
+
+
+
 
 ## 5.2. Filtering Lists
 

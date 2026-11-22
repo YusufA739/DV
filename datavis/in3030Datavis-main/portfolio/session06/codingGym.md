@@ -19,6 +19,12 @@ While most functions are able to return a meaningful value for any given input p
 
 Something of type `Maybe` can either be a special value `Nothing` in cases where it has no meaningful value, or `Just` a value when it does represent a meaningful value. For example:
 
+Maybe is basically Python's None arg
+
+def func1(arg1 = None):
+
+kind of actually. Its not fully the same I think
+
 ```elm {l r}
 test1 : Maybe Int
 test1 =
