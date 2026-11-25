@@ -175,3 +175,46 @@ Filter the following lists using the predicates you created in the previous task
 - Provide a list of all the even numbers between 1 and 40 inclusive that are not divisible by 5
 
 {|task)}
+
+
+```elm {l}
+positiveOnly : List Int -> List Int
+positiveOnly list1 = 
+  let
+    positiveOrNot : Int -> Bool
+    positiveOrNot number = number > 0
+  in
+    List.filter (positiveOrNot) (list1)
+
+```
+
+^^^elm r=(positiveOnly (List.range -100 40))^^^
+
+``` elm {l}
+exList : List String
+exList = ["pet rich or", "tiddles", "abc123", "systemDefault", "petrichor", "18Jan2023"]
+
+filterWords : List String -> List String
+filterWords list1 = List.filter (\n -> n == "petrichor") list1
+```
+
+^^^elm r=(filterWords exList)^^^
+
+``` elm {l}
+evenNums : List Int -> List Int
+evenNums nums =
+  let
+    even : Int -> Bool
+    even num = (modBy 2 num) == 0
+  in
+    List.filter even nums
+```
+
+
+^^^elm r=(evenNums (List.range 1 40))^^^
+
+``` elm {l}
+min2val : List Int -> 
+
+```
+
