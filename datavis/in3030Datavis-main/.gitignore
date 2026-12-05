@@ -4,3 +4,5 @@ elm-stuff
 repl-temp-*
 # For mac finder settings
 .DS_Store
+#For my files
+portfolio\general
