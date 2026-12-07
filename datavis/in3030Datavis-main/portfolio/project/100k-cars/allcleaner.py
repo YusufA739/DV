@@ -15,6 +15,7 @@ for path in sorted((Path(__file__).resolve().parent).glob("*.csv")):
 
     print(headings, end=", ")
     print(len(headings))
+    no_of_attributes = len(headings)
     # print(data[0] == forddata[1])
 
     # #find data
@@ -37,7 +38,7 @@ for path in sorted((Path(__file__).resolve().parent).glob("*.csv")):
 
 
     headermapper = {
-        "Name": 0,
+        "Model": 0,
         "Year": 1,
         "Price": 2,
         "Transmission": 3,
@@ -67,59 +68,75 @@ for path in sorted((Path(__file__).resolve().parent).glob("*.csv")):
 
 
     for outer in range(2):
-        for row in dataRecords: #price check
-            if int(row[headermapper["Year"]]) > 2026 :
-                print("Year Error")
-                print("found:", end="")
-                print(row)
-                dataRecords.remove(row)
-        for row in dataRecords: #price check
-            if int(row[headermapper["Price"]]) < 0 :
-                print("Price Error")
-                print("found:", end="")
-                print(row)
-                dataRecords.remove(row)
-        for row in dataRecords: #transmission check
-            if (row[headermapper["Transmission"]]) not in validData[headermapper["Transmission"]]:
-                print("Transmission Error")
-                print("found:", end="")
-                print(row)
-                dataRecords.remove(row)
-        for row in dataRecords: #mileage check
-            if int(row[headermapper["Mileage"]]) < 0:
-                print("Mileage Error")
-                print("found:", end="")
-                print(row)
-                dataRecords.remove(row)
-        for row in dataRecords: #FuelType check
-            if (row[headermapper["FuelType"]]) not in validData[headermapper["FuelType"]]:
-                print("FuelType Error")
-                print("found:", end="")
-                print(row)
-                dataRecords.remove(row)
-        for row in dataRecords: #Tax check
-            if float(row[headermapper["Tax"]]) < 0:
-                print("Tax Error")
-                print("found:", end="")
-                print(row)
-                dataRecords.remove(row)
-        for row in dataRecords: #MPG check
-            if float(row[headermapper["MPG"]]) < 0 :
-                print("MPG Error")
-                print("found:", end="")
-                print(row)
-                dataRecords.remove(row)
-        for row in dataRecords: #EngineSize check
-            if float(row[headermapper["EngineSize"]]) < 0:
-                print("EngineSize Error")
-                print("found:", end="")
-                print(row)
-                dataRecords.remove(row)
+        if no_of_attributes > 1:
+            for row in dataRecords: #price check
+                if int(row[headermapper["Year"]]) > 2026 :
+                    print("Year Error")
+                    print("found:", end="")
+                    print(row)
+                    dataRecords.remove(row)
+        if no_of_attributes > 2:
+            for row in dataRecords: #price check
+                if int(row[headermapper["Price"]]) < 0 :
+                    print("Price Error")
+                    print("found:", end="")
+                    print(row)
+                    dataRecords.remove(row)
+        if no_of_attributes > 3:
+            for row in dataRecords: #transmission check
+                if (row[headermapper["Transmission"]]) not in validData[headermapper["Transmission"]]:
+                    print("Transmission Error")
+                    print("found:", end="")
+                    print(row)
+                    dataRecords.remove(row)
+        if no_of_attributes > 4:
+            for row in dataRecords: #mileage check
+                if int(row[headermapper["Mileage"]]) < 0:
+                    print("Mileage Error")
+                    print("found:", end="")
+                    print(row)
+                    dataRecords.remove(row)
+        if no_of_attributes > 5:
+            for row in dataRecords: #FuelType check
+                if (row[headermapper["FuelType"]]) not in validData[headermapper["FuelType"]]:
+                    print("FuelType Error")
+                    print("found:", end="")
+                    print(row)
+                    dataRecords.remove(row)
+        if no_of_attributes > 6:
+            for row in dataRecords: #Tax check
+                if float(row[headermapper["Tax"]]) < 0:
+                    print("Tax Error")
+                    print("found:", end="")
+                    print(row)
+                    dataRecords.remove(row)
+        if no_of_attributes > 7:
+            for row in dataRecords: #MPG check
+                if float(row[headermapper["MPG"]]) < 0 :
+                    print("MPG Error")
+                    print("found:", end="")
+                    print(row)
+                    dataRecords.remove(row)
+        if no_of_attributes > 8:
+            for row in dataRecords: #EngineSize check
+                if float(row[headermapper["EngineSize"]]) < 0:
+                    print("EngineSize Error")
+                    print("found:", end="")
+                    print(row)
+                    dataRecords.remove(row)
 
         print("Pass",outer + 1,"complete")
 
+
+    try:
+        print(dataRecords[0])
+    except:
+        print("No data")
+
     with open(str(path)+" cleaned.csv", 'w') as f:
         f.write(','.join(headings) + "\n")
+        for carrier in dataRecords:
+            f.write(",".join(carrier) + "\n")
         f.close()
 
 
@@ -150,7 +167,7 @@ for path in sorted((Path(__file__).resolve().parent).glob("*.csv")):
 
 
 
-    graph(xlist, ylist, xlabel = "Year", ylabel = "Price", titlelabel = "Ford Year vs Price", scatter = True, color = "blue" )
+    graph(xlist, ylist, xlabel = "Year", ylabel = "Price", titlelabel = "Car Year vs Price", scatter = True, color = "blue" )
     show()
     #add saving from func call
     #change shw to show
