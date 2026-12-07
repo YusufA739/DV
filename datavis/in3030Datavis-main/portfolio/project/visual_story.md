@@ -21,15 +21,62 @@ import VegaLite exposing (..)
 
 {(whoami|} {|whoami)}
 
-Introduction to motivate the reader here.
 
-## First Research Question here
+## How do advertised prices vary with model year across manufacturers?
 
-_Visualisation 1 here._
 
-_key takeaways or insights from visualisation 1 here._
+```elm {v}
+priceByYear : Spec
+priceByYear =
+    let
+        data =
+            dataFromUrl "car_listings_cleaned.csv"
+                [ parse [ ( "year", foDate "%Y" ), ( "price", foNum ), ( "mileage", foNum ) ] ]
 
-## Second Research Question here
+        trans =
+            transform
+                << aggregate
+                    [ opAs opMean "price" "meanPrice"
+                    , opAs opCount "" "listings"]
+                    [ "year", "manufacturer" ]
+                << filter (fiExpr "datum.listings >= 5")
+
+
+        enc =
+            encoding
+                << position X
+                    [ pName "year"
+                    , pTemporal
+                    , pAxis [ axTitle "Vehicle model year", axTickMinStep 1 ]
+                    ]
+                << position Y
+                    [ pName "price"
+                    , pQuant
+                    , pScale [ scZero False ]
+                    , pAxis [ axTitle "Advertised price (£)" ]
+                    ]
+                << color
+                    [ mName "manufacturer"
+                    , mTitle "Manufacturer"
+                    , mLegend [ leOrient loBottom, leDirection moHorizontal, leColumns 3 ]
+                    ,mScale [ scScheme "category10" [] ]
+                    ]
+                << tooltips
+                    [ [ tName "manufacturer" ]
+                    , [ tName "year", tQuant ]
+                    , [ tName "model" ]
+                    , [ tName "price", tQuant ]
+                    , [ tName "mileage", tQuant ]
+                    , [ tName "fuelType" ]
+                    ]
+    
+    in
+    toVegaLite [ width 1000, height 618, data, trans [], enc [], line [ maStrokeWidth 2, maInterpolate miMonotone, maPoint (pmMarker [ maSize 20 ])] ]
+```
+
+
+
+## How does mileage relate to advertised price?
 
 _Visualisation 2 here._
 
