@@ -93,7 +93,7 @@ for path in sorted(Path(__file__).resolve().parent.glob("*.csv")):
 
 
 
-    for outer in range(2):
+    for outer in range(3):
         for row in dataRecords:
             if headermapper["year"] not in flaggedAsMissing:#year check
                 if int(row[headermapper["year"] - offsetNeeded[headermapper["year"]]]) > 2026 :
