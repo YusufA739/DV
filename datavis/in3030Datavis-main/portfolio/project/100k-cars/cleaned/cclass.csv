@@ -3563,10 +3563,13 @@ C Class,2011,8490,Automatic,59000,Diesel,2.1
 C Class,2009,7495,Automatic,54000,Petrol,1.6
 C Class,2009,6995,Automatic,42000,Petrol,1.6
 C Class,2016,14700,Automatic,58070,Diesel,2.1
+C Class,2017,16000,Automatic,54011,Other,2.0
 C Class,2016,15900,Automatic,21606,Diesel,2.1
 C Class,2017,17900,Automatic,33265,Diesel,2.1
+C Class,2015,15000,Automatic,53400,Other,2.0
 C Class,2017,17800,Automatic,29831,Diesel,2.1
 C Class,2018,15600,Automatic,20139,Diesel,2.1
+C Class,2017,17400,Automatic,52897,Other,2.0
 C Class,2017,17900,Automatic,13492,Diesel,2.1
 C Class,2016,18600,Automatic,32897,Diesel,2.1
 C Class,2015,15750,Manual,34672,Diesel,2.1
@@ -3694,6 +3697,7 @@ C Class,2016,17600,Automatic,28389,Diesel,2.1
 C Class,2016,15300,Automatic,48507,Diesel,2.1
 C Class,2017,19200,Automatic,29695,Diesel,2.1
 C Class,2018,18500,Automatic,24277,Diesel,2.1
+C Class,2016,13850,Automatic,77814,Other,2.0
 C Class,2017,17600,Automatic,21841,Diesel,2.1
 C Class,2017,18900,Automatic,31674,Petrol,2.0
 C Class,2015,15500,Automatic,32967,Diesel,2.1
@@ -3801,6 +3805,7 @@ C Class,2015,10200,Automatic,47392,Diesel,2.1
 C Class,2017,18000,Automatic,16747,Diesel,2.1
 C Class,2014,8200,Manual,80047,Diesel,2.1
 C Class,2015,13900,Automatic,57081,Diesel,2.1
+C Class,2016,15200,Automatic,51380,Other,2.0
 C Class,2016,13950,Manual,48128,Diesel,2.1
 C Class,2014,14000,Manual,14436,Petrol,2.0
 C Class,2017,17000,Automatic,29905,Diesel,2.1
@@ -3809,6 +3814,7 @@ C Class,2014,14600,Automatic,42949,Diesel,2.1
 C Class,2011,7995,Automatic,83000,Petrol,1.8
 C Class,2015,13495,Manual,33000,Petrol,2.0
 C Class,2013,9995,Automatic,69000,Petrol,1.6
+C Class,2012,11995,Other,44644,Diesel,3.0
 C Class,2019,28480,Automatic,3600,Diesel,2.0
 C Class,2020,34495,Automatic,500,Diesel,2.0
 C Class,2020,33599,Automatic,500,Diesel,2.0
@@ -3881,6 +3887,7 @@ C Class,2019,25450,Automatic,10892,Petrol,1.5
 C Class,2019,24995,Automatic,11664,Petrol,1.5
 C Class,2019,25999,Automatic,10405,Petrol,1.5
 C Class,2019,27999,Automatic,2000,Petrol,1.5
+C Class,2020,41995,Automatic,400,Other,2.0
 C Class,2017,14200,Automatic,53528,Diesel,2.1
 C Class,2016,13800,Automatic,47915,Diesel,2.1
 C Class,2018,23600,Automatic,18834,Petrol,2.0
