@@ -51,6 +51,15 @@ test4 =
     List.maximum [] |> Maybe.withDefault -999
 ```
 
+```elm {l r}
+test41 : Int
+test41 =
+    let
+        func1 = Maybe.withDefault -999
+    in
+        List.maximum [] |> func1
+```
+
 {(task|}
 
 - Create and test a function that finds the alphabetically first name in a list of strings or reports "Please add at least one name" if the list is empty.
@@ -64,6 +73,46 @@ test4 =
 - Create a function that removes the first item from a List. If the list has one or zero items in it, the function should return an empty list. While it would be possible to use [List.drop](https://package.elm-lang.org/packages/elm/core/latest/List#drop) to do this directly, see if you can do so using [List.tail](https://package.elm-lang.org/packages/elm/core/latest/List#tail) instead.
 
 {|task)}
+
+```elm {l=hidden}
+alphaword : List String -> String
+alphaword list1 = List.minimum list1 |> (Maybe.withDefault "Please add at least one name")
+```
+
+^^^elm r=(alphaword ["the","quick","brown","fox","jumped","over","the","lazy","dog"])^^^
+
+```elm {l=hidden}
+rangefinder : List Int -> Int
+rangefinder list1 = 
+    (List.maximum list1 |> Maybe.withDefault 0) - (List.minimum list1 |> Maybe.withDefault 0)
+```
+
+^^^elm r=(rangefinder (List.range 73 106))^^^
+
+```elm {l=hidden}
+floater : String -> Float
+floater floatyWord = String.toFloat floatyWord |> (Maybe.withDefault 0) 
+```
+
+^^^elm r=(floater "hello")^^^
+^^^elm r=(floater "10.9")^^^
+
+```elm {l=hidden}
+floaterList : (List String) -> (List Float)
+floaterList floatyList = List.filterMap String.toFloat (floatyList)
+```
+
+^^^elm r=(floaterList ["10.92","hello","19990"])^^^
+^^^elm r=(floaterList [""])^^^
+
+```elm {l=hidden}
+tailer : List String -> List String
+tailer list1 = List.tail list1 |> Maybe.withDefault []
+```
+
+^^^elm r=(tailer ["19990"])^^^
+^^^elm r=(tailer [])^^^
+^^^elm r=(tailer ["10.92","hello","19990"])^^^
 
 ## 6.2 Point-Free Style and Functional Composition
 
@@ -190,6 +239,36 @@ q4 names =
 q5 : List Int -> List Int -> List Int
 q5 list1 list2 =
     List.map2 (\n1 n2 -> n1 * n2) list1 list2
+
+q11 : Int -> Int
+q11 =
+    (+) 2023
+
+
+q21 : String -> String
+q21 =
+    String.toLower
+
+
+q31 : Int -> Int
+q31 number = 1 - (8^number)
+
+q32 : Int -> Int
+q32 = q31
+
+
+q41 : List String -> List String
+q41 names =
+    names
+        |> List.map (\name -> String.toUpper name)
+        |> List.map (\name -> String.replace "CAT" "DOG" name)
+
+
+q51 : List Int -> List Int -> List Int
+q51 list1 list2 =
+    List.map2 (\n1 n2 -> n1 * n2) list1 list2
+
+
 ```
 
 {|task)}
@@ -205,3 +284,14 @@ The following can be used to test that your new functions generate the same resu
 ^^^elm {r=(q4 ["A catalogue of catastrophes","Catch 22", "A Catcher in the Rye"])}^^^
 
 ^^^elm {r=(q5 [3,2,1][10,20,30])}^^^
+
+
+^^^elm {r=(q11 3)}^^^
+
+^^^elm {r=(q21 "The cat sat on Matt")}^^^
+
+^^^elm {r=(q32 8)}^^^
+
+^^^elm {r=(q41 ["A catalogue of catastrophes","Catch 22", "A Catcher in the Rye"])}^^^
+
+^^^elm {r=(q51 [3,2,1][10,20,30])}^^^
