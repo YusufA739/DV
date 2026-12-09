@@ -1,0 +1,721 @@
+year,age_group,mode,trips_per_person_per_year
+2002,17 to 20,Walk,248.330736101242
+2002,17 to 20,Pedal cycle,17.7106375312702
+2002,17 to 20,Car or van driver,224.562256117924
+2002,17 to 20,Car or van passenger,280.335052629885
+2002,17 to 20,Motorcycle,11.9617511140643
+2002,17 to 20,Other private transport,9.16591540702412
+2002,17 to 20,Bus in London,29.9283041342583
+2002,17 to 20,Other local bus,121.052188309302
+2002,17 to 20,Non-local bus,0.52503213309768
+2002,17 to 20,London Underground,8.8927210391113
+2002,17 to 20,Surface Rail,19.0774981164488
+2002,17 to 20,Taxi or minicab,27.0905158651925
+2002,17 to 20,Other public transport,4.16684031867225
+2002,17 to 20,Unweighted sample size: individuals,547.0
+2002,17 to 20,Unweighted sample size: trips (thousands),10.115
+2002,21 to 29,Walk,262.640516720413
+2002,21 to 29,Pedal cycle,21.5683639773552
+2002,21 to 29,Car or van driver,448.002951361047
+2002,21 to 29,Car or van passenger,154.946893312054
+2002,21 to 29,Motorcycle,4.04533590199532
+2002,21 to 29,Other private transport,5.85441703068531
+2002,21 to 29,Bus in London,32.4155324830453
+2002,21 to 29,Other local bus,46.492070247249
+2002,21 to 29,Non-local bus,1.40528533011144
+2002,21 to 29,London Underground,35.9067922904454
+2002,21 to 29,Surface Rail,24.3425311739507
+2002,21 to 29,Taxi or minicab,20.9034293912487
+2002,21 to 29,Other public transport,2.69967674234823
+2002,21 to 29,Unweighted sample size: individuals,1262.0
+2002,21 to 29,Unweighted sample size: trips (thousands),24.934
+2003,17 to 20,Walk,274.967497683426
+2003,17 to 20,Pedal cycle,20.8351823480162
+2003,17 to 20,Car or van driver,180.634470009191
+2003,17 to 20,Car or van passenger,242.985141814743
+2003,17 to 20,Motorcycle,6.96234455945477
+2003,17 to 20,Other private transport,9.04266140362837
+2003,17 to 20,Bus in London,33.266722339942
+2003,17 to 20,Other local bus,124.862086136461
+2003,17 to 20,Non-local bus,0.647879439682803
+2003,17 to 20,London Underground,7.5674063691759
+2003,17 to 20,Surface Rail,28.9948196187882
+2003,17 to 20,Taxi or minicab,27.4839095672004
+2003,17 to 20,Other public transport,3.42067731844451
+2003,17 to 20,Unweighted sample size: individuals,671.0
+2003,17 to 20,Unweighted sample size: trips (thousands),11.699
+2003,21 to 29,Walk,268.296234592604
+2003,21 to 29,Pedal cycle,16.6126689500564
+2003,21 to 29,Car or van driver,436.553870470719
+2003,21 to 29,Car or van passenger,151.187504091618
+2003,21 to 29,Motorcycle,7.26513783850602
+2003,21 to 29,Other private transport,4.24963938815626
+2003,21 to 29,Bus in London,26.0842106946228
+2003,21 to 29,Other local bus,55.6549806939012
+2003,21 to 29,Non-local bus,1.00280212725695
+2003,21 to 29,London Underground,29.4835804745641
+2003,21 to 29,Surface Rail,30.0310890034876
+2003,21 to 29,Taxi or minicab,21.4344818765865
+2003,21 to 29,Other public transport,8.07485503948797
+2003,21 to 29,Unweighted sample size: individuals,1542.0
+2003,21 to 29,Unweighted sample size: trips (thousands),29.803
+2004,17 to 20,Walk,278.654983571992
+2004,17 to 20,Pedal cycle,20.8723458474494
+2004,17 to 20,Car or van driver,213.612786282351
+2004,17 to 20,Car or van passenger,269.921184746502
+2004,17 to 20,Motorcycle,5.71347238989546
+2004,17 to 20,Other private transport,13.641905300511
+2004,17 to 20,Bus in London,36.6031318220018
+2004,17 to 20,Other local bus,101.352281706766
+2004,17 to 20,Non-local bus,0.405021232923829
+2004,17 to 20,London Underground,3.54045255172008
+2004,17 to 20,Surface Rail,27.0812670932506
+2004,17 to 20,Taxi or minicab,20.2736222375319
+2004,17 to 20,Other public transport,3.18126548600142
+2004,17 to 20,Unweighted sample size: individuals,669.0
+2004,17 to 20,Unweighted sample size: trips (thousands),12.047
+2004,21 to 29,Walk,281.655898232346
+2004,21 to 29,Pedal cycle,16.9297423629483
+2004,21 to 29,Car or van driver,406.774052051027
+2004,21 to 29,Car or van passenger,150.461752781171
+2004,21 to 29,Motorcycle,3.71683600620472
+2004,21 to 29,Other private transport,3.9755917472869
+2004,21 to 29,Bus in London,27.5772638372466
+2004,21 to 29,Other local bus,48.7190818923475
+2004,21 to 29,Non-local bus,0.672244795239945
+2004,21 to 29,London Underground,31.5093525379501
+2004,21 to 29,Surface Rail,37.9012031416487
+2004,21 to 29,Taxi or minicab,17.2253112328176
+2004,21 to 29,Other public transport,5.54785569827346
+2004,21 to 29,Unweighted sample size: individuals,1565.0
+2004,21 to 29,Unweighted sample size: trips (thousands),29.622
+2005,17 to 20,Walk,255.572821300923
+2005,17 to 20,Pedal cycle,19.5018283241972
+2005,17 to 20,Car or van driver,228.254975093205
+2005,17 to 20,Car or van passenger,237.124353950293
+2005,17 to 20,Motorcycle,11.9540576371522
+2005,17 to 20,Other private transport,9.06915122425272
+2005,17 to 20,Bus in London,28.3488115251988
+2005,17 to 20,Other local bus,124.683895769127
+2005,17 to 20,Non-local bus,0.608964810173002
+2005,17 to 20,London Underground,7.75590179562656
+2005,17 to 20,Surface Rail,33.0509418345698
+2005,17 to 20,Taxi or minicab,18.8746985710889
+2005,17 to 20,Other public transport,1.8781719325923
+2005,17 to 20,Unweighted sample size: individuals,743.0
+2005,17 to 20,Unweighted sample size: trips (thousands),13.139
+2005,21 to 29,Walk,267.883538886922
+2005,21 to 29,Pedal cycle,16.3110988359663
+2005,21 to 29,Car or van driver,434.138133017893
+2005,21 to 29,Car or van passenger,159.645063564648
+2005,21 to 29,Motorcycle,4.03908808231654
+2005,21 to 29,Other private transport,2.0345833606469
+2005,21 to 29,Bus in London,33.7276230083121
+2005,21 to 29,Other local bus,48.893525671197
+2005,21 to 29,Non-local bus,1.30933578272332
+2005,21 to 29,London Underground,30.8511814546566
+2005,21 to 29,Surface Rail,28.0019644162555
+2005,21 to 29,Taxi or minicab,19.3502197606587
+2005,21 to 29,Other public transport,7.52744023501535
+2005,21 to 29,Unweighted sample size: individuals,1569.0
+2005,21 to 29,Unweighted sample size: trips (thousands),30.331
+2006,17 to 20,Walk,268.222197710303
+2006,17 to 20,Pedal cycle,21.2893334690064
+2006,17 to 20,Car or van driver,223.648679504608
+2006,17 to 20,Car or van passenger,229.338510310827
+2006,17 to 20,Motorcycle,4.38715485236385
+2006,17 to 20,Other private transport,9.58461383594729
+2006,17 to 20,Bus in London,32.29834419503
+2006,17 to 20,Other local bus,111.953869409907
+2006,17 to 20,Non-local bus,0.775014259751323
+2006,17 to 20,London Underground,10.4044921790531
+2006,17 to 20,Surface Rail,33.2772877635054
+2006,17 to 20,Taxi or minicab,21.5675646360283
+2006,17 to 20,Other public transport,3.27919022164573
+2006,17 to 20,Unweighted sample size: individuals,716.0
+2006,17 to 20,Unweighted sample size: trips (thousands),12.573
+2006,21 to 29,Walk,279.372686165405
+2006,21 to 29,Pedal cycle,22.7518991649587
+2006,21 to 29,Car or van driver,436.080899566884
+2006,21 to 29,Car or van passenger,165.945724329902
+2006,21 to 29,Motorcycle,2.65370657818878
+2006,21 to 29,Other private transport,3.79322021813118
+2006,21 to 29,Bus in London,18.786753092547
+2006,21 to 29,Other local bus,47.1084102659147
+2006,21 to 29,Non-local bus,0.616445658925667
+2006,21 to 29,London Underground,28.0720900827866
+2006,21 to 29,Surface Rail,32.3874257622861
+2006,21 to 29,Taxi or minicab,16.0779785396024
+2006,21 to 29,Other public transport,5.64860053144994
+2006,21 to 29,Unweighted sample size: individuals,1582.0
+2006,21 to 29,Unweighted sample size: trips (thousands),30.509
+2007,17 to 20,Walk,253.617562943613
+2007,17 to 20,Pedal cycle,17.8749733536925
+2007,17 to 20,Car or van driver,250.529818774077
+2007,17 to 20,Car or van passenger,227.663511383416
+2007,17 to 20,Motorcycle,8.2575068974723
+2007,17 to 20,Other private transport,3.53107253206076
+2007,17 to 20,Bus in London,41.3861780714231
+2007,17 to 20,Other local bus,86.2112201092563
+2007,17 to 20,Non-local bus,2.01146085769406
+2007,17 to 20,London Underground,11.0722522759462
+2007,17 to 20,Surface Rail,24.3694197546356
+2007,17 to 20,Taxi or minicab,18.5599915526815
+2007,17 to 20,Other public transport,3.99869584374109
+2007,17 to 20,Unweighted sample size: individuals,696.0
+2007,17 to 20,Unweighted sample size: trips (thousands),11.983
+2007,21 to 29,Walk,230.75010410647
+2007,21 to 29,Pedal cycle,19.2098735539773
+2007,21 to 29,Car or van driver,405.545210217443
+2007,21 to 29,Car or van passenger,150.218016629499
+2007,21 to 29,Motorcycle,5.32233013998521
+2007,21 to 29,Other private transport,2.61341975769085
+2007,21 to 29,Bus in London,31.6578124127053
+2007,21 to 29,Other local bus,35.9647191252071
+2007,21 to 29,Non-local bus,0.484868174257843
+2007,21 to 29,London Underground,32.2831908775403
+2007,21 to 29,Surface Rail,34.45584590571
+2007,21 to 29,Taxi or minicab,16.4814423647395
+2007,21 to 29,Other public transport,5.03460040876911
+2007,21 to 29,Unweighted sample size: individuals,1677.0
+2007,21 to 29,Unweighted sample size: trips (thousands),29.787
+2008,17 to 20,Walk,209.397420109089
+2008,17 to 20,Pedal cycle,16.2391039889289
+2008,17 to 20,Car or van driver,209.094690462957
+2008,17 to 20,Car or van passenger,236.229330807797
+2008,17 to 20,Motorcycle,10.2910233108682
+2008,17 to 20,Other private transport,8.92928189823675
+2008,17 to 20,Bus in London,42.0787050413682
+2008,17 to 20,Other local bus,94.5043157526769
+2008,17 to 20,Non-local bus,0.752333582231082
+2008,17 to 20,London Underground,7.80978842472734
+2008,17 to 20,Surface Rail,27.9485390711189
+2008,17 to 20,Taxi or minicab,19.7329232046016
+2008,17 to 20,Other public transport,3.95982187637961
+2008,17 to 20,Unweighted sample size: individuals,718.0
+2008,17 to 20,Unweighted sample size: trips (thousands),11.343
+2008,21 to 29,Walk,241.986074865344
+2008,21 to 29,Pedal cycle,17.3665138437168
+2008,21 to 29,Car or van driver,379.430640914828
+2008,21 to 29,Car or van passenger,139.908454516981
+2008,21 to 29,Motorcycle,5.33840599627871
+2008,21 to 29,Other private transport,2.04434426999424
+2008,21 to 29,Bus in London,34.4165105559522
+2008,21 to 29,Other local bus,47.0477424950996
+2008,21 to 29,Non-local bus,0.440673436456082
+2008,21 to 29,London Underground,32.3549852499097
+2008,21 to 29,Surface Rail,38.2240703758201
+2008,21 to 29,Taxi or minicab,18.5839825338435
+2008,21 to 29,Other public transport,4.24289034077599
+2008,21 to 29,Unweighted sample size: individuals,1506.0
+2008,21 to 29,Unweighted sample size: trips (thousands),26.447
+2009,17 to 20,Walk,262.908652475633
+2009,17 to 20,Pedal cycle,24.3411523831475
+2009,17 to 20,Car or van driver,226.283555859655
+2009,17 to 20,Car or van passenger,204.431519439687
+2009,17 to 20,Motorcycle,10.8541462672285
+2009,17 to 20,Other private transport,10.0471139751404
+2009,17 to 20,Bus in London,32.3638169524339
+2009,17 to 20,Other local bus,91.0481153926489
+2009,17 to 20,Non-local bus,0.475162628069749
+2009,17 to 20,London Underground,7.43236033985047
+2009,17 to 20,Surface Rail,23.3153032172798
+2009,17 to 20,Taxi or minicab,18.7747478722454
+2009,17 to 20,Other public transport,7.11428264930503
+2009,17 to 20,Unweighted sample size: individuals,770.0
+2009,17 to 20,Unweighted sample size: trips (thousands),13.001
+2009,21 to 29,Walk,262.589467340553
+2009,21 to 29,Pedal cycle,19.0390217378295
+2009,21 to 29,Car or van driver,398.383976337987
+2009,21 to 29,Car or van passenger,151.9836555915
+2009,21 to 29,Motorcycle,2.88841821057607
+2009,21 to 29,Other private transport,8.18463616180432
+2009,21 to 29,Bus in London,36.5713949195086
+2009,21 to 29,Other local bus,44.3726887514273
+2009,21 to 29,Non-local bus,0.976612412970484
+2009,21 to 29,London Underground,28.9964641589459
+2009,21 to 29,Surface Rail,27.6719612837305
+2009,21 to 29,Taxi or minicab,17.269489679521
+2009,21 to 29,Other public transport,4.50857756191316
+2009,21 to 29,Unweighted sample size: individuals,1678.0
+2009,21 to 29,Unweighted sample size: trips (thousands),30.861
+2010,17 to 20,Walk,251.449657184127
+2010,17 to 20,Pedal cycle,22.7581357698986
+2010,17 to 20,Car or van driver,185.045188240761
+2010,17 to 20,Car or van passenger,220.373715931655
+2010,17 to 20,Motorcycle,3.51035193200412
+2010,17 to 20,Other private transport,6.64225256787094
+2010,17 to 20,Bus in London,44.1858490287408
+2010,17 to 20,Other local bus,87.4491175287073
+2010,17 to 20,Non-local bus,0.64509459659001
+2010,17 to 20,London Underground,8.18660290343189
+2010,17 to 20,Surface Rail,29.1875746559153
+2010,17 to 20,Taxi or minicab,14.1456300518485
+2010,17 to 20,Other public transport,5.06185932549124
+2010,17 to 20,Unweighted sample size: individuals,742.0
+2010,17 to 20,Unweighted sample size: trips (thousands),11.881
+2010,21 to 29,Walk,248.407089370163
+2010,21 to 29,Pedal cycle,18.1245575428164
+2010,21 to 29,Car or van driver,371.486347293762
+2010,21 to 29,Car or van passenger,148.541801693168
+2010,21 to 29,Motorcycle,1.9526188347311
+2010,21 to 29,Other private transport,1.93500121106433
+2010,21 to 29,Bus in London,44.4532687468447
+2010,21 to 29,Other local bus,43.3945934505128
+2010,21 to 29,Non-local bus,0.906535503043272
+2010,21 to 29,London Underground,20.8808568267032
+2010,21 to 29,Surface Rail,34.5600461389813
+2010,21 to 29,Taxi or minicab,16.0980677147334
+2010,21 to 29,Other public transport,4.33727469704776
+2010,21 to 29,Unweighted sample size: individuals,1507.0
+2010,21 to 29,Unweighted sample size: trips (thousands),26.136
+2011,17 to 20,Walk,235.008058807542
+2011,17 to 20,Pedal cycle,16.9007987777983
+2011,17 to 20,Car or van driver,174.493728770646
+2011,17 to 20,Car or van passenger,191.202220511434
+2011,17 to 20,Motorcycle,5.70797494665444
+2011,17 to 20,Other private transport,5.44132515962436
+2011,17 to 20,Bus in London,25.4079348861222
+2011,17 to 20,Other local bus,97.7416389256657
+2011,17 to 20,Non-local bus,0.629276224966767
+2011,17 to 20,London Underground,13.1924480181031
+2011,17 to 20,Surface Rail,26.8597943388932
+2011,17 to 20,Taxi or minicab,20.7577781961146
+2011,17 to 20,Other public transport,3.21221864753766
+2011,17 to 20,Unweighted sample size: individuals,720.0
+2011,17 to 20,Unweighted sample size: trips (thousands),10.599
+2011,21 to 29,Walk,257.014812391473
+2011,21 to 29,Pedal cycle,23.7818848298583
+2011,21 to 29,Car or van driver,386.57530030177
+2011,21 to 29,Car or van passenger,149.878686575905
+2011,21 to 29,Motorcycle,4.33378341091976
+2011,21 to 29,Other private transport,2.51147263010569
+2011,21 to 29,Bus in London,34.0765647306435
+2011,21 to 29,Other local bus,39.1968234506366
+2011,21 to 29,Non-local bus,0.721207211348336
+2011,21 to 29,London Underground,19.519772230551
+2011,21 to 29,Surface Rail,30.5796095109015
+2011,21 to 29,Taxi or minicab,13.5003672234805
+2011,21 to 29,Other public transport,3.92353070939239
+2011,21 to 29,Unweighted sample size: individuals,1564.0
+2011,21 to 29,Unweighted sample size: trips (thousands),26.912
+2012,17 to 20,Walk,252.555594154736
+2012,17 to 20,Pedal cycle,17.2982114349161
+2012,17 to 20,Car or van driver,180.648330916085
+2012,17 to 20,Car or van passenger,214.227230026192
+2012,17 to 20,Motorcycle,9.03554782725522
+2012,17 to 20,Other private transport,7.35161172082077
+2012,17 to 20,Bus in London,22.6166228330056
+2012,17 to 20,Other local bus,84.7506625889305
+2012,17 to 20,Non-local bus,0.923230712600819
+2012,17 to 20,London Underground,6.35032259814104
+2012,17 to 20,Surface Rail,34.950842740981
+2012,17 to 20,Taxi or minicab,17.9765570466386
+2012,17 to 20,Other public transport,5.53052699498536
+2012,17 to 20,Unweighted sample size: individuals,753.0
+2012,17 to 20,Unweighted sample size: trips (thousands),11.594
+2012,21 to 29,Walk,230.475733422894
+2012,21 to 29,Pedal cycle,18.1599069439845
+2012,21 to 29,Car or van driver,342.380336403156
+2012,21 to 29,Car or van passenger,144.481282901787
+2012,21 to 29,Motorcycle,4.13486969181161
+2012,21 to 29,Other private transport,1.05591801123828
+2012,21 to 29,Bus in London,23.1665728225988
+2012,21 to 29,Other local bus,53.7048215017008
+2012,21 to 29,Non-local bus,0.809612919250386
+2012,21 to 29,London Underground,21.6643171418892
+2012,21 to 29,Surface Rail,35.4151168260241
+2012,21 to 29,Taxi or minicab,16.0563429683089
+2012,21 to 29,Other public transport,4.41282695207267
+2012,21 to 29,Unweighted sample size: individuals,1622.0
+2012,21 to 29,Unweighted sample size: trips (thousands),26.33
+2013,17 to 20,Walk,225.018888081149
+2013,17 to 20,Pedal cycle,20.2142172290332
+2013,17 to 20,Car or van driver,150.503348488926
+2013,17 to 20,Car or van passenger,185.819047321763
+2013,17 to 20,Motorcycle,2.72796987016118
+2013,17 to 20,Other private transport,8.2936622279276
+2013,17 to 20,Bus in London,40.1076163103584
+2013,17 to 20,Other local bus,100.814828657599
+2013,17 to 20,Non-local bus,1.04702289257069
+2013,17 to 20,London Underground,7.81008448025591
+2013,17 to 20,Surface Rail,32.5276007505975
+2013,17 to 20,Taxi or minicab,21.4663877777469
+2013,17 to 20,Other public transport,5.5261110593806
+2013,17 to 20,Unweighted sample size: individuals,639.0
+2013,17 to 20,Unweighted sample size: trips (thousands),9.188
+2013,21 to 29,Walk,221.421837765707
+2013,21 to 29,Pedal cycle,21.9183622575283
+2013,21 to 29,Car or van driver,358.494346243786
+2013,21 to 29,Car or van passenger,146.921130241355
+2013,21 to 29,Motorcycle,5.3367012538616
+2013,21 to 29,Other private transport,2.15203696799023
+2013,21 to 29,Bus in London,24.9496385056634
+2013,21 to 29,Other local bus,44.8268066630254
+2013,21 to 29,Non-local bus,0.598569711908004
+2013,21 to 29,London Underground,23.9977269120636
+2013,21 to 29,Surface Rail,39.9119716334817
+2013,21 to 29,Taxi or minicab,12.7429499962677
+2013,21 to 29,Other public transport,4.36656535725517
+2013,21 to 29,Unweighted sample size: individuals,1649.0
+2013,21 to 29,Unweighted sample size: trips (thousands),27.28
+2014,17 to 20,Walk,199.914513806025
+2014,17 to 20,Pedal cycle,17.5007438531717
+2014,17 to 20,Car or van driver,163.830794685093
+2014,17 to 20,Car or van passenger,207.233832841349
+2014,17 to 20,Motorcycle,7.14934663334855
+2014,17 to 20,Other private transport,3.33846415748984
+2014,17 to 20,Bus in London,33.796780321612
+2014,17 to 20,Other local bus,86.8532742038562
+2014,17 to 20,Non-local bus,1.42992462749605
+2014,17 to 20,London Underground,11.3058260205973
+2014,17 to 20,Surface Rail,28.4763559647137
+2014,17 to 20,Taxi or minicab,19.5796663589959
+2014,17 to 20,Other public transport,4.20242229663038
+2014,17 to 20,Unweighted sample size: individuals,671.0
+2014,17 to 20,Unweighted sample size: trips (thousands),9.458
+2014,21 to 29,Walk,209.445678698479
+2014,21 to 29,Pedal cycle,23.2038707061995
+2014,21 to 29,Car or van driver,349.631007395599
+2014,21 to 29,Car or van passenger,142.939938359913
+2014,21 to 29,Motorcycle,4.62554121479491
+2014,21 to 29,Other private transport,2.12485310348494
+2014,21 to 29,Bus in London,23.6607628263821
+2014,21 to 29,Other local bus,47.1702612772587
+2014,21 to 29,Non-local bus,0.760727732576659
+2014,21 to 29,London Underground,23.2183753065189
+2014,21 to 29,Surface Rail,36.4531873057201
+2014,21 to 29,Taxi or minicab,13.7178092625599
+2014,21 to 29,Other public transport,4.39788590259593
+2014,21 to 29,Unweighted sample size: individuals,1563.0
+2014,21 to 29,Unweighted sample size: trips (thousands),25.113
+2015,17 to 20,Walk,239.431413177079
+2015,17 to 20,Pedal cycle,25.0493962372124
+2015,17 to 20,Car or van driver,175.78911388653
+2015,17 to 20,Car or van passenger,176.614049739103
+2015,17 to 20,Motorcycle,3.86571423139467
+2015,17 to 20,Other private transport,9.19738429906065
+2015,17 to 20,Bus in London,31.0345218316723
+2015,17 to 20,Other local bus,91.2850973637988
+2015,17 to 20,Non-local bus,0.609182634386523
+2015,17 to 20,London Underground,6.83767177387776
+2015,17 to 20,Surface Rail,22.0149698554039
+2015,17 to 20,Taxi or minicab,15.208341332903
+2015,17 to 20,Other public transport,3.00129237318229
+2015,17 to 20,Unweighted sample size: individuals,637.0
+2015,17 to 20,Unweighted sample size: trips (thousands),9.234
+2015,21 to 29,Walk,209.727789547785
+2015,21 to 29,Pedal cycle,22.7811513143978
+2015,21 to 29,Car or van driver,336.886029048513
+2015,21 to 29,Car or van passenger,124.967370597505
+2015,21 to 29,Motorcycle,5.09698633897277
+2015,21 to 29,Other private transport,2.94489776422024
+2015,21 to 29,Bus in London,24.5411882510439
+2015,21 to 29,Other local bus,47.4490337964794
+2015,21 to 29,Non-local bus,0.310162300512819
+2015,21 to 29,London Underground,23.8991957786955
+2015,21 to 29,Surface Rail,40.7200264404905
+2015,21 to 29,Taxi or minicab,15.3977338638785
+2015,21 to 29,Other public transport,6.0173142652838
+2015,21 to 29,Unweighted sample size: individuals,1480.0
+2015,21 to 29,Unweighted sample size: trips (thousands),23.208
+2016,17 to 20,Walk,234.905543019398
+2016,17 to 20,Pedal cycle,9.17054745280328
+2016,17 to 20,Car or van driver,168.368488829494
+2016,17 to 20,Car or van passenger,197.547451636352
+2016,17 to 20,Motorcycle,3.57907420487543
+2016,17 to 20,Other private transport,6.17042125144001
+2016,17 to 20,Bus in London,24.5487474443927
+2016,17 to 20,Other local bus,75.4865000063144
+2016,17 to 20,Non-local bus,0.58441303320424
+2016,17 to 20,London Underground,7.88820261911263
+2016,17 to 20,Surface Rail,27.6005127066466
+2016,17 to 20,Taxi or minicab,13.4529906058753
+2016,17 to 20,Other public transport,5.78822874278174
+2016,17 to 20,Unweighted sample size: individuals,622.0
+2016,17 to 20,Unweighted sample size: trips (thousands),8.827
+2016,21 to 29,Walk,228.141775247377
+2016,21 to 29,Pedal cycle,16.9351400606388
+2016,21 to 29,Car or van driver,352.105302764174
+2016,21 to 29,Car or van passenger,127.889711771963
+2016,21 to 29,Motorcycle,6.42108161119122
+2016,21 to 29,Other private transport,2.48239750779671
+2016,21 to 29,Bus in London,17.5643941879868
+2016,21 to 29,Other local bus,35.3221599588121
+2016,21 to 29,Non-local bus,0.914772048078123
+2016,21 to 29,London Underground,22.6169959808218
+2016,21 to 29,Surface Rail,39.5464242723569
+2016,21 to 29,Taxi or minicab,16.8170530638823
+2016,21 to 29,Other public transport,5.24881425465844
+2016,21 to 29,Unweighted sample size: individuals,1470.0
+2016,21 to 29,Unweighted sample size: trips (thousands),23.688
+2017,17 to 20,Walk,268.984173044725
+2017,17 to 20,Pedal cycle,17.9497692695133
+2017,17 to 20,Car or van driver,154.706570726273
+2017,17 to 20,Car or van passenger,197.840129796256
+2017,17 to 20,Motorcycle,1.59307338641079
+2017,17 to 20,Other private transport,4.2114417543942
+2017,17 to 20,Bus in London,23.9777280261344
+2017,17 to 20,Other local bus,81.7423748766338
+2017,17 to 20,Non-local bus,0.838236800274224
+2017,17 to 20,London Underground,6.3500446283149
+2017,17 to 20,Surface Rail,23.6928302534507
+2017,17 to 20,Taxi or minicab,15.9366698896927
+2017,17 to 20,Other public transport,8.40640656331484
+2017,17 to 20,Unweighted sample size: individuals,560.0
+2017,17 to 20,Unweighted sample size: trips (thousands),8.128
+2017,21 to 29,Walk,236.479632443283
+2017,21 to 29,Pedal cycle,19.4104140169749
+2017,21 to 29,Car or van driver,384.49544435878
+2017,21 to 29,Car or van passenger,125.159905654142
+2017,21 to 29,Motorcycle,5.50322829698933
+2017,21 to 29,Other private transport,1.94869975295321
+2017,21 to 29,Bus in London,22.8736212324874
+2017,21 to 29,Other local bus,36.9830915317575
+2017,21 to 29,Non-local bus,0.771517275107633
+2017,21 to 29,London Underground,25.786364588711
+2017,21 to 29,Surface Rail,35.7701425708551
+2017,21 to 29,Taxi or minicab,11.9665939369261
+2017,21 to 29,Other public transport,7.54365129316664
+2017,21 to 29,Unweighted sample size: individuals,1371.0
+2017,21 to 29,Unweighted sample size: trips (thousands),23.162
+2018,17 to 20,Walk,265.66343980363
+2018,17 to 20,Pedal cycle,15.9096146897987
+2018,17 to 20,Car or van driver,200.795249996991
+2018,17 to 20,Car or van passenger,184.214831354196
+2018,17 to 20,Motorcycle,1.73871861008081
+2018,17 to 20,Other private transport,7.2091853638782
+2018,17 to 20,Bus in London,25.6416413096472
+2018,17 to 20,Other local bus,72.6485820709185
+2018,17 to 20,Non-local bus,0.395127628984324
+2018,17 to 20,London Underground,15.9260943465303
+2018,17 to 20,Surface Rail,29.3735083755656
+2018,17 to 20,Taxi or minicab,11.5193316035154
+2018,17 to 20,Other public transport,4.02701513592091
+2018,17 to 20,Unweighted sample size: individuals,532.0
+2018,17 to 20,Unweighted sample size: trips (thousands),8.122
+2018,21 to 29,Walk,255.286330463758
+2018,21 to 29,Pedal cycle,16.7166731359157
+2018,21 to 29,Car or van driver,356.148493605222
+2018,21 to 29,Car or van passenger,129.951404884163
+2018,21 to 29,Motorcycle,2.83817645477787
+2018,21 to 29,Other private transport,2.25763189389609
+2018,21 to 29,Bus in London,18.8324340319091
+2018,21 to 29,Other local bus,34.1353148334967
+2018,21 to 29,Non-local bus,0.557847764288621
+2018,21 to 29,London Underground,26.9392971242119
+2018,21 to 29,Surface Rail,35.4276089782741
+2018,21 to 29,Taxi or minicab,19.0684793721226
+2018,21 to 29,Other public transport,7.71944651272731
+2018,21 to 29,Unweighted sample size: individuals,1266.0
+2018,21 to 29,Unweighted sample size: trips (thousands),21.466
+2019,17 to 20,Walk,272.344584708898
+2019,17 to 20,Pedal cycle,19.3416070325963
+2019,17 to 20,Car or van driver,172.003380236915
+2019,17 to 20,Car or van passenger,185.105180202267
+2019,17 to 20,Motorcycle,4.31541369742346
+2019,17 to 20,Other private transport,4.12941717765981
+2019,17 to 20,Bus in London,25.8082701630687
+2019,17 to 20,Other local bus,73.3421295130089
+2019,17 to 20,Non-local bus,1.97608736014406
+2019,17 to 20,London Underground,12.4533302405618
+2019,17 to 20,Surface Rail,36.4057861647236
+2019,17 to 20,Taxi or minicab,15.2970442634988
+2019,17 to 20,Other public transport,1.91931629277752
+2019,17 to 20,Unweighted sample size: individuals,491.0
+2019,17 to 20,Unweighted sample size: trips (thousands),7.506
+2019,21 to 29,Walk,242.862895755112
+2019,21 to 29,Pedal cycle,19.4538868576478
+2019,21 to 29,Car or van driver,320.14894609656
+2019,21 to 29,Car or van passenger,117.816174418094
+2019,21 to 29,Motorcycle,2.20963285828852
+2019,21 to 29,Other private transport,2.02846783080739
+2019,21 to 29,Bus in London,28.4115845896924
+2019,21 to 29,Other local bus,32.9809727668593
+2019,21 to 29,Non-local bus,0.645246940924999
+2019,21 to 29,London Underground,39.6352125098558
+2019,21 to 29,Surface Rail,31.4991585495672
+2019,21 to 29,Taxi or minicab,16.8640875132797
+2019,21 to 29,Other public transport,5.85355376319823
+2019,21 to 29,Unweighted sample size: individuals,1309.0
+2019,21 to 29,Unweighted sample size: trips (thousands),20.973
+2020,17 to 20,Walk,161.402645940196
+2020,17 to 20,Pedal cycle,22.5483452642576
+2020,17 to 20,Car or van driver,123.690342108561
+2020,17 to 20,Car or van passenger,136.381290382464
+2020,17 to 20,Motorcycle,8.99347899154142
+2020,17 to 20,Other private transport,6.86755816663225
+2020,17 to 20,Bus in London,7.14366374180423
+2020,17 to 20,Other local bus,50.9682165445864
+2020,17 to 20,Non-local bus,0.0
+2020,17 to 20,London Underground,1.95394268651358
+2020,17 to 20,Surface Rail,14.444722504456
+2020,17 to 20,Taxi or minicab,5.5849744197092
+2020,17 to 20,Other public transport,2.4896658782102
+2020,17 to 20,Unweighted sample size: individuals,198.0
+2020,17 to 20,Unweighted sample size: trips (thousands),2.134
+2020,21 to 29,Walk,210.778419846596
+2020,21 to 29,Pedal cycle,19.1557906840746
+2020,21 to 29,Car or van driver,258.709475325307
+2020,21 to 29,Car or van passenger,89.0999052759799
+2020,21 to 29,Motorcycle,0.52658408724295
+2020,21 to 29,Other private transport,1.95954429508448
+2020,21 to 29,Bus in London,9.95644784137475
+2020,21 to 29,Other local bus,10.3053903287075
+2020,21 to 29,Non-local bus,0.499992234259213
+2020,21 to 29,London Underground,4.73710464234334
+2020,21 to 29,Surface Rail,13.8054838160281
+2020,21 to 29,Taxi or minicab,9.0619015234014
+2020,21 to 29,Other public transport,1.61467437895852
+2020,21 to 29,Unweighted sample size: individuals,490.0
+2020,21 to 29,Unweighted sample size: trips (thousands),5.991
+2021,17 to 20,Walk,145.474087248956
+2021,17 to 20,Pedal cycle,16.1982221392911
+2021,17 to 20,Car or van driver,80.5341644196824
+2021,17 to 20,Car or van passenger,149.222708388667
+2021,17 to 20,Motorcycle,1.7959984997033
+2021,17 to 20,Other private transport,5.23986315969421
+2021,17 to 20,Bus in London,19.6252566198568
+2021,17 to 20,Other local bus,40.1357024671542
+2021,17 to 20,Non-local bus,0.595178430155348
+2021,17 to 20,London Underground,7.83799115860894
+2021,17 to 20,Surface Rail,22.6834297824544
+2021,17 to 20,Taxi or minicab,9.43578231805989
+2021,17 to 20,Other public transport,3.56692847068239
+2021,17 to 20,Unweighted sample size: individuals,335.0
+2021,17 to 20,Unweighted sample size: trips (thousands),3.1
+2021,21 to 29,Walk,209.233735609094
+2021,21 to 29,Pedal cycle,9.16006972035605
+2021,21 to 29,Car or van driver,267.53837253148
+2021,21 to 29,Car or van passenger,98.3797844302076
+2021,21 to 29,Motorcycle,0.0444076946807
+2021,21 to 29,Other private transport,0.62522364696625
+2021,21 to 29,Bus in London,7.48022062031592
+2021,21 to 29,Other local bus,16.3880896239397
+2021,21 to 29,Non-local bus,0.147294029662951
+2021,21 to 29,London Underground,23.7158712660807
+2021,21 to 29,Surface Rail,28.8296453512439
+2021,21 to 29,Taxi or minicab,9.48593118143543
+2021,21 to 29,Other public transport,1.90270093477254
+2021,21 to 29,Unweighted sample size: individuals,844.0
+2021,21 to 29,Unweighted sample size: trips (thousands),9.691
+2022,17 to 20,Walk,174.233765172079
+2022,17 to 20,Pedal cycle,9.56340853438077
+2022,17 to 20,Car or van driver,141.962201709604
+2022,17 to 20,Car or van passenger,178.771268839577
+2022,17 to 20,Motorcycle,3.2796272502196
+2022,17 to 20,Other private transport,5.62128959544993
+2022,17 to 20,Bus in London,30.5830201931933
+2022,17 to 20,Other local bus,67.8638487659426
+2022,17 to 20,Non-local bus,0.398730007043484
+2022,17 to 20,London Underground,2.97350932834991
+2022,17 to 20,Surface Rail,26.8793876170639
+2022,17 to 20,Taxi or minicab,14.1413995158808
+2022,17 to 20,Other public transport,1.72257460473898
+2022,17 to 20,Unweighted sample size: individuals,260.0
+2022,17 to 20,Unweighted sample size: trips (thousands),3.343
+2022,21 to 29,Walk,219.974917586743
+2022,21 to 29,Pedal cycle,10.7668233641956
+2022,21 to 29,Car or van driver,345.233325970919
+2022,21 to 29,Car or van passenger,102.375976433793
+2022,21 to 29,Motorcycle,4.9675821070695
+2022,21 to 29,Other private transport,4.10424945417117
+2022,21 to 29,Bus in London,20.6902671053758
+2022,21 to 29,Other local bus,25.1136997341116
+2022,21 to 29,Non-local bus,0.0
+2022,21 to 29,London Underground,14.6612125269301
+2022,21 to 29,Surface Rail,27.9302894366056
+2022,21 to 29,Taxi or minicab,9.54768901415102
+2022,21 to 29,Other public transport,2.93050026738723
+2022,21 to 29,Unweighted sample size: individuals,665.0
+2022,21 to 29,Unweighted sample size: trips (thousands),9.865
+2023,17 to 20,Walk,192.202325485923
+2023,17 to 20,Pedal cycle,15.8261745391354
+2023,17 to 20,Car or van driver,138.432670996229
+2023,17 to 20,Car or van passenger,193.430091256898
+2023,17 to 20,Motorcycle,5.86837609340093
+2023,17 to 20,Other private transport,5.26099587092403
+2023,17 to 20,Bus in London,27.2827713964697
+2023,17 to 20,Other local bus,57.0942758457833
+2023,17 to 20,Non-local bus,0.461619885646928
+2023,17 to 20,London Underground,6.18604651261053
+2023,17 to 20,Surface Rail,42.3975658257327
+2023,17 to 20,Taxi or minicab,11.9021506072752
+2023,17 to 20,Other public transport,13.498114735356
+2023,17 to 20,Unweighted sample size: individuals,471.0
+2023,17 to 20,Unweighted sample size: trips (thousands),6.005
+2023,21 to 29,Walk,257.924166784685
+2023,21 to 29,Pedal cycle,18.8764858859489
+2023,21 to 29,Car or van driver,289.969790495953
+2023,21 to 29,Car or van passenger,124.797419708018
+2023,21 to 29,Motorcycle,4.56154558449084
+2023,21 to 29,Other private transport,2.39732469199487
+2023,21 to 29,Bus in London,20.6266409538376
+2023,21 to 29,Other local bus,27.2838405317941
+2023,21 to 29,Non-local bus,0.55779905808071
+2023,21 to 29,London Underground,35.7260056889205
+2023,21 to 29,Surface Rail,36.9396655152588
+2023,21 to 29,Taxi or minicab,16.1787972179475
+2023,21 to 29,Other public transport,6.56128292054195
+2023,21 to 29,Unweighted sample size: individuals,1071.0
+2023,21 to 29,Unweighted sample size: trips (thousands),16.008
+2024,17 to 20,Walk,236.926144785502
+2024,17 to 20,Pedal cycle,11.9622173074294
+2024,17 to 20,Car or van driver,130.416412757535
+2024,17 to 20,Car or van passenger,196.39881126488
+2024,17 to 20,Motorcycle,6.65194732859702
+2024,17 to 20,Other private transport,5.1212442320349
+2024,17 to 20,Bus in London,22.2509807468839
+2024,17 to 20,Other local bus,65.4899089582547
+2024,17 to 20,Non-local bus,0.904731372352854
+2024,17 to 20,London Underground,9.4508307160892
+2024,17 to 20,Surface Rail,29.5349962211535
+2024,17 to 20,Taxi or minicab,17.1040486567441
+2024,17 to 20,Other public transport,3.7970541326107
+2024,17 to 20,Unweighted sample size: individuals,582.0
+2024,17 to 20,Unweighted sample size: trips (thousands),7.823
+2024,21 to 29,Walk,264.989959388785
+2024,21 to 29,Pedal cycle,16.4827704976868
+2024,21 to 29,Car or van driver,304.030887198781
+2024,21 to 29,Car or van passenger,130.297048558229
+2024,21 to 29,Motorcycle,3.03491099911343
+2024,21 to 29,Other private transport,5.5847968976157
+2024,21 to 29,Bus in London,12.4256764762614
+2024,21 to 29,Other local bus,35.9830691395679
+2024,21 to 29,Non-local bus,0.696192187422041
+2024,21 to 29,London Underground,22.5130225697206
+2024,21 to 29,Surface Rail,39.0384282474451
+2024,21 to 29,Taxi or minicab,14.2403673978133
+2024,21 to 29,Other public transport,1.35930722969519
+2024,21 to 29,Unweighted sample size: individuals,1283.0
+2024,21 to 29,Unweighted sample size: trips (thousands),19.891
+2025,17 to 20,Walk,175.07056890595
+2025,17 to 20,Pedal cycle,10.2597710811627
+2025,17 to 20,Car or van driver,133.287781618246
+2025,17 to 20,Car or van passenger,145.091495318868
+2025,17 to 20,Motorcycle,1.55559496778612
+2025,17 to 20,Other private transport,4.89300350671063
+2025,17 to 20,Bus in London,19.7700845867196
+2025,17 to 20,Other local bus,63.0524537460203
+2025,17 to 20,Non-local bus,0.468828508680617
+2025,17 to 20,London Underground,13.360126654084
+2025,17 to 20,Surface Rail,33.0721194776454
+2025,17 to 20,Taxi or minicab,13.5146904413527
+2025,17 to 20,Other public transport,6.97896051161271
+2025,17 to 20,Unweighted sample size: individuals,723.0
+2025,17 to 20,Unweighted sample size: trips (thousands),8.192
+2025,21 to 29,Walk,199.157731742126
+2025,21 to 29,Pedal cycle,14.6553159404435
+2025,21 to 29,Car or van driver,266.988240050733
+2025,21 to 29,Car or van passenger,97.7894181609289
+2025,21 to 29,Motorcycle,1.76570424502157
+2025,21 to 29,Other private transport,1.23732166609171
+2025,21 to 29,Bus in London,16.9845226111601
+2025,21 to 29,Other local bus,33.7064010416618
+2025,21 to 29,Non-local bus,0.326265143997227
+2025,21 to 29,London Underground,26.4962309072282
+2025,21 to 29,Surface Rail,30.4399850435519
+2025,21 to 29,Taxi or minicab,13.5316197028857
+2025,21 to 29,Other public transport,3.46238057409866
+2025,21 to 29,Unweighted sample size: individuals,1442.0
+2025,21 to 29,Unweighted sample size: trips (thousands),18.96
