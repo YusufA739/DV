@@ -1,38 +1,33 @@
+# Step 3: merge all files
+
 from pathlib import Path
 
-# filepath = (__file__)
-# filepath = filepath.split("\\")
-# filename = filepath[-1]
-# print(filepath)
-# print(filename)
 
-# newpath = ""
-# for carrier in range(len(filepath)):
-#     newpath += "" if filepath[carrier] == filename else filepath[carrier] + "/"
-
-
-# newpath += "cleaned"
-# print(newpath)
-
-# print((Path(__file__).resolve().parent).glob("*.csv"))
-
-
-allHeaders = []
-allRecords = []
+recordCollection = []
+globalHeadings = []
 # for path in sorted((Path(newpath).resolve().parent).glob("*.csv")):
 for path in sorted((Path(__file__).resolve().parent).glob("*.csv")):
     print(path)
+    newpath = str(path).split("\\")
+    newpath = newpath[0:len(newpath) - 1]
+    print(newpath)
     filename = str(path).split("\\")
     filename = filename[-1]
-    manufacturerName = filename.split(" ")[0]
+    manufacturerName = filename.split(".")[0]
     print(manufacturerName)
     data = open(path, 'r').readlines()
     splitRecords = [line.strip().split(',') for line in data]
     headings = splitRecords[0]
+    if len(globalHeadings) == 0:
+        globalHeadings = headings
     dataRecords = splitRecords[1:]
 
-    with open(str(path), 'w') as f:
-        f.write("manufacturer," + ','.join(headings) + "\n")
-        for carrier in dataRecords:
-            f.write(manufacturerName+"," + ",".join(carrier) + "\n")
-        f.close()
+    recordCollection.append(dataRecords)#add to allData
+
+
+with open("/".join(newpath) + "/" +"datasetAggregate"+".csv", 'w') as f:
+    f.write(",".join(globalHeadings) + "\n")
+    for recordGroup in recordCollection:
+        for record in recordGroup:
+            f.write(",".join(record) + "\n")
+    f.close()
