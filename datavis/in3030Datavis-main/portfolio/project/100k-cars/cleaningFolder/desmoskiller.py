@@ -7,8 +7,12 @@ import numpy as np
 # import sklearn
 # from sklearn.linear_model import LinearRegression as lr 
 
-#no need to set to equal to None (means arg default value is None. Which means we will always have vals from graph call)
-def list_check(xlist=None, ylist=None):
+
+#note
+def graph(xlist=None, ylist=None, color=None, show=None, showAxes=None, showXaxis=None, showYaxis=None, fitToscreen=None, fitXtoScreen=None, fitYtoScreen=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, xlabel=None, ylabel=None, titlelabel=None, superTitlelabel=None, functionLabel=None, showLegend=None, ignoreAxesLabelling=None, scatter = True, skLinearRegression = None): #this doesn't need a parametric version as it supports custom x and y values
+    #(it does not generate values, so yeah. Pretty self-explanatory)
+    #givenYMIN and givenYMAX are there so you can calculate the max and min y-axis values beforehand so it doesn't get overwritten
+
     #padding out lists and list data checks
     if (xlist is None) and (ylist is None):
         print("Both lists (x list and y list) are None")
@@ -19,24 +23,19 @@ def list_check(xlist=None, ylist=None):
     if (xlist is None):
         xlist = []
         print("x list is None")
-        for carrier in range(len(ylist)):#previous check for both None would either pass or fail and fix the issue
+        for carrier in range(10):
             xlist.append(carrier)
     if (ylist is None):
         ylist = []
         print("y list is None")
-        for carrier in range(len(ylist)):#this means we can now revert back to creating same length instead of just range(10)
+        for carrier in range(10):
             ylist.append(carrier)
-    if len(xlist) == 0 and len(ylist) == 0:
-            print("Note: Both lists were empty, but not \"None\". This could indicate an issue with your code that generates these list. Please check your data and try again")
-            for carrier in range(10):
-                xlist.append(carrier)
-                ylist.append(carrier)
     if len(xlist) == 0:
-        print("xlist is empty. Populating with default linear values")
+        print("xlist is empty")
         for carrier in range(10):
             xlist.append(carrier)
     if len(ylist) == 0:
-        print("ylist is empty. Populating with default linear values")
+        print("ylist is empty")
         for carrier in range(10):
             ylist.append(carrier)
     if len(xlist) != len(ylist):
@@ -48,10 +47,12 @@ def list_check(xlist=None, ylist=None):
             for carrier in range(len(xlist)-len(ylist)):
                 ylist.append(20)
     #end of padding (now we can calc the mins and maxes and save(cache is the wrong word) the values in a variable (so in RAM))
-    return xlist,ylist
 
+#note: this line here makes xrangeauto and yrangeauto functions redundant, as we already precompute the minima and maxima limits. This means
+#we can just use the same var names in code and just treat it the same. reduces number of if statements (for the fit to screen section)
+    #get default mins and maxes for x and y axes
+    min_x, max_x, min_y, max_y = min(xlist), max(xlist), min(ylist), max(ylist)
 
-def check_limits(givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, min_x = None, max_x = None, min_y=None, max_y=None):
     #overrides from user
     #update lims (we don't know if graph is called or if generate was called, generate has checks for lims in itself. But if it is called by graph() then we have to check, so check either way as )
     if givenYMIN is not None:
@@ -67,31 +68,6 @@ def check_limits(givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None,
     if givenXMAX is not None:
         if givenXMAX > max_x:
             max_x = givenXMAX
-
-    return min_x, max_x, min_y, max_y
-
-
-#note
-def graph(xlist=None, ylist=None, color=None, show=None, showAxes=None, showXaxis=None, showYaxis=None, fitToscreen=None, fitXtoScreen=None, fitYtoScreen=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, xlabel=None, ylabel=None, titlelabel=None, superTitlelabel=None, functionLabel=None, showLegend=None, ignoreAxesLabelling=None, scatter = True, skLinearRegression = None): #this doesn't need a parametric version as it supports custom x and y values
-    #(it does not generate values, so yeah. Pretty self-explanatory)
-    #givenYMIN and givenYMAX are there so you can calculate the max and min y-axis values beforehand so it doesn't get overwritten
-
-    xlist, ylist = list_check(xlist, ylist)
-
-#note: this line here makes xrangeauto and yrangeauto functions redundant, as we already precompute the minima and maxima limits. This means
-#we can just use the same var names in code and just treat it the same. reduces number of if statements (for the fit to screen section)
-    #get default mins and maxes for x and y axes
-    min_x, max_x, min_y, max_y = min(xlist), max(xlist), min(ylist), max(ylist)
-
-
-    #Line merger
-    # min_x, max_x, min_y, max_y = check_limits(givenXMIN, givenXMAX, givenYMIN, givenYMAX, min(xlist), max(xlist), min(ylist), max(ylist))
-    #no point though, might be bad for readability
-    
-    #overrides from user
-    #update lims (we don't know if graph is called or if generate was called, generate has checks for lims in itself. But if it is called by graph() then we have to check, so check either way as )
-    min_x, max_x, min_y, max_y = check_limits(givenXMIN, givenXMAX, givenYMIN, givenYMAX, min_x, max_x, min_y, max_y)
-
 
     #axes showing
     if showXaxis or showAxes:
@@ -193,9 +169,40 @@ def newSubplotGrid(rows, columns):
 def addToSubplotGrid(fig, axes, rowIndex, columnIndex, xlist=None, ylist=None, title=None):
     # return fig.add_subplot(axes, subplot_num)
     # #need to figure out some error handling for this one below
-    
-    xlist, ylist = list_check(xlist, ylist)
-    
+    # padding out lists and list data checks
+    if (xlist is None) and (ylist is None):
+        print("Both lists (x list and y list) are None")
+        xlist, ylist = [], []
+        for carrier in range(100):
+            xlist.append(carrier)
+            ylist.append(carrier)
+    if (xlist is None):
+        xlist = []
+        print("x list is None")
+        for carrier in range(10):
+            xlist.append(carrier)
+    if (ylist is None):
+        ylist = []
+        print("y list is None")
+        for carrier in range(10):
+            ylist.append(carrier)
+    if len(xlist) == 0:
+        print("xlist is empty")
+        for carrier in range(10):
+            xlist.append(carrier)
+    if len(ylist) == 0:
+        print("ylist is empty")
+        for carrier in range(10):
+            ylist.append(carrier)
+    if len(xlist) != len(ylist):
+        print("Error: imbalanced lists. Pass two equally-sized arrays for x and y. Will pad out list (temporary fix)")
+        if len(xlist) < len(ylist):  # pad out the list
+            for carrier in range(len(ylist) - len(xlist)):
+                xlist.append(10)
+        else:
+            for carrier in range(len(xlist) - len(ylist)):
+                ylist.append(20)
+    # end of padding (now we can calc the mins and maxes and save(cache is the wrong word) the values in a variable (so in RAM))
     axes[rowIndex, columnIndex].plot(xlist, ylist)
     if title is not None:
         setTitleSubplotGrid(fig, axes, rowIndex, columnIndex, title)
@@ -236,9 +243,37 @@ def tight_layout():
     plt.tight_layout()
 
 def quickplot(xlist=None, ylist=None, color=None): #useful for quickly deducing patterns without excess parameters
-
-    xlist, ylist = list_check(xlist, ylist)
-    
+    #check params
+    if (xlist is None) and (ylist is None):
+        print("Both lists (x list and y list) are None")
+        xlist, ylist = [], []
+        for carrier in range(10):
+            xlist.append(carrier)
+            ylist.append(carrier)
+    if (xlist is None):
+        xlist = []
+        for carrier in range(len(ylist)):
+            xlist.append(carrier)
+    if ylist is None:
+        ylist = []
+        for carrier in range(len(xlist)):
+            ylist.append(carrier)
+    if len(xlist) == 0:
+        print("xlist is empty")
+        for carrier in range(10):
+            xlist.append(carrier)
+    if len(ylist) == 0:
+        print("ylist is empty")
+        for carrier in range(10):
+            ylist.append(carrier)
+    if len(xlist) != len(ylist):
+        print("Imbalanced lists: fixing...")
+        if len(xlist) < len(ylist):
+            for carrier in range(len(ylist)-len(xlist)):
+                xlist.append(carrier)
+        else:
+            for carrier in range(len(xlist)-len(ylist)):
+                ylist.append(carrier)
     if color is None:
         color = "red"
 
@@ -257,7 +292,6 @@ def xrange(xmin, xmax):
 def yrange(ymin, ymax):
    plt.ylim(ymin, ymax)
 
-#f means f(x) = x^2 etc. its the function f of x. Make a function (def f(x): return x**2) and pass it here as an arg
 def generate_arrays(minimum_x=None, maximum_x=None, f=None, incrementsperunit=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None):  # reciprocal step can also be thought of as gradings between 0 and 1. So the gradings is 100 per unit if this is 100
     max_y = -9999999999999999999999999999999999999999999999999999999999  # arbitrarily small number, so that the first y value is always larger than this
     min_y = 9999999999999999999999999999999999999999999999999999999999  # arbitrarily large number, so that the first y value is always smaller than this
@@ -266,25 +300,21 @@ def generate_arrays(minimum_x=None, maximum_x=None, f=None, incrementsperunit=No
             minimum_x = int(minimum_x)
         else:
             print("missing Min x value  (Unknown Domain Lower Bound [x,..])")
-            print("Stopping call...")
             return ()
     if str(type(maximum_x)) == "<class 'float'>":
         if str(type(maximum_x)) == "<class 'int'>":
             maximum_x = int(maximum_x)
         else:
             print("missing Max x value (Unknown Domain Upper Bound [..,x])")
-            print("Stopping call...")
             return ()
     if f is None:
         print("missing function to generate y axis")
-        print("Stopping call...")
         return ()
     if incrementsperunit is None or incrementsperunit < 1:  # plan is to make parametric using carrier as t and then passing equation of x through
         print("setting default increment to 1 unit")
         incrementsperunit = 1
     # params: color, shw ... fitToscreen are physical, not logical so they're not needed for this step. They will just be passed to graph for final step (delegation)
 
-    #must be set, so no min() or max() funny business
     min_x = minimum_x
     max_x = maximum_x
     reciprocal_step = incrementsperunit  # so this is a step of 0.01 if reciprocal_step=100. Used to reduce function stepping between values. Use 1 for no stepping
@@ -306,10 +336,10 @@ def generate_arrays(minimum_x=None, maximum_x=None, f=None, incrementsperunit=No
         coords_x.append(x)
         # merged loops together to perform quicker time
         y = f(x)
-        # if y > max_y:
-        #     max_y = y
-        # if y < min_y:
-        #     min_y = y
+        if y > max_y:
+            max_y = y
+        if y < min_y:
+            min_y = y
         coords_y.append(y)  # inside of bracket is the equation
 
     # # second, generate the y-axis; it has to be generated after all y values are generated, as we need to know the min and max y values to draw the y axis
@@ -321,14 +351,20 @@ def generate_arrays(minimum_x=None, maximum_x=None, f=None, incrementsperunit=No
     # xrange(coords_x)
 
     #override limits added here as well
+    if givenYMIN is not None:
+        if givenYMIN < min_y:
+            min_y = givenYMIN
+    if givenYMAX is not None:
+        if givenYMAX > max_y:
+            max_y = givenYMAX
+
     #the minimum x and y as the first two parameters are for the graph generation/for y values. These two are for drawing the x axis
-    min_y, max_y = min(coords_y), max(coords_y)
-
-    #Line merger
-    # min_x, max_x, min_y, max_y = check_limits(givenXMIN, givenXMAX, givenYMIN, givenYMAX, min_x, max_x, min(coords_y), max(coords_y))
-    #no point though, might be bad for readability
-
-    min_x, max_x, min_y, max_y = check_limits(givenXMIN, givenXMAX, givenYMIN, givenYMAX, min_x, max_x, min_y, max_y)
+    if givenXMIN is not None:
+        if givenXMIN < min_x:
+            min_x = givenXMIN
+    if givenXMAX is not None:
+        if givenXMAX > max_x:
+            max_x = givenXMAX
 
 
     # then finally graph f(x) using values we generated, and send to graph() which only does plotting. Delegation to reduce repetitive lines

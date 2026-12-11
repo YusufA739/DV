@@ -23,7 +23,7 @@ import VegaLite exposing (..)
 Yusuf.Ahmed.6@city.ac.uk{|whoami)}
 
 
-## How do advertised prices vary with model year across manufacturers?
+## What would be the best manufacturer to buy from?
 
 ```elm {v}
 priceByYear : Spec
@@ -31,47 +31,42 @@ priceByYear =
     let
         carData =
             dataFromUrl "car_listings_cleaned.csv"
-                [ parse [ ( "year", foNum ), ( "price", foNum ), ( "mileage", foNum ) ] ]
+                [ parse [ ( "year",foNum ),( "price",foNum ) ] ]
 
         trans =
             transform
                 << aggregate
                     [ opAs opMean "price" "meanPrice"
-                    , opAs opCount "" "listings"
+                    ,opAs opCount "" "listings"
                     ]
-                    [ "year", "manufacturer" ]
+                    [ "year","manufacturer" ]
                 << filter (fiExpr "datum.listings >= 5")
 
         enc =
             encoding
                 << position X
                     [ pName "year"
-                    , pQuant
-                    , pScale [ scZero False ]
-                    , pAxis [ axTitle "Vehicle model year", axFormat "d", axTickMinStep 1 ]
+                    ,pQuant
+                    ,pScale [ scZero False ]
+                    ,pAxis [ axTitle "Vehicle model year",axFormat "d",axTickMinStep 1 ]
                     ]
                 << position Y
                     [ pName "meanPrice"
-                    , pQuant
-                    , pScale [ scZero False ]
-                    , pAxis [ axTitle "Mean advertised price (£)" ]
+                    ,pQuant
+                    ,pScale [ scZero False ]
+                    ,pAxis [ axTitle "Mean advertised price (£)" ]
                     ]
                 << color
                     [ mName "manufacturer"
-                    , mTitle "Manufacturer"
-                    , mLegend [ leOrient loBottom, leDirection moHorizontal, leColumns 3 ]
-                    ]
-                << tooltips
-                    [ [ tName "manufacturer" ]
-                    , [ tName "year", tQuant ]
-                    , [ tName "meanPrice", tQuant, tFormat ",.0f" ]
-                    , [ tName "listings", tQuant ]
+                    ,mTitle "Manufacturer"
+                    ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 3 ]
                     ]
     in
     toVegaLite
-        [ width 640, height (640/1.6), carData, trans [], enc [], line [ maStrokeWidth 2, maInterpolate miMonotone, maPoint (pmMarker [ maSize 20 ])] ]
+        [ width 640,height (640/1.618),carData,trans [],enc [],line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
 ```
 
+We can see from this visualisation that Vauxhall cars are the cheapest. But car prices seem to not be increasing at a linear rate. 
 
 ## How have young people's travel habits changed?
 
@@ -81,55 +76,57 @@ youngPeopleModes =
     let
         ntsData =
             dataFromUrl "nts_young_people_transport.csv"
-                [ parse [ ( "year", foNum ), ( "trips_per_person_per_year", foNum ) ] ]
+                [ parse [ ( "year",foNum ),( "trips_per_person_per_year",foNum ) ] ]
 
         trans =
             transform
-                -- drop the two sample-size rows, which are not travel modes
-                << filter (fiExpr "indexof(datum.mode, 'Unweighted') < 0")
+                -- drop the two sample-size rows,which are not travel modes
+                << filter (fiExpr "indexof(datum.mode,'Unweighted') < 0")
                 -- collapse 13 detailed modes into 6 readable groups
                 << calculateAs
-                    "datum.mode == 'Walk' ? 'Walk' : datum.mode == 'Pedal cycle' ? 'Cycle' : indexof(['Car or van driver','Car or van passenger'], datum.mode) >= 0 ? 'Car or van' : indexof(['Bus in London','Other local bus','Non-local bus'], datum.mode) >= 0 ? 'Bus' : indexof(['London Underground','Surface Rail'], datum.mode) >= 0 ? 'Rail' : 'Other'"
+                    "datum.mode == 'Walk' ? 'Walk' : datum.mode == 'Pedal cycle' ? 'Cycle' : indexof(['Car or van driver','Car or van passenger'],datum.mode) >= 0 ? 'Car or van' : indexof(['Bus in London','Other local bus','Non-local bus'],datum.mode) >= 0 ? 'Bus' : indexof(['London Underground','Surface Rail'],datum.mode) >= 0 ? 'Rail' : 'Other'"
                     "modeGroup"
                 << aggregate
                     [ opAs opSum "trips_per_person_per_year" "trips" ]
-                    [ "year", "age_group", "modeGroup" ]
+                    [ "year","age_group","modeGroup" ]
 
         enc =
             encoding
                 << position X
                     [ pName "year"
-                    , pQuant
-                    , pScale [ scZero False ]
-                    , pAxis [ axTitle "Year", axFormat "d", axTickMinStep 1 ]
+                    ,pQuant
+                    ,pScale [ scZero False ]
+                    ,pAxis [ axTitle "Year",axFormat "d",axTickMinStep 1 ]
                     ]
                 << position Y
                     [ pName "trips"
-                    , pQuant
-                    , pAxis [ axTitle "Trips per person per year" ]
+                    ,pQuant
+                    ,pAxis [ axTitle "Trips per person per year" ]
                     ]
                 << color
                     [ mName "modeGroup"
-                    , mTitle "Mode"
-                    , mLegend [ leOrient loBottom, leDirection moHorizontal, leColumns 6 ]
+                    ,mTitle "Mode"
+                    ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 6 ]
                     ]
-                << column [ fName "age_group", fNominal, fHeader [ hdTitle "Age group" ] ]
+                << column [ fName "age_group",fNominal,fHeader [ hdTitle "Age group" ] ]
                 << tooltips
-                    [ [ tName "age_group", tNominal ]
-                    , [ tName "year", tQuant ]
-                    , [ tName "modeGroup", tNominal ]
-                    , [ tName "trips", tQuant, tFormat ",.0f" ]
+                    [ [ tName "age_group",tNominal ]
+                    ,[ tName "year",tQuant ]
+                    ,[ tName "modeGroup",tNominal ]
+                    ,[ tName "trips",tQuant,tFormat ",.0f" ]
                     ]
                 
     in
     toVegaLite
-        [ width 330
-        , height 300
-        , ntsData
-        , trans []
-        , enc []
-        ,
-        line [ maStrokeWidth 2, maInterpolate miMonotone, maPoint (pmMarker [ maSize 20 ])]
+        [ width 330,
+        height 300,
+        ntsData,
+        trans [],
+        enc [],
+        line [
+            maStrokeWidth 2,
+            maInterpolate miMonotone,
+            maPoint(pmMarker [ maSize 20 ])]
         ]
 ```
 
@@ -137,11 +134,65 @@ _Key takeaways from this chart here._
 
 
 
-## How does mileage relate to advertised price?
+## Which year has the highest mileage for cars?
 
-_Visualisation 2 here._
+```elm {v}
+mileageByYear : Spec
+mileageByYear =
+    let
+        carData =
+            dataFromUrl "car_listings_cleaned.csv"
+                [ parse [ ( "year",foNum ),( "price",foNum ),( "mileage",foNum ) ] ]
 
-_Key takeaways or insights from visualisation 2 here._
+        trans =
+            transform
+                << aggregate
+                    [ opAs opMean "mileage" "meanPrice"
+                    ,opAs opCount "" "listings"
+                    ]
+                    [ "year","manufacturer" ]
+                << filter (fiExpr "datum.listings >= 5")
+
+        enc =
+            encoding
+                << position X
+                    [ pName "year"
+                    ,pQuant
+                    ,pScale [ scZero False ]
+                    ,pAxis [ axTitle "Vehicle model year",axFormat "d",axTickMinStep 1 ]
+                    ]
+                << position Y
+                    [ pName "meanPrice"
+                    ,pQuant
+                    ,pScale [ scZero False ]
+                    ,pAxis [ axTitle "Mean advertised price (£)" ]
+                    ]
+                << color
+                    [ mName "manufacturer"
+                    ,mTitle "Manufacturer"
+                    ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 3 ]
+                    ]
+                << tooltips
+                    [ [ tName "manufacturer" ]
+                    ,[ tName "year",tQuant ]
+                    ,[ tName "meanPrice",tQuant,tFormat ",.0f" ]
+                    ,[ tName "listings",tQuant ]
+                    ]
+    in
+    toVegaLite
+        [ width 640,
+        height (640/1.618),
+        carData,
+        trans [],
+        enc [],
+        bar [
+            maSize 28,
+            maTooltip ttEncoding
+            ]
+        ]
+```
+
+
 
 ## How does fuel efficiency vary by fuel type and price?
 
