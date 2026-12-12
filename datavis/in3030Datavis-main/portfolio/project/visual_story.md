@@ -214,7 +214,7 @@ mileageByYear =
 
         cfg =
             configure
-                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
+                << configuration (coAxis [ axcoLabelFontSize 12, axcoTitleFontSize 16 ])
                 << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
 
         enc =
@@ -222,7 +222,7 @@ mileageByYear =
                 << position X
                     [ pName "year"
                     , pOrdinal
-                    , pAxis [ axTitle "Vehicle model year", axLabelAngle 0 ]
+                    , pAxis [ axTitle "Vehicle model year", axLabelAngle 0, axFormat "d"]
                     ]
                 << position Y
                     [ pName "meanMileage"
@@ -300,7 +300,7 @@ mileageVauxhallModels =
                 << color
                     [ mName "model"
                     , mTitle "Vauxhall model"
-                    , mLegend [ leOrient loRight ]
+                    , mLegend [ leOrient loRight, leLabelLimit 200]
                     , mScale [scScheme "tableau20" []]
                     ]
                 << tooltips
@@ -320,7 +320,6 @@ mileageVauxhallModels =
         ,cfg[] 
         , layer
             [ asSpec [ area [ maInterpolate miMonotone ] ]
-            , asSpec [ bar [ maOpacity 0, maSize 28, maTooltip ttEncoding ] ]
             ]
         ]
 ```
