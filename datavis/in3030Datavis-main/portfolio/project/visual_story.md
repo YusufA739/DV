@@ -225,9 +225,71 @@ mileageByYear =
         carData,
         trans [],
         enc [],
-        bar [
-            maSize 28,
-            maTooltip ttEncoding
+        bar [ maTooltip ttEncoding ]
+        ]
+```
+
+We see that the older the car is, the more likely we are to see higher mileages. This is expected; the longer you own a car, the more likely you are to use it. Higher mileages may mean maintenance issues can occur. 
+
+
+```elm {v}
+mileageVauxhallModels : Spec
+mileageVauxhallModels =
+    let
+        carData =
+            dataFromUrl "car_listings_cleaned.csv"
+                [ parse [ ( "year", foNum ), ( "price", foNum ), ( "mileage", foNum ) ] ]
+
+        trans =
+            transform
+                << filter (fiExpr "datum.manufacturer == 'vauxhall' && datum.year >= 2000 && isValid(datum.price) && isValid(datum.mileage)")
+                << aggregate
+                    [ opAs opCount "" "listings"
+                    , opAs opMean "price" "meanPrice"
+                    , opAs opMean "mileage" "meanMileage"
+                    ]
+                    [ "year", "model" ]
+                -- keep only models with enough listings overall
+                << joinAggregate [ opAs opSum "listings" "modelTotal" ] [ wiGroupBy [ "model" ] ]
+                << filter (fiExpr "datum.modelTotal >= 0")
+
+        enc =
+            encoding
+                << position X
+                    [ pName "year"
+                    , pQuant
+                    , pScale [ scZero False ]
+                    , pAxis [ axTitle "Vehicle model year", axFormat "d", axTickMinStep 1, axGrid False ]
+                    ]
+                << position Y
+                    [ pName "listings"
+                    , pQuant
+                    , pStack stCenter
+                    , pAxis [ axTitle "Listings (centred)", axLabels False, axTicks False, axDomain False, axGrid False ]
+                    ]
+                << color
+                    [ mName "model"
+                    , mTitle "Vauxhall model"
+                    , mLegend [ leOrient loRight ]
+                    , mScale [scScheme "tableau 20" []]
+                    ]
+                << tooltips
+                    [ [ tName "model", tNominal ]
+                    , [ tName "year", tQuant, tFormat "d" ]
+                    , [ tName "listings", tQuant, tTitle "Listings" ]
+                    , [ tName "meanPrice", tQuant, tFormat ",.0f", tTitle "Mean price (£)" ]
+                    , [ tName "meanMileage", tQuant, tFormat ",.0f", tTitle "Mean mileage" ]
+                    ]
+    in
+    toVegaLite
+        [ width 640
+        , height (640 / 1.618)
+        , carData
+        , trans []
+        , enc []
+        , layer
+            [ asSpec [ area [ maInterpolate miMonotone ] ]
+            , asSpec [ bar [ maOpacity 0, maSize 28, maTooltip ttEncoding ] ]
             ]
         ]
 ```
