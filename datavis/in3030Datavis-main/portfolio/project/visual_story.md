@@ -82,7 +82,10 @@ priceByYear2 =
                     ,opAs opCount "" "listings"]
                     ["year","manufacturer" ]
                 << filter (fiExpr "datum.listings >= 30")
-
+        cfg =
+            configure
+                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
         enc =
             encoding
                 << position X
