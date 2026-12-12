@@ -31,7 +31,7 @@ priceByYear =
     let
         carData =
             dataFromUrl "car_listings_cleaned.csv"
-                [ parse [ ( "year",foNum ),( "price",foNum ) ] ]
+                [ parse [ ( "year",foNum ),( "price",foNum ), ("mileage",foNum) ] ]
 
         trans =
             transform
@@ -174,7 +174,7 @@ _Key takeaways from this chart here._
 
 
 
-## Which year has the highest mileage for cars?
+## For first-time buyers, are there any production years or models to avoid?
 
 ```elm {v}
 mileageByYear : Spec
@@ -182,41 +182,46 @@ mileageByYear =
     let
         carData =
             dataFromUrl "car_listings_cleaned.csv"
-                [ parse [ ( "year",foNum ),( "price",foNum ),( "mileage",foNum ) ] ]
+                [ parse [ ( "year", foNum ), ( "mileage", foNum ) ] ]
 
         trans =
             transform
+                << filter (fiExpr "isValid(datum.mileage) && isValid(datum.year)")
                 << aggregate
-                    [ opAs opMean "mileage" "meanPrice"
-                    ,opAs opCount "" "listings"
+                    [ opAs opMean "mileage" "meanMileage"
+                    , opAs opCount "" "listings"
                     ]
-                    [ "year","manufacturer" ]
-                << filter (fiExpr "datum.listings >= 5")
+                    [ "year" ]
+                << filter (fiExpr "datum.year >= 2000")
+                << joinAggregate [ opAs opMax "meanMileage" "maxMileage" ] []
+                << calculateAs
+                    "datum.meanMileage == datum.maxMileage ? 'Highest' : 'Other'"
+                    "highlight"
 
         enc =
             encoding
                 << position X
                     [ pName "year"
-                    ,pQuant
-                    ,pScale [ scZero False ]
-                    ,pAxis [ axTitle "Vehicle model year",axFormat "d",axTickMinStep 1 ]
+                    , pOrdinal
+                    , pAxis [ axTitle "Vehicle model year", axLabelAngle 0 ]
                     ]
                 << position Y
-                    [ pName "meanPrice"
-                    ,pQuant
-                    ,pScale [ scZero False ]
-                    ,pAxis [ axTitle "Mean advertised price (£)" ]
+                    [ pName "meanMileage"
+                    , pQuant
+                    , pScale [scZero True]
+                    , pAxis [ axTitle "Mean mileage (miles)"]
                     ]
                 << color
-                    [ mName "manufacturer"
-                    ,mTitle "Manufacturer"
-                    ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 3 ]
+                    [ mName "highlight"
+                    , mNominal
+                    , mScale [ scDomain (doStrs [ "Highest", "Other" ])
+                             , scRange (raStrs [ "#d95f02", "#9ecae1" ]) ]
+                    , mLegend []
                     ]
                 << tooltips
-                    [ [ tName "manufacturer" ]
-                    ,[ tName "year",tQuant ]
-                    ,[ tName "meanPrice",tQuant,tFormat ",.0f" ]
-                    ,[ tName "listings",tQuant ]
+                    [ [ tName "year", tOrdinal ]
+                    , [ tName "meanMileage", tQuant, tFormat "", tTitle "Mean mileage" ]
+                    , [ tName "listings", tQuant, tTitle "Listings" ]
                     ]
     in
     toVegaLite
@@ -251,7 +256,7 @@ mileageVauxhallModels =
                     [ "year", "model" ]
                 -- keep only models with enough listings overall
                 << joinAggregate [ opAs opSum "listings" "modelTotal" ] [ wiGroupBy [ "model" ] ]
-                << filter (fiExpr "datum.modelTotal >= 0")
+                << filter (fiExpr "datum.modelTotal >= 50")
 
         enc =
             encoding
@@ -271,7 +276,7 @@ mileageVauxhallModels =
                     [ mName "model"
                     , mTitle "Vauxhall model"
                     , mLegend [ leOrient loRight ]
-                    , mScale [scScheme "tableau 20" []]
+                    , mScale [scScheme "tableau20" []]
                     ]
                 << tooltips
                     [ [ tName "model", tNominal ]
