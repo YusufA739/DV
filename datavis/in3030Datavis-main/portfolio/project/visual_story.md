@@ -130,6 +130,11 @@ youngPeopleModes =
                     [ opAs opSum "trips_per_person_per_year" "trips" ]
                     [ "year","age_group","modeGroup" ]
 
+        cfg =
+            configure
+                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
+
         enc =
             encoding
                 << position X
