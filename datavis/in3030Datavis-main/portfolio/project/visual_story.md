@@ -42,6 +42,11 @@ priceByYear =
                     [ "year","manufacturer" ]
                 << filter (fiExpr "datum.listings >= 5")
 
+        cfg =
+            configure
+                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
+
         enc =
             encoding
                 << position X
@@ -63,7 +68,7 @@ priceByYear =
                     ]
     in
     toVegaLite
-        [ width 640,height (640/1.618),carData,trans [],enc [],line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
+        [ width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
 ```
 
 ```elm {v}
@@ -106,7 +111,7 @@ priceByYear2 =
                 << tooltips [ [ tName "manufacturer" ], [ tName "meanPrice", tQuant, tFormat ",.0f" ], [ tName "meanMileage", tQuant, tFormat ",.0f" ] ]
     in
     toVegaLite
-        [ width 640,height (640/1.618),carData,trans [],enc [],line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
+        [ width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
 ```
 
 We can see from this visualisation that Vauxhall cars are the cheapest. But car prices seem to not be increasing at a linear rate. 
@@ -171,6 +176,7 @@ youngPeopleModes =
         ntsData,
         trans [],
         enc [],
+        cfg[], 
         line [
             maStrokeWidth 2,
             maInterpolate miMonotone,
@@ -243,6 +249,7 @@ mileageByYear =
         carData,
         trans [],
         enc [],
+        cfg[],
         bar [ maTooltip ttEncoding ]
         ]
 ```
@@ -310,6 +317,7 @@ mileageVauxhallModels =
         , carData
         , trans []
         , enc []
+        ,cfg[] 
         , layer
             [ asSpec [ area [ maInterpolate miMonotone ] ]
             , asSpec [ bar [ maOpacity 0, maSize 28, maTooltip ttEncoding ] ]
