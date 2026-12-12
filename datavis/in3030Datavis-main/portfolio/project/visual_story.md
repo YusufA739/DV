@@ -66,6 +66,46 @@ priceByYear =
         [ width 640,height (640/1.618),carData,trans [],enc [],line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
 ```
 
+```elm {v}
+priceByYear2 : Spec
+priceByYear2 =
+    let
+        carData =
+            dataFromUrl "car_listings_cleaned.csv"
+                [ parse [ ( "year",foNum ),( "price",foNum ), ("mileage",foNum) ] ]
+
+        trans =
+            transform
+                << aggregate
+                    [ opAs opMean "price" "meanPrice",
+                    opAs opMean "mileage" "meanMileage"
+                    ,opAs opCount "" "listings"]
+                    ["manufacturer" ]
+                << filter (fiExpr "datum.listings >= 30")
+
+        enc =
+            encoding
+                << position X
+                    [ pName "meanMileage"
+                    ,pQuant
+                    ,pAxis [ axTitle "Vehicle model year" ]
+                    ]
+                << position Y
+                    [ pName "meanPrice"
+                    ,pQuant
+                    ,pAxis [ axTitle "Mean Mileage (miles)" ]
+                    ]
+                << color
+                    [ mName "manufacturer"
+                    ,mTitle "Manufacturer"
+                    ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 3 ]
+                    ]
+                << tooltips [ [ tName "manufacturer" ], [ tName "meanPrice", tQuant, tFormat ",.0f" ], [ tName "meanMileage", tQuant, tFormat ",.0f" ] ]
+    in
+    toVegaLite
+        [ width 640,height (640/1.618),carData,trans [],enc [],line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
+```
+
 We can see from this visualisation that Vauxhall cars are the cheapest. But car prices seem to not be increasing at a linear rate. 
 
 ## How have young people's travel habits changed?
