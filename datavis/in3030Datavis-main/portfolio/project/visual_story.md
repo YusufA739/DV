@@ -80,7 +80,7 @@ priceByYear2 =
                     [ opAs opMean "price" "meanPrice",
                     opAs opMean "mileage" "meanMileage"
                     ,opAs opCount "" "listings"]
-                    ["manufacturer" ]
+                    ["year","manufacturer" ]
                 << filter (fiExpr "datum.listings >= 30")
 
         enc =
