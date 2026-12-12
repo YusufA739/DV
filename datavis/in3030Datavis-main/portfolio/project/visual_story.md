@@ -203,6 +203,11 @@ mileageByYear =
                     "datum.meanMileage == datum.maxMileage ? 'Highest' : 'Other'"
                     "highlight"
 
+        cfg =
+            configure
+                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
+
         enc =
             encoding
                 << position X
@@ -262,6 +267,11 @@ mileageVauxhallModels =
                 -- keep only models with enough listings overall
                 << joinAggregate [ opAs opSum "listings" "modelTotal" ] [ wiGroupBy [ "model" ] ]
                 << filter (fiExpr "datum.modelTotal >= 50")
+
+        cfg =
+            configure
+                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
 
         enc =
             encoding
