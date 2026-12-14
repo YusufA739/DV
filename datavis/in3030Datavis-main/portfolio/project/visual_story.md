@@ -25,6 +25,18 @@ Yusuf.Ahmed.6@city.ac.uk{|whoami)}
 
 ## How have young people's travel habits changed?
 
+Driving is one of the most common forms of travel within one's own country. In Europe, you can even freely drive between a dozen or so countries. So why are we seeing the push away from cars and the pull towards public transport and other alternate travel types?
+
+Well, for starters fuel prices have been on an upwards trend and this trend is predicted to hold for the near-future. Having an affordable and flexible way to travel, that is versatile would help many young people.
+
+Having a car is not just for socialising, it is also a tool - for example workers in trades would have easy storage and transport of tools, in the back of a van. That would be unfeasible to carry on the tube or busses. It would also take significantly longer, as buses have to take a predetermined route and cannot take you to a specific street. It eases portability of oneself and their belongings. Grocery shopping would be detrimental if having to carry and manage shopping on a bus, and transport is not cleaned often enough to be hygenic, unlike a car, where you can clean it as often as you want and you know what has been inside the car.
+
+Many people's social lives took a hit during lockdown. If you don't have the option to travel on your own time, it reduces the number of opportunities available to you. 
+
+
+Let's see how people are starting to travel now for younger demographics.
+
+
 ```elm {v}
 youngPeopleModes : Spec
 youngPeopleModes =
@@ -35,9 +47,8 @@ youngPeopleModes =
 
         trans =
             transform
-                -- drop the two sample-size rows,which are not travel modes
                 << filter (fiExpr "indexof(datum.mode,'Unweighted') < 0")
-                -- collapse 13 detailed modes into 6 readable groups
+                << filter (fiExpr "datum.year < 2026")
                 << calculateAs
                     "datum.mode == 'Walk' ? 'Walk' : datum.mode == 'Pedal cycle' ? 'Cycle' : indexof(['Car or van driver','Car or van passenger'],datum.mode) >= 0 ? 'Car or van' : indexof(['Bus in London','Other local bus','Non-local bus'],datum.mode) >= 0 ? 'Bus' : indexof(['London Underground','Surface Rail'],datum.mode) >= 0 ? 'Rail' : 'Other'"
                     "modeGroup"
@@ -47,8 +58,16 @@ youngPeopleModes =
 
         cfg =
             configure
-                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
                 << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
+                << configuration (coView [vicoStroke Nothing])
+                << configuration ((coAxis [
+                    axcoDomain False,
+                    axcoGrid False,
+                    axcoLabels True,
+                    axcoTicks False,
+                    axcoLabelFontSize 16,
+                    axcoTitleFontSize 16
+                ]))
 
         enc =
             encoding
@@ -61,7 +80,10 @@ youngPeopleModes =
                 << position Y
                     [ pName "trips"
                     ,pQuant
-                    ,pAxis [ axTitle "Trips per person per year" ]
+                    , pStack stCenter
+                    ,pAxis [ axTitle "Trips\nper person\nper year", axTitleAngle 0, 
+                    axTitlePadding 10, axValues( nums [] )
+                    ]
                     ]
                 << color
                     [ mName "modeGroup"
@@ -69,12 +91,6 @@ youngPeopleModes =
                     ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 6 ]
                     ]
                 << column [ fName "age_group",fNominal,fHeader [ hdTitle "Age group" ] ]
-                << tooltips
-                    [ [ tName "age_group",tNominal ]
-                    ,[ tName "year",tQuant ]
-                    ,[ tName "modeGroup",tNominal ]
-                    ,[ tName "trips",tQuant,tFormat ",.0f" ]
-                    ]
                 
     in
     toVegaLite
@@ -84,18 +100,17 @@ youngPeopleModes =
         trans [],
         enc [],
         cfg[], 
-        line [
-            maStrokeWidth 2,
-            maInterpolate miMonotone,
-            maPoint(pmMarker [ maSize 20 ])]
+        area [
+            maInterpolate miMonotone]
         ]
 ```
 
-Young people do not have affordable options, prices keep climbing for everything; we see fuel pricing hitting all-time highs (finding diesel at a price less than £1.7/Litre is a bargain in this economy). We need to find a way for our young people who are looking to get into driving to go out and about. Many people's social lives took a hit during lockdown, but the effect of not having the accessibility of driving may affect our younger generation in a slower and more unnoticeable way. 
+#
+So, it seems that people are indeed taking less trips than they did a decade or two ago, before many crises occured. We can see that the older group of the younger demographic are also affected, but we can see it is less than the younger of this demographic shown. This could indicate that the newer people joining the age group are not travelling as much as the older people from the early 2000s, when they were of the same age. If we look between 2002 and 2006, there does seem to be a decent amount of travelling, and after this range, we see decreasing trends across all modes of transport.
 
-If we want young people to start driving we need to figure out what they should buy. It should be cars, of course, but what brand is the cheapest and most affordable for a person on a tight budget?
+So we know young people are not travelling as often. Can we really pin this wholly on the economy though?
 
-## As a young person, who do I purchase my first car from?
+## If I were a young person buying a car, who do I purchase my first car from?
 
 ```elm {v}
 priceByYear : Spec
@@ -143,7 +158,11 @@ priceByYear =
         [ width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
 ```
 
-Vauxhall seems to have the one of the lowest pricings for a wide range of years, being beaten by Skoda for only two years, from 2000 to 2020. But, this isn't the full picture, we can't assume Vauxhall is the best just off being the cheapest. Sometimes cheaper isn't always better. It could mean costs further down the line. Lower upfront costs could trade in future, long-term burden (financially and time-wise). Let's have a look at how the different brands mileage 
+Vauxhall seems to have the one of the lowest pricings for a wide range of years, being beaten by Hyundi for a year (2007) and Skoda for only two years (2009 and 2010), from 2000 to 2020. But, this isn't the full picture, we can't assume Vauxhall is the best beacause they are the cheapest. Most of the time, cheaper isn't always better. We could be trading lower upfront costs for future long-term burden (long-term costs in maintenance and part replacement).
+
+Mileage can sometimes be a good gauge of usage from previous owner - how much wear and tear a car has gone through before it comes into your hands.
+
+Lets see if Vauxhall cars are sold after they've been used heavily, or if they're not used as much as others.
 
 ```elm {v}
 priceByYear2 : Spec
@@ -239,7 +258,7 @@ mileageByYear =
                     [ mName "highlight"
                     , mNominal
                     , mScale [ scDomain (doStrs [ "Highest", "Other" ])
-                             , scRange (raStrs [ "#c00000", "#4f90b3" ]) ]
+                             , scRange (raStrs [ "#cf4343", "#7499c4" ]) ]
                     , mLegend []
                     ]
     in
@@ -311,9 +330,7 @@ mileageVauxhallModels =
         , trans []
         , enc []
         ,cfg[] 
-        , layer
-            [ asSpec [ area [ maInterpolate miMonotone ] ]
-            ]
+        , area [ maInterpolate miMonotone ]
         ]
 ```
 
