@@ -105,8 +105,11 @@ youngPeopleModes =
         ]
 ```
 
-#
+{(insights|}
+
 So, it seems that people are indeed taking less trips than they did a decade or two ago, before many crises occured. We can see that the older group of the younger demographic are also affected, but we can see it is less than the younger of this demographic shown. This could indicate that the newer people joining the age group are not travelling as much as the older people from the early 2000s, when they were of the same age. If we look between 2002 and 2006, there does seem to be a decent amount of travelling, and after this range, we see decreasing trends across all modes of transport.
+
+{|insights)}
 
 So we know young people are not travelling as often. Can we really pin this wholly on the economy though?
 
@@ -155,7 +158,7 @@ priceByYear =
                     ]
     in
     toVegaLite
-        [ width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
+        [ width 640,height 900,carData,trans [],enc [], cfg[] ,line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
 ```
 
 Vauxhall seems to have the one of the lowest pricings for a wide range of years, being beaten by Hyundi for a year (2007) and Skoda for only two years (2009 and 2010), from 2000 to 2020. But, this isn't the full picture, we can't assume Vauxhall is the best beacause they are the cheapest. Most of the time, cheaper isn't always better. We could be trading lower upfront costs for future long-term burden (long-term costs in maintenance and part replacement).
@@ -212,7 +215,7 @@ So Vauxhall not only have the cheapest prices, but they also have the lowest mil
 
 
 
-## For first-time buyers, are there any production years or models to avoid?
+## For first-time buyers, are there any production years to avoid?
 
 ```elm {v}
 mileageByYear : Spec
@@ -275,6 +278,11 @@ mileageByYear =
 
 We see that the older the car is, the more likely we are to see higher mileages. This is expected; the longer you own a car, the more likely you are to use it. Higher mileages may mean maintenance issues can occur. It could also mean that the cars which were treated poorly were scrapped due to repair costs, so we could be seeing cars that have been taken care of by their owners.
 
+So, we have to avoid 2004 and everything around that general year so give or take 10 years (2014 has an average mileage below 50k)
+
+Can we do this? Is it actually feasible to find cheap 2014 Vauxhalls, with low mileage?
+
+Lets see below:
 
 ```elm {v}
 mileageVauxhallModels : Spec
@@ -336,9 +344,9 @@ mileageVauxhallModels =
 
 
 
-## How does fuel efficiency vary by fuel type and price?
+## What are day-to-day running costs like for a car?
 
-_Visualisation 3 here._
+
 
 _Key takeaways or insights from visualisation 3 here._
 
