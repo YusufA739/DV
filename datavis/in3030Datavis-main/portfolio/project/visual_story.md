@@ -42,7 +42,7 @@ youngPeopleModes : Spec
 youngPeopleModes =
     let
         ntsData =
-            dataFromUrl "nts_young_people_transport.csv"
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/nts_young_people_transport.csv"
                 [ parse [ ( "year",foNum ),( "trips_per_person_per_year",foNum ) ] ]
 
         trans =
@@ -90,7 +90,7 @@ youngPeopleModes =
                     ,mTitle "Mode"
                     ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 6 ]
                     ]
-                << column [ fName "age_group",fNominal,fHeader [ hdTitle "Age group" ] ]
+                << column [ fName "age_group",fNominal,fHeader [ hdTitle "Young People Travelling", hdTitleFontSize 16] ]
                 
     in
     toVegaLite
@@ -120,7 +120,7 @@ priceByYear : Spec
 priceByYear =
     let
         carData =
-            dataFromUrl "car_listings_cleaned.csv"
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
                 [ parse [ ( "year",foNum ),( "price",foNum ), ("mileage",foNum) ] ]
 
         trans =
@@ -139,29 +139,31 @@ priceByYear =
 
         enc =
             encoding
-                << position X
-                    [ pName "year"
-                    ,pQuant
-                    ,pScale [ scZero False ]
-                    ,pAxis [ axTitle "Vehicle model year",axFormat "d",axTickMinStep 1 ]
-                    ]
+                << position X [ pName "year", pOrdinal, pAxis [ axTitle "Vehicle model year", axLabelAngle 45 ] ]
                 << position Y
-                    [ pName "meanPrice"
-                    ,pQuant
-                    ,pScale [ scZero False ]
-                    ,pAxis [ axTitle "Mean advertised price (£)" ]
+                    [ pName "manufacturer"
+                    , pNominal
+                    , pSort [ soByField "meanPrice" opMean, soDescending ]
+                    , pAxis [ axTitle "" ]
                     ]
                 << color
-                    [ mName "manufacturer"
-                    ,mTitle "Manufacturer"
-                    ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 3 ]
+                    [ mName "meanPrice"
+                    , mQuant
+                    , mTitle "Mean price (£)"
+                    , mScale [ scType scLog, scScheme "inferno" [] ]
+                    ]
+                << tooltips
+                    [ [ tName "manufacturer" ]
+                    , [ tName "year", tQuant ]
+                    , [ tName "meanPrice", tQuant, tFormat ",.0f" ]
+                    , [ tName "listings", tQuant ]
                     ]
     in
     toVegaLite
-        [ width 640,height 900,carData,trans [],enc [], cfg[] ,line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
+        [ width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,rect [] ]
 ```
 
-Vauxhall seems to have the one of the lowest pricings for a wide range of years, being beaten by Hyundi for a year (2007) and Skoda for only two years (2009 and 2010), from 2000 to 2020. But, this isn't the full picture, we can't assume Vauxhall is the best beacause they are the cheapest. Most of the time, cheaper isn't always better. We could be trading lower upfront costs for future long-term burden (long-term costs in maintenance and part replacement).
+Vauxhall seems to have the one of the lowest pricings for a wide range of years, with the darkest colours overall. They're beaten by Hyundi for a year (2007, darker colour) and Skoda for only two years (2009 and 2010, again, a darker colour), from 2000 to 2020. But, this isn't the full picture, we can't assume Vauxhall is the best beacause they are the cheapest. Most of the time, cheaper isn't always better. We could be trading lower upfront costs for future long-term burden (long-term costs in maintenance and part replacement).
 
 Mileage can sometimes be a good gauge of usage from previous owner - how much wear and tear a car has gone through before it comes into your hands.
 
@@ -172,7 +174,7 @@ priceByYear2 : Spec
 priceByYear2 =
     let
         carData =
-            dataFromUrl "car_listings_cleaned.csv"
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
                 [ parse [ ( "year",foNum ),( "price",foNum ), ("mileage",foNum) ] ]
 
         trans =
@@ -222,7 +224,7 @@ mileageByYear : Spec
 mileageByYear =
     let
         carData =
-            dataFromUrl "car_listings_cleaned.csv"
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
                 [ parse [ ( "year", foNum ), ( "mileage", foNum ) ] ]
 
         trans =
@@ -289,7 +291,7 @@ mileageVauxhallModels : Spec
 mileageVauxhallModels =
     let
         carData =
-            dataFromUrl "car_listings_cleaned.csv"
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
                 [ parse [ ( "year", foNum ), ( "price", foNum ), ( "mileage", foNum ) ] ]
 
         trans =
