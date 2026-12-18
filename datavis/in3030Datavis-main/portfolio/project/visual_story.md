@@ -105,13 +105,13 @@ youngPeopleModes =
         ]
 ```
 
-{(insights|}
 
-So, it seems that people are indeed taking less trips than they did a decade or two ago, before many crises occured. We can see that the older group of the younger demographic are also affected, but we can see it is less than the younger of this demographic shown. This could indicate that the newer people joining the age group are not travelling as much as the older people from the early 2000s, when they were of the same age. If we look between 2002 and 2006, there does seem to be a decent amount of travelling, and after this range, we see decreasing trends across all modes of transport.
+It seems that people are indeed taking less trips than they did a decade or two ago, before many crises occured. We can see that the older group of the younger demographic are also affected, but we can see it is less than the younger of this demographic shown. This could indicate that the newer people joining the age group are not travelling as much as the older people from the early 2000s, when they were of the same age. If we look between 2002 and 2006, there does seem to be a decent amount of travelling, and after this range, we see decreasing trends across all modes of transport.
 
-{|insights)}
 
 So we know young people are not travelling as often. Can we really pin this wholly on the economy though?
+
+#
 
 ## If I were a young person buying a car, who do I purchase my first car from?
 
