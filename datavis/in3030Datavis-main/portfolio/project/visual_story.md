@@ -115,7 +115,7 @@ So we know young people are not travelling as often. Can we really pin this whol
 
 ## If I were a young person buying a car, who do I purchase my first car from?
 
-```elm {v}
+```elm {v interactive}
 priceByYear : Spec
 priceByYear =
     let
@@ -151,6 +151,14 @@ priceByYear =
                     , mQuant
                     , mTitle "Mean price (£)"
                     , mScale [ scType scLog, scScheme "inferno" [] ]
+                    , mLegend
+                    [ leOrient loBottom
+                    , leDirection moHorizontal
+                    , leGradientLength 560
+                    , leGradientThickness 20
+                    , leFormat ",.0f"
+                    , leValues (nums [ 2000, 5000, 10000, 20000, 35000 ])
+                    ]
                     ]
                 << tooltips
                     [ [ tName "manufacturer" ]
