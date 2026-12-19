@@ -403,15 +403,161 @@ mileageVauxhallModels =
         , carData
         , trans []
         , enc []
-        ,cfg[] 
-        , area [ maInterpolate miMonotone ]
+        , cfg []
+        , bar []
         ]
 ```
 
+```elm {v interactive}
+modelRadar : Spec
+modelRadar =
+    let
+        modelNames =
+            [ "Astra", "Corsa", "Insignia", "Mokka X" ]
 
+        modelColours =
+            [ "#E69F00", "#0072B2", "#009E73", "#CC79A7" ]
 
-## What are day-to-day running costs like for a car?
+        carData =
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
+                [ parse
+                    [ ( "year", foNum )
+                    , ( "price", foNum )
+                    , ( "mileage", foNum )
+                    , ( "tax", foNum )
+                    , ( "mpg", foNum )
+                    , ( "engineSize", foNum )
+                    ]
+                ]
 
+        -- Seven axes in clockwise order; the first is repeated to close each shape
+        axisKeys =
+            [ "n_price", "n_mileage", "n_mpg", "n_year", "n_engineSize", "n_tax", "n_diesel", "n_priceClose" ]
+
+        axisNames =
+            [ "Price", "Mileage", "MPG", "Model year", "Engine size", "Road tax", "Diesel (1) / Petrol (0)", "Price" ]
+
+        asArray items =
+            "['" ++ String.join "','" items ++ "']"
+
+        angleStep =
+            360 / 7
+
+        rangeOps =
+            List.concatMap
+                (\f -> [ opAs opMin f ("min_" ++ f), opAs opMax f ("max_" ++ f) ])
+                [ "price", "mileage", "mpg", "year", "engineSize", "tax" ]
+
+        normalise f =
+            calculateAs
+                ("(datum." ++ f ++ " - datum.min_" ++ f ++ ") / (datum.max_" ++ f ++ " - datum.min_" ++ f ++ ")")
+                ("n_" ++ f)
+
+        trans =
+            transform
+                << calculateAs "trim(datum.model)" "modelName"
+                << filter (fiExpr ("datum.manufacturer == 'vauxhall' && indexof(" ++ asArray modelNames ++ ", datum.modelName) >= 0 && datum.engineSize > 0 && datum.mpg > 0 && isValid(datum.price) && isValid(datum.mileage)"))
+                -- every value is scaled against the listings of its own model
+                << joinAggregate rangeOps [ wiGroupBy [ "modelName" ] ]
+                << normalise "price"
+                << normalise "mileage"
+                << normalise "mpg"
+                << normalise "year"
+                << normalise "engineSize"
+                << normalise "tax"
+                << calculateAs "datum.fuelType == 'Diesel' ? 1 : 0" "n_diesel"
+                -- candidates: after 2014 and priced at or below the model's median
+                << filter (fiExpr "datum.year > 2014")
+                << joinAggregate [ opAs opMedian "price" "medPrice" ] [ wiGroupBy [ "modelName" ] ]
+                << filter (fiExpr "datum.price <= datum.medPrice")
+                -- best value: economical and recent, but cheap and low mileage
+                << calculateAs "datum.n_mileage" "score"
+                << window [ ( [ wiOp woRowNumber ], "pickRank" ) ] [ wiGroupBy [ "modelName" ], wiSort [ wiDescending "score", wiAscending "price" ] ]
+                << filter (fiExpr "datum.pickRank == 1")
+                << calculateAs "datum.n_price" "n_priceClose"
+                << foldAs axisKeys "axis" "value"
+                << calculateAs ("indexof(" ++ asArray axisKeys ++ ", datum.axis)") "idx"
+                << calculateAs ("(datum.idx - 3) * " ++ String.fromFloat angleStep) "theta"
+                << calculateAs "-90 + 30 * datum.value" "lat"
+                << calculateAs (asArray axisNames ++ "[datum.idx]") "axisLabel"
+
+        posEnc =
+            encoding
+                << position Longitude [ pName "theta", pQuant ]
+                << position Latitude [ pName "lat", pQuant ]
+                << color
+                    [ mName "modelName"
+                    , mNominal
+                    , mTitle "Vauxhall model"
+                    , mScale [ scDomain (doStrs modelNames), scRange (raStrs modelColours) ]
+                    , mLegend [ leOrient loBottom, leDirection moHorizontal ]
+                    ]
+
+        axesSpec =
+            asSpec
+                [ graticule [ grStep ( angleStep, 7.5 ), grExtent ( -180, -59.999 ) ( 180, -90 ) ]
+                , geoshape [ maColor "black", maFilled False, maStrokeWidth 0.3 ]
+                ]
+
+        lineSpec =
+            asSpec [ carData, trans [], posEnc [], line [ maStrokeWidth 3, maOpacity 0.9 ] ]
+
+        pointSpec =
+            asSpec
+                [ carData
+                , trans []
+                , (posEnc
+                    << tooltips
+                        [ [ tName "modelName", tNominal, tTitle "Model" ]
+                        , [ tName "axisLabel", tNominal, tTitle "Axis" ]
+                        , [ tName "value", tQuant, tTitle "Relative to model (0 to 1)", tFormat ".2f" ]
+                        , [ tName "price", tQuant, tTitle "Price (£)", tFormat ",.0f" ]
+                        , [ tName "mileage", tQuant, tTitle "Mileage", tFormat ",.0f" ]
+                        , [ tName "mpg", tQuant, tTitle "MPG", tFormat ".1f" ]
+                        , [ tName "year", tQuant, tTitle "Model year", tFormat "d" ]
+                        , [ tName "engineSize", tQuant, tTitle "Engine (L)", tFormat ".1f" ]
+                        , [ tName "tax", tQuant, tTitle "Road tax (£)", tFormat ",.0f" ]
+                        , [ tName "fuelType", tNominal, tTitle "Fuel" ]
+                        ]
+                  )
+                    []
+                , point [ maFilled True, maSize 60, maOpacity 1 ]
+                ]
+
+        labelData =
+            dataFromColumns []
+                << dataColumn "theta" (nums (List.indexedMap (\k _ -> toFloat (k - 3) * angleStep) (List.take 7 axisNames)))
+                << dataColumn "lat" (nums (List.map (always -55) (List.take 7 axisNames)))
+                << dataColumn "label" (strs (List.take 7 axisNames))
+
+        labelEnc =
+            encoding
+                << position Longitude [ pName "theta", pQuant ]
+                << position Latitude [ pName "lat", pQuant ]
+                << text [ tName "label", tNominal ]
+
+        labelSpec =
+            asSpec [ labelData [], labelEnc [], textMark [ maFontSize 13 ] ]
+
+        cfg =
+            configure
+                << configuration (coView [ vicoStroke Nothing ])
+                << configuration (coLegend [ lecoLabelFontSize 14, lecoTitleFontSize 14 ])
+    in
+    toVegaLite
+        [ title "Best Picks From Each Vauxhall Model"
+            [ tiFontSize 18
+            , tiAnchor anStart
+            , tiSubtitle "Each axis runs from the lowest (centre) to the highest (outer ring) value among all listings of that model"
+            , tiSubtitleFontSize 13
+            ]
+        , width 640
+        , height (640)
+        , cfg []
+        , projection [ prType azimuthalEquidistant, prRotate 0 90 180, prScale 330 ]
+        , layer [ axesSpec, lineSpec, pointSpec, labelSpec ]
+        ]
+```
 
 
 _Key takeaways or insights from visualisation 3 here._
