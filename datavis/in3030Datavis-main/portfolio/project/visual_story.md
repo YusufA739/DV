@@ -29,7 +29,57 @@ Driving is one of the most common forms of travel within one's own country. In E
 
 Well, for starters fuel prices have been on an upwards trend and this trend is predicted to hold for the near-future. Having an affordable and flexible way to travel, that is versatile would help many young people.
 
-Having a car is not just for socialising, it is also a tool - for example workers in trades would have easy storage and transport of tools, in the back of a van. That would be unfeasible to carry on the tube or busses. It would also take significantly longer, as buses have to take a predetermined route and cannot take you to a specific street. It eases portability of oneself and their belongings. Grocery shopping would be detrimental if having to carry and manage shopping on a bus, and transport is not cleaned often enough to be hygenic, unlike a car, where you can clean it as often as you want and you know what has been inside the car.
+```elm {v interactive}
+fuelPrices : Spec
+fuelPrices =
+    let
+        fuelData =
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/fuel_prices_merged.csv"
+                [ parse [ ( "date", foDate "%Y-%m-%d" ), ( "petrol", foNum ), ( "diesel", foNum ) ] ]
+
+        trans =
+            transform
+                << foldAs [ "petrol", "diesel" ] "fuel" "price"
+
+        enc =
+            encoding
+                << position X
+                    [ pName "date"
+                    , pTemporal
+                    , pAxis [ axTitle "", axFormat "%Y" ]
+                    ]
+                << position Y
+                    [ pName "price"
+                    , pQuant
+                    , pScale [ scZero False ]
+                    , pAxis [ axTitle "Pump price (pence per litre)" ]
+                    ]
+                << color
+                    [ mName "fuel"
+                    , mTitle "Fuel"
+                    , mLegend [ leOrient loTop ]
+                    ]
+                << tooltips
+                    [ [ tName "date", tTemporal, tFormat "%d %b %Y" ]
+                    , [ tName "fuel", tNominal ]
+                    , [ tName "price", tQuant, tFormat ".1f" ]
+                    ]
+    in
+    toVegaLite
+        [ width 650
+        , height 320
+        , fuelData
+        , trans []
+        , enc []
+        , line [ maStrokeWidth 2 ]
+        ]
+```
+
+Weekly UK average pump prices for unleaded petrol and diesel. Hover over a line to see the week's price.
+
+Having a car is not just for socialising, it is also a tool - for example workers in trades would have easy storage and transport of tools, in the back of a van. That wouldn't be feasible to carry on the tube or busses. Buses have to take a predetermined route and cannot take you to a specific street, either.
+
+It eases portability of oneself and their belongings. Grocery shopping would be detrimental if having to carry and manage shopping on a bus, and transport is not cleaned often. It's not as hygenic as your car, where you can clean it as often as you want.
 
 Many people's social lives took a hit during lockdown. If you don't have the option to travel on your own time, it reduces the number of opportunities available to you. 
 
@@ -37,7 +87,7 @@ Many people's social lives took a hit during lockdown. If you don't have the opt
 Let's see how people are starting to travel now for younger demographics.
 
 
-```elm {v}
+```elm {v interactive}
 youngPeopleModes : Spec
 youngPeopleModes =
     let
@@ -75,7 +125,7 @@ youngPeopleModes =
                     [ pName "year"
                     ,pQuant
                     ,pScale [ scZero False ]
-                    ,pAxis [ axTitle "Year",axFormat "d",axTickMinStep 1 ]
+                    ,pAxis [ axTitle "Year",axFormat "d",axTickMinStep 1, axLabelAngle 45 , axValues( nums [2002, 2006, 2010, 2014 , 2018, 2022] )]
                     ]
                 << position Y
                     [ pName "trips"
@@ -91,6 +141,13 @@ youngPeopleModes =
                     ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 6 ]
                     ]
                 << column [ fName "age_group",fNominal,fHeader [ hdTitle "Young People Travelling", hdTitleFontSize 16] ]
+                << tooltips
+                    [
+                        [ tName "age_group", tNominal ],
+                        [ tName "year", tQuant ],
+                        [ tName "modeGroup", tNominal ],
+                        [ tName "trips", tQuant, tFormat ",.0f" ]
+                    ]
                 
     in
     toVegaLite
@@ -100,13 +157,12 @@ youngPeopleModes =
         trans [],
         enc [],
         cfg[], 
-        area [
-            maInterpolate miMonotone]
+        area [maInterpolate miMonotone]
         ]
 ```
 
 
-It seems that people are indeed taking less trips than they did a decade or two ago, before many crises occured. We can see that the older group of the younger demographic are also affected, but we can see it is less than the younger of this demographic shown. This could indicate that the newer people joining the age group are not travelling as much as the older people from the early 2000s, when they were of the same age. If we look between 2002 and 2006, there does seem to be a decent amount of travelling, and after this range, we see decreasing trends across all modes of transport.
+It seems that people are indeed taking less trips than they did a decade or two ago, before the pandemic occured. We can see that the older group of the younger demographic are also affected, but we can see it is less than the younger of this demographic shown. This could indicate that the newer people joining the age group are not travelling as much as the older people from the early 2000s, when they were of the same age. If we look between 2002 and 2006, there does seem to be a decent amount of travelling, and after this range, we see decreasing trends across all modes of transport.
 
 
 So we know young people are not travelling as often. Can we really pin this wholly on the economy though?
