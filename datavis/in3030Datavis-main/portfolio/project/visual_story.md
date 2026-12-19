@@ -575,6 +575,12 @@ vauxhallMpg =
         ]
 ```
 
+
+Vauxhalls overall have good fuel economy, good price and have a variety for different fuel types, so we have flexibility for whichever fuel price we choose.
+
+Finally, lets pick a few Vauxhalls we could purchase, and show their statistics for comparison: 
+
+
 ```elm {v interactive}
 modelRadar : Spec
 modelRadar =
@@ -597,12 +603,11 @@ modelRadar =
                     ]
                 ]
 
-        -- Seven axes in clockwise order; the first is repeated to close each shape
         axisKeys =
             [ "n_price", "n_mileage", "n_mpg", "n_year", "n_engineSize", "n_tax", "n_diesel", "n_priceClose" ]
 
         axisNames =
-            [ "Price", "Mileage", "MPG", "Model year", "Engine size", "Road tax", "Diesel (1) / Petrol (0)", "Price" ]
+            [ "Price", "Mileage", "MPG", "Model year", "Engine size", "Road tax", "Diesel (1) / Petrol (0.5)", "Price" ]
 
         asArray items =
             "['" ++ String.join "','" items ++ "']"
@@ -615,30 +620,40 @@ modelRadar =
                 (\f -> [ opAs opMin f ("min_" ++ f), opAs opMax f ("max_" ++ f) ])
                 [ "price", "mileage", "mpg", "year", "engineSize", "tax" ]
 
+        normaliseFixed var lower upper =
+            calculateAs
+                ("max(0, min(1, (datum." ++ var ++ " - " ++ String.fromFloat lower ++ ") / " ++ String.fromFloat (upper - lower) ++ "))")
+                ("n_" ++ var)
+
         normalise f =
             calculateAs
-                ("(datum." ++ f ++ " - datum.min_" ++ f ++ ") / (datum.max_" ++ f ++ " - datum.min_" ++ f ++ ")")
+                ("(datum.max_" ++ f ++ " == datum.min_" ++ f ++ ") ? 0.5 : (datum." ++ f ++ " - datum.min_" ++ f ++ ") / (datum.max_" ++ f ++ " - datum.min_" ++ f ++ ")")
                 ("n_" ++ f)
 
         trans =
             transform
                 << calculateAs "trim(datum.model)" "modelName"
                 << filter (fiExpr ("datum.manufacturer == 'vauxhall' && indexof(" ++ asArray modelNames ++ ", datum.modelName) >= 0 && datum.engineSize > 0 && datum.mpg > 0 && isValid(datum.price) && isValid(datum.mileage)"))
-                -- every value is scaled against the listings of its own model
-                << joinAggregate rangeOps [ wiGroupBy [ "modelName" ] ]
-                << normalise "price"
-                << normalise "mileage"
-                << normalise "mpg"
-                << normalise "year"
-                << normalise "engineSize"
-                << normalise "tax"
-                << calculateAs "datum.fuelType == 'Diesel' ? 1 : 0" "n_diesel"
-                -- candidates: after 2014 and priced at or below the model's median
+                
                 << filter (fiExpr "datum.year > 2014")
                 << joinAggregate [ opAs opMedian "price" "medPrice" ] [ wiGroupBy [ "modelName" ] ]
                 << filter (fiExpr "datum.price <= datum.medPrice")
-                -- best value: economical and recent, but cheap and low mileage
-                << calculateAs "datum.n_mileage" "score"
+                
+                << joinAggregate rangeOps [ wiGroupBy [ "modelName" ] ]
+                << normalise "price"
+                << normaliseFixed "price" 4500 7000
+                << normalise "mileage"
+                << normaliseFixed "mileage" 0 130000
+                << normalise "mpg"
+                << normaliseFixed "mpg" 40 84
+                << normalise "year"
+                << normaliseFixed "year" 2014 2017
+                << normalise "engineSize"
+                << normalise "tax"
+                << normaliseFixed "tax" 0 150
+                << calculateAs "datum.fuelType == 'Diesel' ? 1 : 0.5" "n_diesel"
+                
+                << calculateAs "datum.modelName == 'Insignia' ? 1 - datum.n_mileage : datum.n_mileage" "score"
                 << window [ ( [ wiOp woRowNumber ], "pickRank" ) ] [ wiGroupBy [ "modelName" ], wiSort [ wiDescending "score", wiAscending "price" ] ]
                 << filter (fiExpr "datum.pickRank == 1")
                 << calculateAs "datum.n_price" "n_priceClose"
@@ -659,6 +674,8 @@ modelRadar =
                     , mScale [ scDomain (doStrs modelNames), scRange (raStrs modelColours) ]
                     , mLegend [ leOrient loBottom, leDirection moHorizontal ]
                     ]
+                << opacity [ mCondition (prParam "hoverLine") [ mNum 1 ] [ mNum 0.15 ] ]
+                << opacity [ mCondition (prParam "hoverPoint") [ mNum 1 ] [ mNum 0.15 ] ]
 
         axesSpec =
             asSpec
@@ -667,17 +684,19 @@ modelRadar =
                 ]
 
         lineSpec =
-            asSpec [ carData, trans [], posEnc [], line [ maStrokeWidth 3, maOpacity 0.9 ] ]
+            asSpec [ carData, trans []
+                , (params << param "hoverLine" [ paSelect sePoint [ seOn "mouseover", seFields [ "modelName" ], seClear "mouseout" ] ]) [], posEnc [], line [ maStrokeWidth 4] ]
 
         pointSpec =
             asSpec
                 [ carData
                 , trans []
+                , (params << param "hoverPoint" [ paSelect sePoint [ seOn "mouseover", seFields [ "modelName" ], seClear "mouseout" ] ]) []
                 , (posEnc
                     << tooltips
                         [ [ tName "modelName", tNominal, tTitle "Model" ]
                         , [ tName "axisLabel", tNominal, tTitle "Axis" ]
-                        , [ tName "value", tQuant, tTitle "Relative to model (0 to 1)", tFormat ".2f" ]
+                        , [ tName "value", tQuant, tTitle "Relative to candidates (0 to 1)", tFormat ".2f" ]
                         , [ tName "price", tQuant, tTitle "Price (£)", tFormat ",.0f" ]
                         , [ tName "mileage", tQuant, tTitle "Mileage", tFormat ",.0f" ]
                         , [ tName "mpg", tQuant, tTitle "MPG", tFormat ".1f" ]
@@ -688,7 +707,7 @@ modelRadar =
                         ]
                   )
                     []
-                , point [ maFilled True, maSize 60, maOpacity 1 ]
+                , point [ maFilled True, maSize 120, maOpacity 1 ]
                 ]
 
         labelData =
@@ -709,27 +728,23 @@ modelRadar =
         cfg =
             configure
                 << configuration (coView [ vicoStroke Nothing ])
-                << configuration (coLegend [ lecoLabelFontSize 14, lecoTitleFontSize 14 ])
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
     in
     toVegaLite
-        [ title "Best Picks From Each Vauxhall Model"
-            [ tiFontSize 18
-            , tiAnchor anStart
-            , tiSubtitle "Each axis runs from the lowest (centre) to the highest (outer ring) value among all listings of that model"
-            , tiSubtitleFontSize 13
-            ]
-        , width 640
-        , height (640)
+        [ title "Best Picks From Each Vauxhall Model" [ tiFontSize 22]
+        , width 666
+        , height 666
         , cfg []
-        , projection [ prType azimuthalEquidistant, prRotate 0 90 180, prScale 330 ]
+        , projection [ prType azimuthalEquidistant, prRotate 0 90 180, prScale 500 ]
         , layer [ axesSpec, lineSpec, pointSpec, labelSpec ]
         ]
 ```
 
+We have 4 models, each excelling in their own area on the radial chart. By hovering over, you can see the specific values for each of
 
-_Key takeaways or insights from visualisation 3 here._
+While it is possible to get a car, depending on what you need (space, mileage, pricing, MPG, low Road Tax, etc.), it looks like it will keep getting more and more difficult as time goes on, as we lose more older listings and gain newer, more expensive listings.
 
-_Final wrap up here._
+Vauxhall is unbeaten on pricing and mileage, however there are many other listings available for comparable manufacturers like Skoda,  Hyundi and Ford, even if these specific models for Vauxhall were all sold.
 
 {(references|}
 
