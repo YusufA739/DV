@@ -23,68 +23,19 @@ import VegaLite exposing (..)
 Yusuf.Ahmed.6@city.ac.uk{|whoami)}
 
 
-## How have young people's travel habits changed?
+## Are younger people using cars as much as they used to?
 
-Driving is one of the most common forms of travel within one's own country. In Europe, you can even freely drive between a dozen or so countries. So why are we seeing the push away from cars and the pull towards public transport and other alternate travel types?
+We hear anecodtally that people are travelling less, by cars or other modes of transports.
 
-Well, for starters fuel prices have been on an upwards trend and this trend is predicted to hold for the near-future. Having an affordable and flexible way to travel, that is versatile would help many young people.
+Now, a car doesn't seem like a necessity for some, but it is for others. In the trades, having a van is required, as well as a license. It enables easy storage and transport of tools, in the back of the van. That wouldn't be possible on public transport, for obvious reasons.
 
-```elm {v interactive}
-fuelPrices : Spec
-fuelPrices =
-    let
-        fuelData =
-            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/fuel_prices_merged.csv"
-                [ parse [ ( "date", foDate "%Y-%m-%d" ), ( "petrol", foNum ), ( "diesel", foNum ) ] ]
+Buses also have predetermined routes they must take so they can't drop you off at a work site or customer's house.
 
-        trans =
-            transform
-                << foldAs [ "petrol", "diesel" ] "fuel" "price"
+So driving is important in a lot of people's lives.
 
-        enc =
-            encoding
-                << position X
-                    [ pName "date"
-                    , pTemporal
-                    , pAxis [ axTitle "", axFormat "%Y" ]
-                    ]
-                << position Y
-                    [ pName "price"
-                    , pQuant
-                    , pScale [ scZero False ]
-                    , pAxis [ axTitle "Pump price (pence per litre)" ]
-                    ]
-                << color
-                    [ mName "fuel"
-                    , mTitle "Fuel"
-                    , mLegend [ leOrient loTop ]
-                    ]
-                << tooltips
-                    [ [ tName "date", tTemporal, tFormat "%d %b %Y" ]
-                    , [ tName "fuel", tNominal ]
-                    , [ tName "price", tQuant, tFormat ".1f" ]
-                    ]
-    in
-    toVegaLite
-        [ width 650
-        , height 320
-        , fuelData
-        , trans []
-        , enc []
-        , line [ maStrokeWidth 2 ]
-        ]
-```
+For people who don't drive for their work, it's still very important. There is no need to rush or worry about missing a bus; you can leave on your own time. For young people that means less time standing in the cold, waiting for a bus that could get cancelled or delayed and more time actually spent hanging out with friends.
 
-Weekly UK average pump prices for unleaded petrol and diesel. Hover over a line to see the week's price.
-
-Having a car is not just for socialising, it is also a tool - for example workers in trades would have easy storage and transport of tools, in the back of a van. That wouldn't be feasible to carry on the tube or busses. Buses have to take a predetermined route and cannot take you to a specific street, either.
-
-It eases portability of oneself and their belongings. Grocery shopping would be detrimental if having to carry and manage shopping on a bus, and transport is not cleaned often. It's not as hygenic as your car, where you can clean it as often as you want.
-
-Many people's social lives took a hit during lockdown. If you don't have the option to travel on your own time, it reduces the number of opportunities available to you. 
-
-
-Let's see how people are starting to travel now for younger demographics.
+Is this flexible mode of transport popular among younger people? Let's see how these demographics has been travelling over time, up to recent years:
 
 
 ```elm {v interactive}
@@ -169,7 +120,167 @@ So we know young people are not travelling as often. Can we really pin this whol
 
 #
 
-## If I were a young person buying a car, who do I purchase my first car from?
+#
+
+## Well, why are we seeing reduced car usage?
+
+Driving is one of the most common forms of travel within one's own country. In Europe, you can even freely drive between a dozen or so countries. So why are we seeing the push away from cars and the pull towards public transport and other alternate travel types?
+
+Well, for starters fuel prices have been on an upwards trend. For current drivers who already have a car, it doesn't look great, but they've already bought into the system. People looking to buy into the car market would be driven away by this.
+
+This trend is predicted to hold for the near-future (cite). We can see this below. Without cheaper fuel prices, a car ends up being a massive budget sink, and disproportionately affects those who are worse off financially.
+
+If you can't afford the fuel, you're left with just a metal box.
+
+```elm {v interactive}
+fuelPrices : Spec
+fuelPrices =
+    let
+        fuelData =
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/fuel_prices_merged.csv"
+                [ parse [ ( "date", foDate "%Y-%m-%d" ), ( "petrol", foNum ), ( "diesel", foNum ) ] ]
+
+        trans =
+            transform
+                << foldAs [ "petrol", "diesel" ] "fuel" "price"
+
+        cfg =
+            configure
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
+                << configuration (coAxis [axcoLabelFontSize 16, axcoTitleFontSize 16])
+
+        enc =
+            encoding
+                << position X
+                    [ pName "date"
+                    , pTemporal
+                    , pAxis [ axTitle "", axFormat "%Y" ]
+                    ]
+                << position Y
+                    [ pName "price"
+                    , pQuant
+                    , pScale [ scZero False ]
+                    , pAxis [ axTitle "Pump\nprice\n(pence per\nlitre)", axTitleAngle 0, axTitlePadding 0]
+                    ]
+                << color
+                    [ mName "fuel"
+                    , mTitle "Fuel"
+                    , mLegend [ leOrient loTop ]
+                    ]
+                << tooltips
+                    [ [ tName "date", tTemporal, tFormat "%d %b %Y" ]
+                    , [ tName "fuel", tNominal ]
+                    , [ tName "price", tQuant, tFormat ".1f" ]
+                    ]
+    in
+    toVegaLite
+        [title "Fuel Prices Over Time - 2003 to 2026" [ tiFontSize 22]
+        , width 640
+        , height (640/1.618)
+        , fuelData
+        , trans []
+        , enc []
+        , cfg []
+        , line [ maStrokeWidth 2 ]
+        ]
+```
+
+Couple this with average car prices on the second-hand market and we have a situation where it's a surprise any young people drive:
+
+
+```elm {v interactive}
+priceAllMakes2 : Spec
+priceAllMakes2 =
+    let
+        carData =
+            dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
+                [ parse [ ( "year",foNum ),( "price",foNum ), ("mileage",foNum) ] ]
+
+        trans =
+            transform
+                << aggregate
+                    [ opAs opMean "price" "meanPrice"
+                    , opAs opMean "mileage" "meanMileage"
+                    , opAs opCount "" "listings"
+                    ]
+                    [ "year" ]
+                << filter (fiExpr "datum.listings >= 9")
+
+        cfg =
+            configure
+                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
+
+        enc =
+            encoding
+                << position X
+                    [ pName "year"
+                    , pQuant
+                    , pAxis [ axTitle "Vehicle model year", axFormat "d" ]
+                    ]
+                << position Y
+                    [ pName "meanPrice"
+                    , pQuant
+                    , pAxis [ axTitle "Mean\nPrice (£)", axTitleAngle 0, axTitlePadding 15 ]
+                    ]
+                << order [ oName "year", oQuant ]
+
+        lineLayer =
+            asSpec [ line [ maStrokeWidth 2, maInterpolate miMonotone, maColor "#888888" ] ]
+
+        pointLayer =
+            asSpec
+                [ (encoding
+                    << color
+                        [ mName "meanPrice"
+                        , mQuant
+                        , mTitle "Mean price (£)"
+                        , mScale [ scType scLog, scScheme "teals" [] ]
+                        , mLegend
+                        [ leOrient loBottom
+                        , leDirection moHorizontal
+                        , leGradientLength 560
+                        , leGradientThickness 20
+                        , leFormat ",.0f"
+                        , leValues (nums [ 3000, 5000, 10000, 20000, 30000 ])
+                        ]
+                        ]
+                    << tooltips
+                        [ [ tName "year", tQuant ]
+                        , [ tName "meanPrice", tQuant, tFormat ",.0f" ]
+                        , [ tName "meanMileage", tQuant, tFormat ",.0f" ]
+                        , [ tName "listings", tQuant ]
+                        ]
+                  )
+                    []
+                , point [ maFilled True, maSize 200, maOpacity 1 ]
+                ]
+    in
+    toVegaLite
+        [ title "Average Pricing for All Car Listings"
+        [ tiFontSize 22] 
+        , width 640
+        , height (640/1.618)
+        , carData
+        , trans []
+        , enc []
+        , cfg []
+        , layer [ lineLayer, pointLayer ]
+        ]
+```
+
+Unfortunately, rising prices are reflected by all manufacturers and models. Prices are increasing by more and more every year, we don't see a linear trend with car model years. The more time goes by, the higher and higher car prices climb. Year after year, higher and higher entry prices, climbing to levels that newer drivers may not be able to afford at a younger age. Instead of a nice, linear buy-in, which would indicate stable pricing, we see a more exponential increase - a rapid upshot in prices.
+
+Can we still beat the curve? Is there any hope left for new drivers? Could we find something that enables cheap car travel?
+
+#
+
+#
+
+
+## If I were a young person buying looking for a cheap, first car, who do I purchase from?
+
+Not all manufacturers must offer the same price, even if prices increase further and further. Even if future cars keep getting more expensive, the plus side is that older cars should still stay relatively unaffected by these price hikes.
 
 ```elm {v interactive}
 priceByYear : Spec
@@ -200,7 +311,7 @@ priceByYear =
                     [ pName "manufacturer"
                     , pNominal
                     , pSort [ soByField "meanPrice" opMean, soDescending ]
-                    , pAxis [ axTitle "" ]
+                    , pAxis [ axTitle ""  ]
                     ]
                 << color
                     [ mName "meanPrice"
@@ -224,12 +335,18 @@ priceByYear =
                     ]
     in
     toVegaLite
-        [ width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,rect [] ]
+        [ title "Pricing Across Different Manufacturers" [ tiFontSize 22],width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,rect [] ]
 ```
 
-Vauxhall seems to have the one of the lowest pricings for a wide range of years, with the darkest colours overall. They're beaten by Hyundi for a year (2007, darker colour) and Skoda for only two years (2009 and 2010, again, a darker colour), from 2000 to 2020. But, this isn't the full picture, we can't assume Vauxhall is the best beacause they are the cheapest. Most of the time, cheaper isn't always better. We could be trading lower upfront costs for future long-term burden (long-term costs in maintenance and part replacement).
+Vauxhall seems to have the one of the lowest pricings for a wide range of years. They're beaten by Hyundi for a year (2007, darker colouring) and Skoda for only two years (2009 and 2010, again, a darker colour than Vauxhall), from 2000 to 2020.
 
-Mileage can sometimes be a good gauge of usage from previous owner - how much wear and tear a car has gone through before it comes into your hands.
+
+## Are there any manufacturing years we should avoid from Vauxhall?
+
+
+Having the cheapest pricings for a wide range of models is great, but, it isn't the full picture. We can't assume Vauxhall is the best beacause they are the cheapest. Most of the time, cheaper isn't always better. We could be trading lower upfront costs for future long-term burden (long-term costs in maintenance and part replacement).
+
+Mileage can sometimes be a good gauge of usage from previous owner - how much wear and tear a car has gone through before it comes into your hands. (cite)
 
 Lets see if Vauxhall cars are sold after they've been used heavily, or if they're not used as much as others.
 
@@ -273,25 +390,29 @@ priceByYear2 =
                 << tooltips [ [ tName "manufacturer" ], [ tName "meanPrice", tQuant, tFormat ",.0f" ], [ tName "meanMileage", tQuant, tFormat ",.0f" ] ]
     in
     toVegaLite
-        [ width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
+        [ title "Price Scaling with Mileage"
+        [ tiFontSize 22], width 640,height (640/1.618),carData,trans [],enc [], cfg[] ,line [ maStrokeWidth 2,maInterpolate miMonotone,maPoint (pmMarker [ maSize 20 ])] ]
 ```
 
-So Vauxhall not only have the cheapest prices, but they also have the lowest mileages for a given price range. This could indicate better longevity, as cars usually require more work to be done as they age, from standard wear and tear (parts like the drive belt wearing out), to accidents or other damage that can permanently affect its performance over the coming years
+Vauxhall not only have the cheapest prices, but they also have the lowest mileages for a given price range. This could indicate better longevity, as cars usually require more work to be done as they age, from standard wear and tear (parts like the drive belt wearing out), to previous accidents or other damage that can permanently affect its performance over the coming years.
 
+Let's also see which years have highest peaks for mileage, across the Vauxhall range and what model years are most common online, on second-hand markets:
 
-
-
-## For first-time buyers, are there any production years to avoid?
 
 ```elm {v}
-mileageByYear : Spec
-mileageByYear =
+mileageVauxhallCombined : Spec
+mileageVauxhallCombined =
     let
         carData =
             dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
                 [ parse [ ( "year", foNum ), ( "mileage", foNum ) ] ]
 
-        trans =
+        cfg =
+            configure
+                << configuration (coAxis [ axcoLabelFontSize 16, axcoTitleFontSize 16 ])
+                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
+
+        transBars =
             transform
                 << filter (fiExpr "isValid(datum.mileage) && isValid(datum.year)")
                 << aggregate
@@ -305,71 +426,110 @@ mileageByYear =
                     "datum.meanMileage == datum.maxMileage ? 'Highest' : 'Other'"
                     "highlight"
 
-        cfg =
-            configure
-                << configuration (coAxis [ axcoLabelFontSize 12, axcoTitleFontSize 16 ])
-                << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
-
-        enc =
+        encBars =
             encoding
                 << position X
                     [ pName "year"
                     , pOrdinal
-                    , pAxis [ axTitle "Vehicle model year", axLabelAngle 0, axFormat "d"]
+                    , pAxis [ axTitle "Vehicle model year", axLabelAngle 45, axFormat "d" ]
                     ]
                 << position Y
                     [ pName "meanMileage"
                     , pQuant
-                    , pScale [scZero True]
-                    , pAxis [ axTitle "Mean mileage (miles)"]
+                    , pScale [ scZero True ]
+                    , pAxis [ axTitle "Mean\nmileage,\nall\nVauxhall\nmakes\n(bars, miles)", axGrid False, axTitleAngle 0, axTitlePadding -82 ]
                     ]
                 << color
                     [ mName "highlight"
                     , mNominal
-                    , mScale [ scDomain (doStrs [ "Highest", "Other" ])
-                             , scRange (raStrs [ "#cf4343", "#7499c4" ]) ]
+                    , mScale
+                        [ scDomain (doStrs [ "Highest", "Other" ])
+                        , scRange (raStrs [ "#cf4343", "#7499c4" ])
+                        ]
                     , mLegend []
                     ]
+
+        barLayer =
+            asSpec [ carData, transBars [], encBars [], bar [] ]
+
+        transLine =
+            transform
+                << filter (fiExpr "datum.manufacturer == 'vauxhall' && isValid(datum.year) && datum.year >= 2000")
+                << aggregate
+                    [ opAs opCount "" "vauxhallListings" ]
+                    [ "year" ]
+
+        encLine =
+            encoding
+                << position X
+                    [ pName "year"
+                    , pOrdinal
+                    ]
+                << position Y
+                    [ pName "vauxhallListings"
+                    , pQuant
+                    , pScale [ scZero True ]
+                    , pAxis [ axTitle "Vauxhall\nlistings (line)", axOrient siRight, axGrid False, axTitleAngle 0]
+                    ]
+
+        lineLayer =
+            asSpec
+                [ carData
+                , transLine []
+                , encLine []
+                , line [ maStrokeWidth 3, maColor "#222222", maPoint (pmMarker [ maSize 60 ]) ]
+                ]
+
+        res =
+            resolve
+                << resolution (reScale [ ( chY, reIndependent ) ])
     in
     toVegaLite
-        [ width 640,
-        height (640/1.618),
-        carData,
-        trans [],
-        enc [],
-        cfg[],
-        bar [ ]
+        [  title "Vauxhall Mileage Peaks - Vauxhall Listings Peaks" [ tiFontSize 22],
+        width 640
+        , height (640 / 1.618)
+        , cfg []
+        , res []
+        , layer [ barLayer, lineLayer ]
         ]
 ```
 
 We see that the older the car is, the more likely we are to see higher mileages. This is expected; the longer you own a car, the more likely you are to use it. Higher mileages may mean maintenance issues can occur. It could also mean that the cars which were treated poorly were scrapped due to repair costs, so we could be seeing cars that have been taken care of by their owners.
 
-So, we have to avoid 2004 and everything around that general year so give or take 10 years (2014 has an average mileage below 50k)
+So, we have to avoid 2004 and everything around that general year so give or take 10 years (2014 has an average mileage below 50k).
 
-Can we do this? Is it actually feasible to find cheap 2014 Vauxhalls, with low mileage?
+We have our eyes on the manufacturer, and the model years to look for for their range. We still have to revisit our problem of fuel, though.
 
-Lets see below:
 
-```elm {v}
-mileageVauxhallModels : Spec
-mileageVauxhallModels =
+
+#
+
+#
+
+## What are day-to-day running costs like for a car?
+
+Fuel economy dictates how often we can use our first car, so let's see which model has the best fuel economy for all Vauxhalls:
+
+```elm {v interactive}
+vauxhallMpg : Spec
+vauxhallMpg =
     let
         carData =
             dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
-                [ parse [ ( "year", foNum ), ( "price", foNum ), ( "mileage", foNum ) ] ]
+                [ parse [ ( "year", foNum ), ( "price", foNum ), ( "tax", foNum ), ( "mpg", foNum ) ] ]
 
         trans =
             transform
-                << filter (fiExpr "datum.manufacturer == 'vauxhall' && datum.year >= 2000 && isValid(datum.price) && isValid(datum.mileage)")
+                << filter (fiExpr "datum.manufacturer == 'vauxhall' && isValid(datum.mpg) ")
+                << calculateAs "trim(datum.model) + ' (' + datum.fuelType + ')'" "modelFuel"
                 << aggregate
-                    [ opAs opCount "" "listings"
+                    [ opAs opMean "mpg" "meanMpg"
                     , opAs opMean "price" "meanPrice"
-                    , opAs opMean "mileage" "meanMileage"
+                    , opAs opMean "tax" "meanTax"
+                    , opAs opCount "" "listings"
                     ]
-                    [ "year", "model" ]
-                -- keep only models with enough listings overall
-                << joinAggregate [ opAs opSum "listings" "modelTotal" ] [ wiGroupBy [ "model" ] ]
-                << filter (fiExpr "datum.modelTotal >= 50")
+                    [ "modelFuel", "fuelType" ]
+                << filter (fiExpr "datum.listings >= 30")
 
         cfg =
             configure
@@ -379,27 +539,34 @@ mileageVauxhallModels =
         enc =
             encoding
                 << position X
-                    [ pName "year"
+                    [ pName "meanMpg"
                     , pQuant
-                    , pScale [ scZero False ]
-                    , pAxis [ axTitle "Vehicle model year", axFormat "d", axTickMinStep 1, axGrid False ]
+                    , pAxis [ axTitle "Mean fuel economy (miles per gallon)" ]
                     ]
                 << position Y
-                    [ pName "listings"
-                    , pQuant
-                    , pStack stCenter
-                    , pAxis [ axTitle "", axLabels False, axTicks False, axDomain False, axGrid False ]
+                    [ pName "modelFuel"
+                    , pNominal
+                    , pSort [ soByField "meanMpg" opMean, soDescending ]
+                    , pAxis [ axTitle "" ]
                     ]
                 << color
-                    [ mName "model"
-                    , mTitle "Vauxhall model"
-                    , mLegend [ leOrient loRight, leLabelLimit 200]
-                    , mScale [scScheme "tableau20" []]
+                    [ mName "fuelType"
+                    , mNominal
+                    , mTitle "Fuel type"
+                    , mLegend [ leOrient loBottom, leDirection moHorizontal ]
+                    ]
+                << tooltips
+                    [ [ tName "modelFuel", tNominal ]
+                    , [ tName "meanMpg", tQuant, tFormat ".1f" ]
+                    , [ tName "meanPrice", tQuant, tFormat ",.0f" ]
+                    , [ tName "meanTax", tQuant, tFormat ",.0f" ]
+                    , [ tName "listings", tQuant ]
                     ]
     in
     toVegaLite
-        [ width 640
-        , height (640 / 1.618)
+        [ title "Vauxhall Fuel Economy Across Models - Diesel and Petrol" [ tiFontSize 22],
+        width 640
+        , height 500
         , carData
         , trans []
         , enc []
