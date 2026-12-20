@@ -113,7 +113,7 @@ youngPeopleModes =
 ```
 
 
-It seems that people are indeed taking less trips than they did a decade or two ago, before the pandemic occured. We can see that the older group of the younger demographic are also affected, but we can see it is less than the younger of this demographic shown. This could indicate that the newer people joining the age group are not travelling as much as the older people from the early 2000s, when they were of the same age. If we look between 2002 and 2006, there does seem to be a decent amount of travelling, and after this range, we see decreasing trends across all modes of transport.
+Using data from the [Department for Transport (2025)](#references), it seems that people are indeed taking less trips than they did a decade or two ago, before the pandemic occured. We can see that the older group of the younger demographic are also affected, but we can see it is less than the younger of this demographic shown. This could indicate that the newer people joining the age group are not travelling as much as the older people from the early 2000s, when they were of the same age. If we look between 2002 and 2006, there does seem to be a decent amount of travelling, and after this range, we see decreasing trends across all modes of transport.
 
 
 So we know young people are not travelling as often. Can we really pin this wholly on the economy though?
@@ -126,9 +126,11 @@ So we know young people are not travelling as often. Can we really pin this whol
 
 Driving is one of the most common forms of travel within one's own country. In Europe, you can even freely drive between a dozen or so countries. So why are we seeing the push away from cars and the pull towards public transport and other alternate travel types?
 
-Well, for starters fuel prices have been on an upwards trend. For current drivers who already have a car, it doesn't look great, but they've already bought into the system. People looking to buy into the car market would be driven away by this.
+Well, for starters fuel prices have been on an upwards trend, using figures from the ([Department for Energy Security and Net Zero (2026)](#references)). For current drivers who already have a car, it doesn't look great, but they've already bought into the system and will have to live with it. For people looking to buy into the car market, they would be driven away by this.
 
-This trend is predicted to hold for the near-future (cite). We can see this below. Without cheaper fuel prices, a car ends up being a massive budget sink, and disproportionately affects those who are worse off financially.
+A key thing we need to now keep in mind is making sure if we choose a car, we have to make sure the MPG is somewhat acceptable. A decent MPG would be greater than 30 MPG, so we can avoid having to fill our car up as frequently as a lower-MPG car. ([Ageas (2024)](#references), [Vertu Motors (2026)](#references))
+
+This trend is predicted to hold for the near-future. Government policy points towards this, with duty prices rising with inflation after June 30th, 2027 ([UK Government (2026)](#references)). We can see this below. Without cheaper fuel prices, a car ends up being a massive budget sink, and disproportionately affects those who are worse off financially.
 
 If you can't afford the fuel, you're left with just a metal box.
 
@@ -185,7 +187,7 @@ fuelPrices =
         ]
 ```
 
-Couple this with average car prices on the second-hand market and we have a situation where it's a surprise any young people drive:
+Couple the above pricing for fuel with average car prices on the second-hand market and we have a situation where it's a surprise any young people drive:
 
 
 ```elm {v interactive}
@@ -269,7 +271,7 @@ priceAllMakes2 =
         ]
 ```
 
-Unfortunately, rising prices are reflected by all manufacturers and models. Prices are increasing by more and more every year, we don't see a linear trend with car model years. The more time goes by, the higher and higher car prices climb. Year after year, higher and higher entry prices, climbing to levels that newer drivers may not be able to afford at a younger age. Instead of a nice, linear buy-in, which would indicate stable pricing, we see a more exponential increase - a rapid upshot in prices.
+Unfortunately, rising prices are reflected by all manufacturers and models for their newer models. Prices are increasing by more and more every year, we don't see a linear trend with car model years. The more time goes by, the higher and higher car prices climb. Year after year, higher and higher entry prices, climbing to levels that newer drivers may not be able to afford at a younger age. Instead of a nice, linear buy-in, which would indicate stable pricing, we see a more exponential increase - a rapid upshot in prices.
 
 Can we still beat the curve? Is there any hope left for new drivers? Could we find something that enables cheap car travel?
 
@@ -280,7 +282,7 @@ Can we still beat the curve? Is there any hope left for new drivers? Could we fi
 
 ## If I were a young person buying looking for a cheap, first car, who do I purchase from?
 
-Not all manufacturers must offer the same price, even if prices increase further and further. Even if future cars keep getting more expensive, the plus side is that older cars should still stay relatively unaffected by these price hikes.
+Not all manufacturers must offer the same price, even if prices increase further and further. Even if future cars keep getting more expensive, the plus side is that older cars should still stay relatively unaffected by price hikes on newer cars. ([Autotrader (2026)](#references))
 
 ```elm {v interactive}
 priceByYear : Spec
@@ -346,7 +348,7 @@ Vauxhall seems to have the one of the lowest pricings for a wide range of years.
 
 Having the cheapest pricings for a wide range of models is great, but, it isn't the full picture. We can't assume Vauxhall is the best beacause they are the cheapest. Most of the time, cheaper isn't always better. We could be trading lower upfront costs for future long-term burden (long-term costs in maintenance and part replacement).
 
-Mileage can sometimes be a good gauge of usage from previous owner - how much wear and tear a car has gone through before it comes into your hands. (cite)
+Mileage can sometimes be a good gauge of usage from previous owner - how much wear and tear a car has gone through before it comes into your hands. It is just one metric, though. But, it's one of the easiest and first steps a new driver can take into finding a good car for themselves. ([Auto Express, n.d.](#references))
 
 Lets see if Vauxhall cars are sold after they've been used heavily, or if they're not used as much as others.
 
@@ -494,7 +496,7 @@ mileageVauxhallCombined =
         ]
 ```
 
-We see that the older the car is, the more likely we are to see higher mileages. This is expected; the longer you own a car, the more likely you are to use it. Higher mileages may mean maintenance issues can occur. It could also mean that the cars which were treated poorly were scrapped due to repair costs, so we could be seeing cars that have been taken care of by their owners.
+We see a mileage peak in the lower years, at 2004. Higher mileages may mean maintenance issues can occur. It could also mean that the cars which were treated poorly were scrapped due to repair costs, so we could be seeing cars that have been taken care of by their owners.
 
 So, we have to avoid 2004 and everything around that general year so give or take 10 years (2014 has an average mileage below 50k).
 
@@ -506,9 +508,9 @@ We have our eyes on the manufacturer, and the model years to look for for their 
 
 #
 
-## What are day-to-day running costs like for a car?
+## How well do Vauxhalls do on fuel economy?
 
-Fuel economy dictates how often we can use our first car, so let's see which model has the best fuel economy for all Vauxhalls:
+Fuel economy will indicate how often we can refuel on a low budget. We've narrowed down what years we might be looking for, the mileages we could hope to see and prices. The final step is finding out which models have the best fuel economy for all Vauxhalls and then choosing a few cars from there, with tradeoffs for specific aspects mentioned before:
 
 ```elm {v interactive}
 vauxhallMpg : Spec
@@ -576,9 +578,9 @@ vauxhallMpg =
 ```
 
 
-Vauxhalls overall have good fuel economy, good price and have a variety for different fuel types, so we have flexibility for whichever fuel price we choose.
+Vauxhalls overall seem to have good fuel economy for both Diesel and Petrol, but it seems that with current fuel prices being so high, Diesel would be the better offering. This is especially true, given the MPGs nearly reaching over 80 MPG for these aggregated values.
 
-Finally, lets pick a few Vauxhalls we could purchase, and show their statistics for comparison: 
+We should now finalise a few listings, just to show how tradeoffs would look in the real-world. Let's pick a few Vauxhalls we could purchase, and show their statistics for comparison. This will help see how we might have to sacrifice some things, compared to the aggregated averages shown, which might smooth out the downsides, when choosing a singular listing that is by itself: 
 
 
 ```elm {v interactive}
@@ -589,7 +591,7 @@ modelRadar =
             [ "Astra", "Corsa", "Insignia", "Mokka X" ]
 
         modelColours =
-            [ "#E69F00", "#0072B2", "#009E73", "#CC79A7" ]
+            [ "#ffc853", "#6bc9ff", "#7effdd", "#ff79c3"  ]
 
         carData =
             dataFromUrl "https://raw.githubusercontent.com/YusufA739/DV/refs/heads/master/datavis/in3030Datavis-main/portfolio/project/car_listings_cleaned.csv"
@@ -641,19 +643,21 @@ modelRadar =
                 
                 << joinAggregate rangeOps [ wiGroupBy [ "modelName" ] ]
                 << normalise "price"
-                << normaliseFixed "price" 4500 7000
+                << normaliseFixed "price" 4500 11000
                 << normalise "mileage"
-                << normaliseFixed "mileage" 0 130000
+                << normaliseFixed "mileage" -10000 70000
                 << normalise "mpg"
                 << normaliseFixed "mpg" 40 84
                 << normalise "year"
                 << normaliseFixed "year" 2014 2017
                 << normalise "engineSize"
+                << normaliseFixed "engineSize" 1 2
                 << normalise "tax"
-                << normaliseFixed "tax" 0 150
+                << normaliseFixed "tax" 0 145
                 << calculateAs "datum.fuelType == 'Diesel' ? 1 : 0.5" "n_diesel"
                 
                 << calculateAs "datum.modelName == 'Insignia' ? 1 - datum.n_mileage : datum.n_mileage" "score"
+                << filter (fiExpr "(datum.modelName != 'Corsa' || (datum.year == 2016 && datum.price == 6100 && datum.mileage == 15000)) && (datum.modelName != 'Astra' || (datum.year == 2016 && datum.price == 7999 && datum.mileage == 26719))")
                 << window [ ( [ wiOp woRowNumber ], "pickRank" ) ] [ wiGroupBy [ "modelName" ], wiSort [ wiDescending "score", wiAscending "price" ] ]
                 << filter (fiExpr "datum.pickRank == 1")
                 << calculateAs "datum.n_price" "n_priceClose"
@@ -707,7 +711,7 @@ modelRadar =
                         ]
                   )
                     []
-                , point [ maFilled True, maSize 120, maOpacity 1 ]
+                , point [ maFilled True, maSize 240, maOpacity 1 ]
                 ]
 
         labelData =
@@ -731,7 +735,7 @@ modelRadar =
                 << configuration (coLegend [ lecoLabelFontSize 16, lecoTitleFontSize 16 ])
     in
     toVegaLite
-        [ title "Best Picks From Each Vauxhall Model" [ tiFontSize 22]
+        [ title "Best Picks Across the Vauxhall Range" [ tiFontSize 22]
         , width 666
         , height 666
         , cfg []
@@ -740,12 +744,81 @@ modelRadar =
         ]
 ```
 
-We have 4 models, each excelling in their own area on the radial chart. By hovering over, you can see the specific values for each of
+We have 4 models, each excelling in their own area on the radial chart. By hovering over, you can see the specific values for each of the cars.
 
-While it is possible to get a car, depending on what you need (space, mileage, pricing, MPG, low Road Tax, etc.), it looks like it will keep getting more and more difficult as time goes on, as we lose more older listings and gain newer, more expensive listings.
+### Our Final Contenders
 
-Vauxhall is unbeaten on pricing and mileage, however there are many other listings available for comparable manufacturers like Skoda,  Hyundi and Ford, even if these specific models for Vauxhall were all sold.
+### Astra
+
+![](images/astra.webp)
+
+First up for our selection is the Astra, in Orange. It has the best MPG, thanks to being a Diesel make, at 83.1 MPG. It has quite low mileage for its year (2016), as seen in *Vauxhall Fuel Economy Across Models - Diesel and Petrol*. No road tax and the second-highest engine size. The only thing is that its a slightly older model, but that becomes a non-issue when we see the mileage for it. As a basic hatchback, it has decent versatility.
+
+##### Corsa
+![](images/corsa.webp)
+
+The Corsa in Blue is only one year out from the 2014 mark where we deem the average mileage to be a bit high. In most aspects, it seems to be a worse Astra. Worse MPG, worse engine size - which means hill climbs will be a bit more difficult - and higher road tax.
+It does use Petrol, so if the prices for fuel are significantly different between Petrol and Diesel, it makes sense to go for the Corsa. It does have more than 10k miles knocked off compared to the Astra, and the lowest price - half off, comapred to the Astra.
+
+Basically, it's a worse Astra but it has lower mileage and price.
+
+##### Insignia
+![](images/insignia.webp)
+
+The Turquoise Insignia seems even worse, but if we take into consideration it has the lowest mileage - at only a thousand miles, and the largest engine then it certainly stands out there. Having a mileage of only a thousand means it's practically brand-new and for around £11k and a breakout from the hatchback design into a saloon car, it shows how specific needs may steer final purchases in different directions, while still being in the relatively affordable category (comparing to the average price for 2015 cars as a whole its around £650 cheaper than the average, which while only being around 5.5% cheaper than the average, it's mileage is 98% cheaper than the average for 2015 Vauxhalls). 
+
+##### Mokka
+![](images/mokka.jpg)
+
+While the Magenta Mokka looks bad on paper, you have to take into account the increased space inside and storage capacity. Its mileage is quite bad when comapred to the average of 25k miles for 2017 Vauxhalls, it also has the worst MPG but it makes up for it in size and model year, being the newest of the group.
+
+
+## Conclusions and Comments
+
+While it is possible to get a car, depending on what you need (storage, mileage, pricing, MPG, low Road Tax, etc.), it looks like it will keep getting more and more difficult as time goes on, as we lose more older listings and gain newer, more expensive listings.
+
+Vauxhall is unbeaten on pricing and mileage, however, there are many other value models available from comparable manufacturers like Skoda, Hyundi and Ford, even if these specific models for Vauxhall were not available at a later date.
+
+
 
 {(references|}
+
+**Auto Express** (n.d.) [Don't shy away from high mileage used cars](https://autoexpress.co.uk/buying-car/364714/dont-shy-away-high-mileage-used-cars). _Auto Express_
+
+**Autotrader** (2026) [Used car market gains momentum as both independent & franchise retailers record growth for first time this year](https://plc.autotrader.co.uk/news-views/press-releases/used-car-market-gains-momentum-as-both-independent-franchise-retailers-record-growth-for-first-time-this-year/). _Autotrader Group plc_, 8 September
+
+**Autotrader** (2026) [Autotrader reveal used car price stable as forecourts fire up in fast-paced February](https://plc.autotrader.co.uk/news-views/press-releases/autotrader-reveal-used-car-price-stable-as-forecourts-fire-up-in-fast-paced-february/). _Autotrader Group plc_, 16 March
+
+**Department for Energy Security and Net Zero** (2026) [Weekly road fuel prices](https://www.gov.uk/government/statistics/weekly-road-fuel-prices). _GOV.UK_
+
+**Department for Transport** (2025) [National Travel Survey: 2024](https://www.gov.uk/government/statistics/national-travel-survey-2024). _GOV.UK_
+
+**Department for Transport** (2026) [NTS 2025: Household car availability and trends in car trips](https://www.gov.uk/government/statistics/national-travel-survey-2025/nts-2025-household-car-availability-and-trends-in-car-trips). _GOV.UK_
+
+**UK Government** (2026) [Extension to the cut in Fuel Duty rates to July 2027](https://www.gov.uk/government/publications/fuel-duty-extension-to-the-cut-in-rates-to-july-2027/extension-to-the-cut-in-fuel-duty-rates-to-july-2027). _GOV.UK_
+
+**Ageas** (2024) [Petrol vs diesel: how to maximise your fuel efficiency](https://www.ageas.co.uk/solved/your-car/petrol-vs-diesel-how-to-maximize-your-fuel-efficiency). _Ageas Insurance_
+
+**Vertu Motors** (2024) [What is a good MPG? Average car MPG explained](https://www.vertumotors.com/news/what-is-a-good-mpg-average-car-mpg-explained/). _Vertu Motors PLC_
+
+**Brewer, C., Hatchard, G. and Harrower, M.** (2003) [ColorBrewer in print: A catalog of color schemes for maps.](http://tinyurl.com/yb6zcldg) _Cartography and Geographic Information Science_, 30(1), pp.5-32
+
+**Byron, L. and Wattenberg, M.** (2008) [Stacked graphs – geometry and aesthetics.](http://leebyron.com/streamgraph/stackedgraphs_byron_wattenberg.pdf) _IEEE Transactions on Visualization and Computer Graphics_, 14(6), pp.1245-1252.
+
+**Gleicher, M., Albers, D., Walker, R., Jusufi, I., Hansen, C. and Roberts, J.** (2011) [Visual comparison for information visualization](https://go.exlibris.link/GRVzHyPn). _Information Visualization_ 10(4), pp.289-309.
+
+**Mackinlay, J.** (1986) [Automating the design of graphical presentations of relational information](https://dl.acm.org/doi/10.1145/22949.22950), _ACM Transactions on Graphics_, 5(2) pp.110-141
+
+**Munzner, T.** (2015) Chapter 5: _Marks and Channels_, pp.94-115 in [Visualization Analysis and Design](https://go.exlibris.link/9jMy6fQG), CRC Press
+
+**Satyanarayan, A., Moritz, D., Wongsuphasawat, K. and Heer, J.** (2017) [Vega-Lite: A Grammar of Interactive Graphics](https://files.osf.io/v1/resources/mqzyx/providers/osfstorage/5be5e643d354e900197998bd?action=download&version=1&direct&format=pdf). _IEEE Transactions on Visualization and Computer Graphics_, 23(1), pp.341-350.
+
+**Shneiderman, B.** (1996) [The eyes have it: A task by data type taxonomy for information visualization](https://drum.lib.umd.edu/bitstream/handle/1903/5784/TR_96-66.pdf), _Proceedings of the IEEE Symposium on Visual Languages_, pp.336-343.
+
+**Tufte, E.** (2001) [The Visual Display of Quantitative Information](https://go.exlibris.link/HRpwwyBl), Graphics Press.
+
+**Ware, C.** (2021) [Information Visualization: Perception for Design](https://go.exlibris.link/MqVhLW9Y), London: Morgan-Kaufmann
+
+**Wood, J., Kachkaev, A. and Dykes, J.** (2019) [Design exposition with literate visualization](https://openaccess.city.ac.uk/20081). _IEEE Transactions on Visualization and Computer Graphics_, 25(1) pp.759-768.
 
 {|references)}
