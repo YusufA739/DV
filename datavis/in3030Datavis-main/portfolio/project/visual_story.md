@@ -765,12 +765,12 @@ Basically, it's a worse Astra but it has lower mileage and price. If you're need
 #### Insignia
 ![](images/insignia.webp)
 
-The Turquoise Insignia seems even worse, but if we take into consideration it has the lowest mileage - at only a thousand miles, and the largest engine then it certainly stands out there. Having a mileage of only a thousand means it's practically brand-new and for around £11k and a breakout from the hatchback design into a saloon car, it shows how specific needs may steer final purchases in different directions, while still being in the relatively affordable category (comparing to the average price for 2015 cars as a whole its around £650 cheaper than the average, which while only being around 5.5% cheaper than the average, it's mileage is 98% cheaper than the average for 2015 Vauxhalls). 
+Our Turquoise for the Insignia seems even worse than the Corsa, but if we take into consideration it has the lowest mileage - at only a thousand miles, and the largest engine then it certainly stands out there. Having a mileage of only a thousand means it's practically brand-new and for around £11k and a breakout from the hatchback design into a saloon car, it shows how specific needs may steer final purchases in different directions, while still being in the relatively affordable category (comparing to the average price for 2015 cars as a whole its around £650 cheaper than the average, which while only being around 5.5% cheaper than the average, it's mileage is 98% lower than the average for 2015 Vauxhalls). 
 
 #### Mokka
 ![](images/mokka.jpg)
 
-While the Magenta Mokka looks bad on paper, you have to take into account the increased space inside and storage capacity. Its mileage is quite bad when comapred to the average of 25k miles for 2017 Vauxhalls (and when seeing our original 2014-based 50k cutoff). Having the worst MPG of the group, it tries to make up for it in size and model year, being the newest of the group.
+While the Mokka, in Magenta, looks bad on paper, you have to take into account the increased space inside and storage capacity. Its mileage is quite bad when comapred to the average of 25k miles for 2017 Vauxhalls (and when seeing our original 2014-based 50k cutoff). Having the worst MPG of the group, it tries to make up for it in size and model year, being the newest of the group.
 
 If you need space for hauling luggages to the airport, or a large people-mover, this would be the one to go for.
 
@@ -781,7 +781,7 @@ While it is possible to get a car, depending on what you need (storage, mileage,
 
 Vauxhall is the best starting point for a newer buyers, who will be prioritsing lower upfront costs. They have, on average, the lowest pricing and mileage. However, this isn't to say they're the one and only option to choose from. There are many other value models available from comparable manufacturers like Skoda, Hyundi and Ford, even if these specific models for Vauxhall were not available at a later date. They might offer other features we've overlooked for the sake of prioritising affordability. Some cars may not come with native support for Android Auto or Apple Carplay. They might have different interior designs that may or may not suit specific use-cases for each individual buyer. What's good for one person may not be useful for another, but choosing a Vauxhall is a decent choice for buyers looking to get the most out of every penny spent.
 
-
+As these comments and analyses apply to the UK and its demographics, the name Vauxhall has been used. For non-UK models, the manufacturer name is Opel.
 
 {(references|}
 
@@ -791,6 +791,8 @@ Vauxhall is the best starting point for a newer buyers, who will be prioritsing 
 
 **Autotrader** (2026) [Autotrader reveal used car price stable as forecourts fire up in fast-paced February](https://plc.autotrader.co.uk/news-views/press-releases/autotrader-reveal-used-car-price-stable-as-forecourts-fire-up-in-fast-paced-february/). _Autotrader Group plc_, 16 March
 
+**Ageas** (2024) [Petrol vs diesel: how to maximise your fuel efficiency](https://www.ageas.co.uk/solved/your-car/petrol-vs-diesel-how-to-maximize-your-fuel-efficiency). _Ageas Insurance_
+
 **Department for Energy Security and Net Zero** (2026) [Weekly road fuel prices](https://www.gov.uk/government/statistics/weekly-road-fuel-prices). _GOV.UK_
 
 **Department for Transport** (2025) [National Travel Survey: 2024](https://www.gov.uk/government/statistics/national-travel-survey-2024). _GOV.UK_
@@ -798,8 +800,6 @@ Vauxhall is the best starting point for a newer buyers, who will be prioritsing 
 **Department for Transport** (2026) [NTS 2025: Household car availability and trends in car trips](https://www.gov.uk/government/statistics/national-travel-survey-2025/nts-2025-household-car-availability-and-trends-in-car-trips). _GOV.UK_
 
 **UK Government** (2026) [Extension to the cut in Fuel Duty rates to July 2027](https://www.gov.uk/government/publications/fuel-duty-extension-to-the-cut-in-rates-to-july-2027/extension-to-the-cut-in-fuel-duty-rates-to-july-2027). _GOV.UK_
-
-**Ageas** (2024) [Petrol vs diesel: how to maximise your fuel efficiency](https://www.ageas.co.uk/solved/your-car/petrol-vs-diesel-how-to-maximize-your-fuel-efficiency). _Ageas Insurance_
 
 **Vertu Motors** (2024) [What is a good MPG? Average car MPG explained](https://www.vertumotors.com/news/what-is-a-good-mpg-average-car-mpg-explained/). _Vertu Motors PLC_
 
