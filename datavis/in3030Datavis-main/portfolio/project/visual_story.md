@@ -271,7 +271,7 @@ priceAllMakes2 =
         ]
 ```
 
-Unfortunately, rising prices are reflected by all manufacturers and models for their newer models. Prices are increasing by more and more every year, we don't see a linear trend with car model years. The more time goes by, the higher and higher car prices climb. Year after year, higher and higher entry prices, climbing to levels that newer drivers may not be able to afford at a younger age. Instead of a nice, linear buy-in, which would indicate stable pricing, we see a more exponential increase - a rapid upshot in prices.
+Unfortunately, rising prices are reflected by all manufacturers and models for their newer models. Prices are increasing by more and more every year, we don't see a linear trend with car model years. The more time goes by, the higher and higher car prices climb. Year after year, higher and higher entry prices, climbing to levels that newer drivers may not be able to afford at a younger age. Instead of a nice, linear buy-in, which would indicate stable pricing, we see a something akin to an exponential increase - a rapid upshot in prices.
 
 Can we still beat the curve? Is there any hope left for new drivers? Could we find something that enables cheap car travel?
 
@@ -748,36 +748,38 @@ We have 4 models, each excelling in their own area on the radial chart. By hover
 
 ### Our Final Contenders
 
-### Astra
+#### Astra
 
 ![](images/astra.webp)
 
 First up for our selection is the Astra, in Orange. It has the best MPG, thanks to being a Diesel make, at 83.1 MPG. It has quite low mileage for its year (2016), as seen in *Vauxhall Fuel Economy Across Models - Diesel and Petrol*. No road tax and the second-highest engine size. The only thing is that its a slightly older model, but that becomes a non-issue when we see the mileage for it. As a basic hatchback, it has decent versatility.
 
-##### Corsa
+#### Corsa
 ![](images/corsa.webp)
 
-The Corsa in Blue is only one year out from the 2014 mark where we deem the average mileage to be a bit high. In most aspects, it seems to be a worse Astra. Worse MPG, worse engine size - which means hill climbs will be a bit more difficult - and higher road tax.
+Next up is the Corsa, represented by Blue. It is only one year out from the 2014 mark where we deem the average mileage to be a bit high. In most aspects, it seems to be a worse Astra; worse MPG, worse engine size - which means hill climbs will be a bit more difficult - and higher road tax.
 It does use Petrol, so if the prices for fuel are significantly different between Petrol and Diesel, it makes sense to go for the Corsa. It does have more than 10k miles knocked off compared to the Astra, and the lowest price - half off, comapred to the Astra.
 
-Basically, it's a worse Astra but it has lower mileage and price.
+Basically, it's a worse Astra but it has lower mileage and price. If you're needing to spend a bit less, it's still a great car that will get the job done well.
 
-##### Insignia
+#### Insignia
 ![](images/insignia.webp)
 
 The Turquoise Insignia seems even worse, but if we take into consideration it has the lowest mileage - at only a thousand miles, and the largest engine then it certainly stands out there. Having a mileage of only a thousand means it's practically brand-new and for around £11k and a breakout from the hatchback design into a saloon car, it shows how specific needs may steer final purchases in different directions, while still being in the relatively affordable category (comparing to the average price for 2015 cars as a whole its around £650 cheaper than the average, which while only being around 5.5% cheaper than the average, it's mileage is 98% cheaper than the average for 2015 Vauxhalls). 
 
-##### Mokka
+#### Mokka
 ![](images/mokka.jpg)
 
-While the Magenta Mokka looks bad on paper, you have to take into account the increased space inside and storage capacity. Its mileage is quite bad when comapred to the average of 25k miles for 2017 Vauxhalls, it also has the worst MPG but it makes up for it in size and model year, being the newest of the group.
+While the Magenta Mokka looks bad on paper, you have to take into account the increased space inside and storage capacity. Its mileage is quite bad when comapred to the average of 25k miles for 2017 Vauxhalls (and when seeing our original 2014-based 50k cutoff). Having the worst MPG of the group, it tries to make up for it in size and model year, being the newest of the group.
+
+If you need space for hauling luggages to the airport, or a large people-mover, this would be the one to go for.
 
 
 ## Conclusions and Comments
 
 While it is possible to get a car, depending on what you need (storage, mileage, pricing, MPG, low Road Tax, etc.), it looks like it will keep getting more and more difficult as time goes on, as we lose more older listings and gain newer, more expensive listings.
 
-Vauxhall is unbeaten on pricing and mileage, however, there are many other value models available from comparable manufacturers like Skoda, Hyundi and Ford, even if these specific models for Vauxhall were not available at a later date.
+Vauxhall is the best starting point for a newer buyers, who will be prioritsing lower upfront costs. They have, on average, the lowest pricing and mileage. However, this isn't to say they're the one and only option to choose from. There are many other value models available from comparable manufacturers like Skoda, Hyundi and Ford, even if these specific models for Vauxhall were not available at a later date. They might offer other features we've overlooked for the sake of prioritising affordability. Some cars may not come with native support for Android Auto or Apple Carplay. They might have different interior designs that may or may not suit specific use-cases for each individual buyer. What's good for one person may not be useful for another, but choosing a Vauxhall is a decent choice for buyers looking to get the most out of every penny spent.
 
 
 
