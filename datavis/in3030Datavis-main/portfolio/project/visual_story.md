@@ -22,6 +22,9 @@ import VegaLite exposing (..)
 {(whoami|} Yusuf Ahmed
 Yusuf.Ahmed.6@city.ac.uk{|whoami)}
 
+#
+
+#
 
 ## Are younger people using cars as much as they used to?
 
@@ -342,6 +345,9 @@ priceByYear =
 
 Vauxhall seems to have the one of the lowest pricings for a wide range of years. They're beaten by Hyundi for a year (2007, darker colouring) and Skoda for only two years (2009 and 2010, again, a darker colour than Vauxhall), from 2000 to 2020.
 
+#
+
+#
 
 ## Are there any manufacturing years we should avoid from Vauxhall?
 
@@ -745,6 +751,8 @@ modelRadar =
 ```
 
 We have 4 models, each excelling in their own area on the radial chart. By hovering over, you can see the specific values for each of the cars.
+
+#
 
 ### Our Final Contenders
 
