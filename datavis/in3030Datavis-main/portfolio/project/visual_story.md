@@ -94,7 +94,7 @@ youngPeopleModes =
                     ,mTitle "Mode"
                     ,mLegend [ leOrient loBottom,leDirection moHorizontal,leColumns 6 ]
                     ]
-                << column [ fName "age_group",fNominal,fHeader [ hdTitle "Young People Travelling", hdTitleFontSize 16] ]
+                << column [ fName "age_group",fNominal,fHeader [ hdTitle "Young People Travelling", hdTitleFontSize 22] ]
                 << tooltips
                     [
                         [ tName "age_group", tNominal ],
