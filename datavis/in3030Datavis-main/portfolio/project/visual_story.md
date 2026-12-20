@@ -388,7 +388,7 @@ priceByYear2 =
                 << position Y
                     [ pName "meanPrice"
                     ,pQuant
-                    ,pAxis [ axTitle "Mean Price (£)" ]
+                    ,pAxis [ axTitle "Mean\nPrice\n(£)", axTitleAngle 0, axTitlePadding -37 ]
                     ]
                 << color
                     [ mName "manufacturer"
