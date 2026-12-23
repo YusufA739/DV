@@ -193,13 +193,23 @@ Wood, Kachkaev and Dykes (2019) informed my understanding of how the narrative a
 
 ## GenAI Disclosure
 
-Claude was used to help fix errors in the code of select graphs and to search for datasets.
+### Claude
 
-1. **Radial chart code.** I used Claude to assist in rewriting parts of the radial chart code. For example, specific models were not rendering correctly, so Claude searched the dataset and returned a filter to use, to pick a new model. I also asked Claude about normalising the ranges better, as it would not be easy to select certain points; I was struggling to select them so I needed to change this for users. It suggested a function called normaliseFixed. This allowed me to change the shape of the polygons of each finalised car lisitng chosen, to aid users in reading the data better, and for accessibility of hovering over the datapoints. Some issues were caused by differing elm-vegalite version, so some changes had to be modified. The code was adjusted and tweaked to suit the design I wanted once used from Claude.
+1. **Radial Chart Code**
+I used Claude to assist in rewriting parts of the radial chart code. For example, specific models were not rendering correctly, so Claude searched the dataset and returned a filter to use, to pick a new model. I also asked Claude about normalising the ranges better, as it would not be easy to select certain points; I was struggling to select them so I needed to change this for users. It suggested a function called normaliseFixed. This allowed me to change the shape of the polygons of each finalised car lisitng chosen, to aid users in reading the data better, and for accessibility of hovering over the datapoints. Some issues were caused by differing elm-vegalite version, so some changes had to be modified. The code was adjusted and tweaked to suit the design I wanted once used from Claude.
 
-2. **Finding data sources.** I used Claude to find the travel data and fuel prices, as I had spoken to others who stated they used multiple datasets in their Visual Story. Claude searched for sources and compiled them into a final summary (the National Travel Survey (nts dataset), weekly fuel prices (fuel price dataset)).
+2. **Finding Data Sources**
+I used Claude to find the travel data and fuel prices, as I had spoken to others who stated they used multiple datasets in their Visual Story. Claude searched for sources and compiled them into a final summary (the National Travel Survey (nts dataset), weekly fuel prices (fuel price dataset)).
 
-Generative AI was not used to read, write or format text, nor were suggestions given on how to arrange or list each Research Question, or what graphs to use. No suggestions were given on what Research Questions to cover.
+### ChatGPT
+
+1. **Read Documentation**
+I asked for assistance to read through documentation and return the code for centering an area graph on the y axis to create a streamgraph. It returned to me the code which was pStack stCenter.
+
+2. **Superimposing a Line Graph and a Bar Graph**
+I asked for assistance with overlaying two graphs I had, to save graphs used, as it might make the user feel overwhelmed reading too many graphs consecutively. So it presented to me code for overlaying my two initial line and bar graphs, which were then merged for **"Vauxhall Mileage Peaks - Vauxhall Listings Peaks"**. I did not allow it to change the vision for the underlying layout or specification for the graph, making sure it only was allowed to provide assistance on merging the two graphs, which it showed me how to do.
+
+Generative AI was not used to read, write or format bodies of text, the written story, nor were suggestions given on how to arrange, list or modify each Research Question. Suggestions were also not given on what graphs to use, modify, add or remove from the visual story. The focus of usage was narrow - set to a user specified task with success outlines given before data was given, to ensure model knew what was appropriate for modification and what was not.
 
 {(references|}
 
